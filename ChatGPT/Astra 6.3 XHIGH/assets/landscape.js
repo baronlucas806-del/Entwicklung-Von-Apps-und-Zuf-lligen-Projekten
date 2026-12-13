@@ -193,16 +193,61 @@ function makeLandscape(canvas,state){
     };
     return new Batch(new T.PlaneGeometry(),mat,name==='leaf'||name==='pine',true);
   };
-  const box=new Batch(new T.BoxGeometry(),solid);
+  // Tiled terracotta with offset rows, and plaster with fine surface variation.
+  const plaster=new T.MeshLambertMaterial();
+  plaster.onBeforeCompile=sh=>{
+    sh.uniforms.grain={value:noise};
+    sh.vertexShader='varying vec3 worldPoint;\n'+sh.vertexShader.replace('#include <begin_vertex>',
+      '#include <begin_vertex>\nworldPoint=(modelMatrix*instanceMatrix*vec4(position,1.)).xyz;');
+    sh.fragmentShader='varying vec3 worldPoint;uniform sampler2D grain;\n'+sh.fragmentShader.replace(
+      '#include <color_fragment>',`
+        #include <color_fragment>
+        vec2 faceUV=vec2(worldPoint.x+worldPoint.z,worldPoint.y);
+        vec3 texel=texture2D(grain,faceUV*.235).rgb;
+        diffuseColor.rgb*=.79+texel.r*.22+texel.g*.2;
+      `);
+  };
+  const tiling=new T.MeshLambertMaterial();
+  tiling.onBeforeCompile=sh=>{
+    sh.uniforms.grain={value:noise};
+    sh.vertexShader='varying vec2 tileUV;\n'+sh.vertexShader.replace('#include <begin_vertex>',
+      '#include <begin_vertex>\ntileUV=uv*vec2(13.,29.);');
+    sh.fragmentShader='varying vec2 tileUV;uniform sampler2D grain;\n'+sh.fragmentShader.replace(
+      '#include <color_fragment>',`
+        #include <color_fragment>
+        vec2 t=tileUV;
+        t.y+=mod(floor(t.x),2.)*.5;
+        vec2 tile=fract(t);
+        float shade=.85+.23*sin(tile.y*3.14159)-.26*(1.-smoothstep(.0,.13,tile.x));
+        float tileColor=texture2D(grain,(floor(t)+.5)/256.).r;
+        diffuseColor.rgb*=mix(1.,shade*(.77+.5*tileColor),1.-smoothstep(20.,59.,1./gl_FragCoord.w));
+      `);
+  };
+  const roofTiles=new Batch(new T.BoxGeometry(),tiling);
+  const box=new Batch(new T.BoxGeometry(),plaster);
   const pole=new Batch(new T.CylinderGeometry(.42,.52,1,7),solid);
   const stone=new Batch(new T.DodecahedronGeometry(.55),solid);
   const cone=new Batch(new T.ConeGeometry(.7,1,4,1,false,Math.PI/4),solid);
   const foliage=card('leaf'), pine=card('pine'),grass=card('grass'),flowers=card('flowers'), wild=card('wild');
-  const batches=[box,pole,stone,cone,foliage,pine,grass,flowers,wild];
+  const batches=[box,roofTiles,pole,stone,cone,foliage,pine,grass,flowers,wild];
   const people=new Batch(new T.BoxGeometry(),solid);
   const heads=new Batch(new T.IcosahedronGeometry(.54,1),solid);
   const dynamic=new Batch(new T.BoxGeometry(),solid);
   // A soft contact shadow under trunks & buildings complements the near shadow map.
+  const baleMaterial=new T.MeshLambertMaterial();
+  baleMaterial.onBeforeCompile=sh=>{
+    sh.uniforms.grain={value:noise};
+    sh.vertexShader='varying vec3 bale;\n'+sh.vertexShader.replace('#include <begin_vertex>',
+      '#include <begin_vertex>\nbale=position;');
+    sh.fragmentShader='varying vec3 bale;uniform sampler2D grain;\n'+sh.fragmentShader.replace('#include <color_fragment>',`
+      #include <color_fragment>
+      float straw=texture2D(grain,vec2(bale.x+bale.z,bale.y)*.65).r;
+      float ring=sin(86.*length(bale.xz)+3.*straw);
+      diffuseColor.rgb*=.69+.61*straw+.17*ring;
+    `);
+  };
+  const bales=new Batch(new T.CylinderGeometry(.5,.5,1,18),baleMaterial);
+  batches.push(bales);
   const shadeData=new Uint8Array(64*64*4);
   for(let i=0;i<4096;i++){
     const dx=(i%64-31.5)/32,dz=(Math.floor(i/64)-31.5)/32;
@@ -231,7 +276,8 @@ function makeLandscape(canvas,state){
     const trim=pick(rng,[0x316160,0x4f6342,0x82412e,0x375d66]);
     const timber=0x5c3626;
     function part(a,b,c,sx,sy,sz,col,roll=0){
-      box.put(x-c*side,y+b,z+a*side,sx,sy,sz,col,ry,0,roll);
+      const batch=roll&&sz>2?roofTiles:box;
+      batch.put(x-c*side,y+b,z+a*side,sx,sy,sz,col,ry,0,roll);
     }
     barriers.push({x,z,w:d/2+.38,d:w/2+.38});
     shadow(x,z,d*1.72,w*1.72);
@@ -258,6 +304,14 @@ function makeLandscape(canvas,state){
     part(-w*.24,h+1,-1,.59,3.8,.66,0xa05e45);
     part(-w*.24,h+2.9,-1,.76,.19,.78,0x653b2e);
     const front=d/2;
+    // Keep silhouettes and large windows in distant settlements.
+    if(Math.hypot(x-cx,z-cz)>86){
+      for(const a of [-1,1]){
+        part(a*w*.303,1.63,front+.05,1.32,1.36,.1,trim);
+        for(const b of [-1,1])part(a*w/2,1.63,b*d*.224,.12,1.34,1.04,timber);
+      }
+      return;
+    }
     part(0,1.15,front+.03,1.05,2.28,.13,trim);
     part(0,1.68,front+.108,.62,.65,.08,0x395055);
     part(.34,1,front+.16,.1,.1,.12,0xffd77e);
@@ -399,6 +453,11 @@ function makeLandscape(canvas,state){
       part(people,0,hip+.26*rise,lean*.26,.44,.6,.275,p.shirt,bend);
       part(heads,0,hip+.73*rise,lean*.73,.331,.422,.343,p.skin);
       part(heads,0,hip+.835*rise,lean*.73-.029,.365,.282,.37,p.hair);
+      if(Math.hypot(x0-x,z0-z)<26){
+        for(const side of [-1,1])
+          part(people,side*.063,hip+.743*rise,.73*lean+.151,.028,.034,.024,0x372721,bend);
+        part(people,0,hip+.69*rise,.73*lean+.163,.057,.058,.053,p.skin,bend);
+      }
       if(p.hat)part(people,0,hip+.869*rise,lean*.73,.49,.055,.49,0xdda95f,bend);
       for(const side of [-1,1]){
         if(sit){
@@ -414,6 +473,17 @@ function makeLandscape(canvas,state){
           part(people,.28,.66,1.04+lean*.33,.043,1.4,.046,0x865535,-.29);
           part(people,.28,.065,.855+lean*.33,.34,.11,.08,0x444843);
         }
+      }
+    }
+    // Swallows circle over the fields, with staggered wing beats.
+    for(let i=0;i<8;i++){
+      const a=t*.104+i*.093,beat=Math.sin(t*5.7+i*2.7)*.53+.15;
+      const r=37+Math.cos(i*49)*6;
+      const x=x0+r*Math.sin(a),z=z0-r*Math.cos(a),y=10+i*.53+Math.sin(t*.66+i)*.58;
+      dynamic.put(x,y,z,.32,.073,.085,0x453e36,-a);
+      for(const wing of [-1,1]){
+        dynamic.put(x+wing*.166*Math.sin(-a),y+.16*Math.sin(beat),z+wing*.166*Math.cos(a),
+          .099,.037,.39,0x413b35,-a,-wing*beat);
       }
     }
     for(const m of mills){
@@ -448,9 +518,9 @@ function makeLandscape(canvas,state){
   }
   function tuft(x,z,rng,isFlower,dist){
     const batch=isFlower?(rng()>.44?flowers:wild):grass;
-    const h=(isFlower?.48:.185)*(.64+rng()*.92);
+    const h=(isFlower?.46:.23)*(.64+rng()*.92);
     const y=height(x,z)+h*.41,angle=rng()*3;
-    const tint=isFlower?0xffffff:pick(rng,[0xcbe78b,0xbee889,0xbadf7a,0xe3ce75]);
+    const tint=isFlower?0xffffff:pick(rng,[0xfff9cd,0xeeffb9,0xffffd4,0xffe591]);
     for(let i=0;i<(dist<22?2:1);i++)batch.put(x,y,z,h*(isFlower?1.38:2.2),h,1,tint,angle+i*1.57);
   }
   function populate(x,z){
@@ -467,8 +537,20 @@ function makeLandscape(canvas,state){
       const dist=Math.hypot(u+10-x,v+10-z);
       if(dist>134)continue;
       const rng=random(i,j,73);
-      const forest=.55+.28*Math.sin(u*.052+v*.035)+.21*Math.sin(v*.04-u*.029);
+      const field=random(Math.floor(i/3),Math.floor(j/3),117)()>.715;
+      const forest=field?0:.55+.28*Math.sin(u*.052+v*.035)+.21*Math.sin(v*.04-u*.029);
       const conifers=Math.sin(u*.028+v*.027)>.27;
+      if(field){
+        const hay=random(i,j,725);
+        for(let n=0;n<2;n++){
+          const a=u+4+hay()*12,b=v+4+hay()*12;
+          const r=road(a,b);
+          if(Math.min(Math.abs(r.dx),Math.abs(r.dz))<8 || (Math.abs(r.dx)<20&&Math.abs(r.dz)<46))continue;
+          const yaw=hay()*.33+.67;
+          bales.put(a,height(a,b)+.68,b,1.46,1.65,1.46,0xe3ad49,yaw,Math.PI/2);
+          if(dist<66){shadow(a,b,3.8,3.8);barriers.push({x:a,z:b,w:.91,d:.91});}
+        }
+      }
       for(let n=0;n<1+forest**2*9;n++){
         const a=u+rng()*20,b=v+rng()*20;
         const r=road(a,b);
@@ -487,7 +569,7 @@ function makeLandscape(canvas,state){
       }
       if(dist>56)continue;
       const green=random(i,j,230);
-      for(let n=0;n<52;n++){
+      for(let n=0;n<79;n++){
         const a=u+green()*20,b=v+green()*20;
         const r=road(a,b);
         if(Math.min(Math.abs(r.dx),Math.abs(r.dz))>2.73)
