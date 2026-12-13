@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#183c37">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <title>Landwind</title>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-bike" viewBox="0 0 32 26"><circle cx="7" cy="17" r="5.6"/><circle cx="25" cy="17" r="5.6"/><path d="M7 17l5-9 4 9H7m9 0 6-9H12l-2-4m-3 0h6m12 13L20 3h4"/></symbol>
+      <symbol id="i-song" viewBox="0 0 24 24"><path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="6" cy="17" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></symbol>
+      <symbol id="i-off" viewBox="0 0 24 24"><path d="M9 17v-5m0-7 12-2v12M9 9l12-2M2 2l20 20"/><ellipse cx="6" cy="17" rx="3" ry="2.5"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke-width="3"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-width="3"/></symbol>
+      <symbol id="i-drive" viewBox="0 0 24 24"><path d="M5 18l7-6 7 6M5 11l7-6 7 6" stroke-width="2.6"/></symbol>
+      <symbol id="i-brake" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" stroke-width="3"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4m0 0c6-4 9 4 15 0v10c-6 4-9-4-15 0"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+      <symbol id="i-cruise" viewBox="0 0 24 24"><path d="M4 19a10 10 0 1 1 16 0H4zm8-4 5-7"/><circle cx="12" cy="15" r="1.2"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 13l5 5L20 6"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M4 16h16l-2-3V9a6 6 0 0 0-12 0v4zM10 19q2 3 4 0M12 2v1"/></symbol>
+    </defs>
+  </svg>
+  <canvas id="view"></canvas>
+  <audio id="music" src="abendgold.ogg" loop preload="auto"></audio>
+  <section id="home" class="screen" hidden>
+    <div class="brand">
+      <svg viewBox="0 0 150 56" class="mountains" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="104" cy="20" r="13" fill="currentColor" stroke="none"/>
+        <path d="M4 44l22-20 8 6L59 6l28 30 10-7 16 12 13-9 20 12M39 26l15-4 6 5 10-8M21 47q24-9 48-2t60 1M63 53l15-6"/>
+      </svg>
+      <h1>Landwind</h1>
+      <div id="subtitle">Eine Radtour ins Grüne</div>
+      <div class="home-actions">
+        <button id="start" class="primary"><span>Losfahren</span><svg><use href="#i-arrow"/></svg></button>
+        <button id="homeShop" class="glass" aria-label="Fahrradladen"><svg><use href="#i-bike"/></svg>Radladen</button>
+      </div>
+    </div>
+    <button id="homeMusic" class="round glass" aria-label="Musik umschalten"></button>
+  </section>
+  <section id="hud" class="screen" hidden>
+    <div class="top">
+      <div id="mission" class="glass">
+        <div><svg><use href="#i-flag"/></svg><strong id="stage">Etappe 1</strong><span id="meters"></span></div>
+        <div id="track"><div id="progress"></div></div>
+      </div>
+      <div id="place" class="glass"><svg><use href="#i-pin"/></svg><span></span></div>
+      <div class="toolbar">
+        <button class="glass" id="shop" aria-label="Fahrradladen"><svg><use href="#i-bike"/></svg><span class="divider"></span><i class="coin"></i><b class="cash">0</b></button>
+        <button class="round glass" id="pause" aria-label="Pause"><svg><use href="#i-pause"/></svg></button>
+      </div>
+    </div>
+    <div id="coach" hidden></div>
+    <div id="steering" class="controls">
+      <button id="left" class="pad glass" aria-label="Links"><svg><use href="#i-left"/></svg></button>
+      <button id="right" class="pad glass" aria-label="Rechts"><svg><use href="#i-right"/></svg></button>
+    </div>
+    <div id="pedals" class="controls">
+      <button id="brake" class="pad glass" aria-label="Bremsen und rückwärts"><svg><use href="#i-brake"/></svg></button>
+      <button id="drive" class="pad primary" aria-label="Treten"><svg><use href="#i-drive"/></svg></button>
+    </div>
+    <button id="auto" class="glass" aria-label="Tempomat"><svg><use href="#i-cruise"/></svg>Tempo</button>
+    <button id="bell" class="glass round" aria-label="Klingeln"><svg><use href="#i-bell"/></svg></button>
+    <div id="speed"><strong>0</strong><span>km/h</span></div>
+    <div id="toast" hidden></div>
+  </section>
+  <section id="garage" class="screen overlay" hidden>
+    <div class="panel">
+      <header><h2>Radladen</h2><div class="balance"><i class="coin"></i><b class="cash">0</b></div>
+        <button id="closeShop" class="close" aria-label="Zurück"><svg><use href="#i-close"/></svg></button>
+      </header>
+      <div id="bikes"></div>
+      <footer id="shopHint"></footer>
+    </div>
+  </section>
+  <section id="break" class="screen overlay" hidden>
+    <div class="panel">
+      <header><h2>Verschnaufpause</h2><button class="close" id="resume" aria-label="Zurück"><svg><use href="#i-close"/></svg></button></header>
+      <div class="columns">
+        <div class="journal">
+          <div class="eyebrow">Deine Tour</div>
+          <strong id="total"></strong>
+          <div id="bikeName"></div>
+          <p id="next"></p>
+        </div>
+        <div class="settings">
+          <button id="musicBtn">Musik <i></i></button>
+          <button id="steerBtn">Lenkhilfe <i></i></button>
+          <button id="qualityBtn">Schatten <i></i></button>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="backHome">Startseite</button>
+        <button id="rescue">Zum Weg</button>
+        <button id="continue" class="primary">Weiter <svg><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+  </section>
+  <div id="loading" class="screen"><svg><use href="#i-bike"/></svg><span>Landwind</span><small>Die Landschaft entsteht …</small></div>
+  <script src="three.min.js"></script>
+  <script src="ride.js"></script>
+  <script src="landscape.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
