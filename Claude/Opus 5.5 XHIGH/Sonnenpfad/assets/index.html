@@ -1,1 +1,76 @@
-<!DOCTYPE html><html><body style="background:#9bc">Sonnenpfad lädt…</body></html>
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Sonnenpfad</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+  html,body{margin:0;height:100%;overflow:hidden;background:#9cc3e6;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;touch-action:none}
+  canvas{display:block}
+  #vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(20,10,0,.35) 100%)}
+  .glass{background:rgba(20,28,24,.38);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);border-radius:16px;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+  #hud{position:fixed;inset:0;pointer-events:none}
+  #stats{position:absolute;left:max(14px,env(safe-area-inset-left));top:12px;padding:8px 14px;font-size:14px;line-height:1.35}
+  #speed{font-size:28px;font-weight:700}
+  #speed small{font-size:13px;font-weight:500;opacity:.8}
+  #quest{position:absolute;left:50%;top:12px;transform:translateX(-50%);padding:8px 16px;min-width:230px;text-align:center;font-size:14px}
+  #quest .bar{height:7px;border-radius:5px;background:rgba(255,255,255,.2);margin-top:6px;overflow:hidden}
+  #quest .fill{height:100%;width:0;background:linear-gradient(90deg,#ffd36b,#ff9f5a);border-radius:5px;transition:width .3s}
+  #topright{position:absolute;right:max(14px,env(safe-area-inset-right));top:12px;display:flex;gap:8px;pointer-events:auto}
+  .btn{pointer-events:auto;border:none;color:#fff;font:inherit;font-size:15px;font-weight:600;padding:9px 14px;cursor:pointer}
+  #coins{padding:9px 14px;font-weight:700;font-size:15px}
+  #toast{position:absolute;left:50%;top:84px;transform:translateX(-50%);padding:10px 18px;font-size:15px;font-weight:600;opacity:0;transition:opacity .5s;white-space:nowrap}
+  #joy{position:absolute;left:max(36px,env(safe-area-inset-left));bottom:34px;width:130px;height:130px;border-radius:50%;pointer-events:none}
+  #knob{position:absolute;left:41px;top:41px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 2px 8px rgba(0,0,0,.3)}
+  #pedal,#brake,#cruise{position:absolute;display:flex;align-items:center;justify-content:center;font-weight:700;pointer-events:none;text-align:center}
+  #pedal{right:max(34px,env(safe-area-inset-right));bottom:34px;width:120px;height:120px;border-radius:50%;font-size:16px}
+  #brake{right:calc(max(34px,env(safe-area-inset-right)) + 136px);bottom:34px;width:78px;height:78px;border-radius:50%;font-size:13px}
+  #cruise{right:calc(max(34px,env(safe-area-inset-right)) + 136px);bottom:124px;width:78px;height:44px;border-radius:14px;font-size:12px}
+  .on{background:rgba(255,190,90,.55)!important}
+  #shop,#start{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,18,14,.35)}
+  #shop{display:none}
+  #shopbox{width:min(760px,94vw);max-height:88vh;overflow:auto;padding:18px;touch-action:pan-y}
+  #shopbox h2{margin:0 0 4px}
+  .bike{display:flex;align-items:center;gap:14px;padding:10px 12px;margin-top:10px;border-radius:12px;background:rgba(255,255,255,.08)}
+  .sw{width:34px;height:34px;border-radius:50%;flex:none;border:2px solid rgba(255,255,255,.6)}
+  .bike .info{flex:1;font-size:13px;opacity:.95}
+  .bike b{font-size:15px}
+  .buy{background:linear-gradient(135deg,#ffb45e,#ff8a4c);border-radius:10px}
+  .buy[disabled]{opacity:.45}
+  .sel{background:rgba(120,200,120,.6);border-radius:10px}
+  #startbox{padding:28px 34px;text-align:center;max-width:560px}
+  #startbox h1{margin:0;font-size:44px;letter-spacing:1px;text-shadow:0 2px 12px rgba(0,0,0,.3)}
+  #startbox p{opacity:.92;line-height:1.5;margin:10px 0}
+  #go{margin-top:10px;font-size:20px;padding:14px 34px;border-radius:30px;background:linear-gradient(135deg,#ffcf6b,#ff8a4c)}
+  #loading{font-size:13px;opacity:.8;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="vignette"></div>
+<div id="hud">
+  <div id="stats" class="glass"><div id="speed">0 <small>km/h</small></div><div id="dist">Gesamt: 0,00 km</div><div id="bikeName"></div></div>
+  <div id="quest" class="glass"><div id="qtitle">Quest</div><div class="bar"><div class="fill" id="qfill"></div></div><div id="qtext" style="font-size:12px;margin-top:4px;opacity:.85"></div></div>
+  <div id="topright"><div id="coins" class="glass">🪙 0</div><button id="shopBtn" class="btn glass">🚲 Fahrräder</button><button id="musicBtn" class="btn glass">🎵</button></div>
+  <div id="toast" class="glass"></div>
+  <div id="joy" class="glass"><div id="knob"></div></div>
+  <div id="cruise" class="glass">Tempomat</div>
+  <div id="brake" class="glass">Bremse</div>
+  <div id="pedal" class="glass">Treten</div>
+</div>
+<div id="shop"><div id="shopbox" class="glass">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h2>Fahrradladen</h2><button id="closeShop" class="btn glass">✕ Schließen</button></div>
+  <div style="font-size:13px;opacity:.85">Münzen verdienst du pro gefahrenem Kilometer, mit Quests und beim Entdecken neuer Dörfer.</div>
+  <div id="bikeList"></div>
+</div></div>
+<div id="start"><div id="startbox" class="glass">
+  <h1>☀️ Sonnenpfad</h1>
+  <p>Eine gemütliche, endlose Fahrradreise durch Hügel, Wälder und kleine Dörfer.</p>
+  <p style="font-size:14px">Links: Daumen ziehen zum Lenken · Rechts: <b>Treten</b> halten · <b>Tempomat</b> für entspanntes Rollen<br>Am PC: WASD / Pfeiltasten, Leertaste = Bremse, T = Tempomat</p>
+  <button id="go" class="btn">Losfahren</button>
+  <div id="loading">Welt wird erzeugt…</div>
+</div></div>
+<script src="three.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
