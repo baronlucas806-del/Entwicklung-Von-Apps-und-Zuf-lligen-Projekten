@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Cozy Bike World</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#cfe3f2;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+  canvas{display:block}
+  #hud{position:fixed;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;color:#2b2a28}
+  .card{background:rgba(255,250,240,.82);border-radius:16px;padding:8px 14px;box-shadow:0 2px 10px rgba(0,0,0,.12);backdrop-filter:blur(4px)}
+  #quest{min-width:210px}
+  #quest b{font-size:14px}
+  #qbar{height:8px;background:#e6dccb;border-radius:6px;margin-top:6px;overflow:hidden}
+  #qfill{height:100%;width:0;background:linear-gradient(90deg,#8cbf6a,#e8b04a);border-radius:6px;transition:width .3s}
+  #stats{text-align:right;font-size:14px;line-height:1.5}
+  #stats .big{font-size:22px;font-weight:700}
+  .btn{position:fixed;pointer-events:auto;border:none;border-radius:50%;background:rgba(255,250,240,.78);color:#3a3631;font-size:26px;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center}
+  .btn.on{background:rgba(232,176,74,.92);color:#fff}
+  #left{left:18px;bottom:22px;width:84px;height:84px}
+  #right{left:116px;bottom:22px;width:84px;height:84px}
+  #pedal{right:20px;bottom:22px;width:104px;height:104px;font-size:18px}
+  #brake{right:136px;bottom:22px;width:72px;height:72px;font-size:16px}
+  #cruise{right:136px;bottom:106px;width:60px;height:60px;font-size:13px}
+  .top{position:fixed;pointer-events:auto;top:auto;border:none;border-radius:14px;background:rgba(255,250,240,.85);color:#3a3631;font-weight:600;padding:9px 14px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  #shopBtn{left:50%;transform:translateX(-50%);top:10px}
+  #musicBtn{left:50%;transform:translateX(80px);top:10px}
+  #shop{position:fixed;inset:0;background:rgba(40,35,30,.45);display:none;align-items:center;justify-content:center;z-index:10}
+  #shopInner{background:#fffaf0;border-radius:20px;padding:16px 18px;width:min(92vw,720px);max-height:86vh;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+  #shopInner h2{margin:2px 0 10px;font-size:20px}
+  .bike{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;background:#f3ead9;margin-bottom:8px}
+  .sw{width:34px;height:34px;border-radius:50%;flex:none;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+  .bike .info{flex:1;font-size:13px;color:#5a5249}
+  .bike .info b{font-size:15px;color:#2b2a28}
+  .bike button{border:none;border-radius:12px;padding:9px 14px;font-weight:700;background:#8cbf6a;color:#fff;font-size:14px}
+  .bike button:disabled{background:#cbbfa9}
+  #close{float:right;border:none;background:#e8b04a;color:#fff;border-radius:12px;padding:8px 14px;font-weight:700}
+  #toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:rgba(255,250,240,.95);padding:10px 18px;border-radius:16px;font-weight:600;color:#3a3631;box-shadow:0 4px 16px rgba(0,0,0,.2);opacity:0;transition:opacity .4s;pointer-events:none;text-align:center}
+  #start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(255,236,200,.75),rgba(200,225,240,.75));z-index:20;color:#3a3631;text-align:center}
+  #start h1{font-size:34px;margin:0 0 6px}
+  #start p{margin:4px 0;font-size:15px}
+  #start .go{margin-top:16px;padding:14px 30px;border-radius:20px;background:#8cbf6a;color:#fff;font-weight:700;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+</style>
+</head>
+<body>
+<div id="hud">
+  <div class="card" id="quest"><b id="qtitle">Quest 1</b><div id="qtext" style="font-size:13px"></div><div id="qbar"><div id="qfill"></div></div></div>
+  <div class="card" id="stats"><div class="big" id="speed">0 km/h</div><div id="coins">🪙 0</div><div id="dist">0,00 km gesamt</div></div>
+</div>
+<button class="top" id="shopBtn">🚲 Fahrradladen</button>
+<button class="top" id="musicBtn">♪ Musik an</button>
+<button class="btn" id="left">◀</button>
+<button class="btn" id="right">▶</button>
+<button class="btn" id="pedal">Treten</button>
+<button class="btn" id="brake">Bremse</button>
+<button class="btn" id="cruise">Auto</button>
+<div id="toast"></div>
+<div id="shop"><div id="shopInner"><button id="close">Schließen</button><h2>🚲 Fahrradladen</h2><div id="bikeList"></div></div></div>
+<div id="start"><h1>Cozy Bike World</h1><p>Eine endlose, ruhige Landschaft voller Dörfer.</p><p>◀ ▶ lenken · <b>Treten</b> halten · <b>Auto</b> = Tempomat</p><div class="go">Losfahren</div></div>
+
+<script>var module={exports:{}};var exports=module.exports;</script>
+<script src="three.cjs"></script>
+<script>
+"use strict";
+const THREE = module.exports;
+
+// ---------- Save data ----------
+const BIKES = [
+  {id:"holland", name:"Hollandrad", price:0, kmh:20, acc:2.0, off:0.55, color:0x2f6f5e, desc:"Gemütlich und aufrecht."},
+  {id:"trekking", name:"Trekkingrad", price:150, kmh:26, acc:2.6, off:0.7, color:0xc8553d, desc:"Der Allrounder für lange Touren."},
+  {id:"mtb", name:"Mountainbike", price:350, kmh:25, acc:2.9, off:0.95, color:0xe0a100, desc:"Fährt sich auch auf Wiesen fast wie auf Wegen."},
+  {id:"road", name:"Rennrad", price:600, kmh:36, acc:3.2, off:0.45, color:0x1d4e89, desc:"Schnell auf Wegen, schwer im Gras."},
+  {id:"ebike", name:"E-Bike", price:1200, kmh:42, acc:4.2, off:0.75, color:0x6b4caf, desc:"Rückenwind auf Knopfdruck."},
+  {id:"gold", name:"Goldenes Retro-Rad", price:2500, kmh:46, acc:4.6, off:0.9, color:0xd4af37, desc:"Ein Schmuckstück für echte Entdecker."}
+];
+let save = {coins:0, total:0, qLevel:1, qTarget:0.5, qProg:0, owned:["holland"], bike:"holland", music:true};
+try { const s = JSON.parse(localStorage.getItem("cozybike")); if (s) Object.assign(save, s); } catch(e) {}
+function persist(){ try { localStorage.setItem("cozybike", JSON.stringify(save)); } catch(e) {} }
+const bikeDef = () => BIKES.find(b => b.id === save.bike) || BIKES[0];
+
+// ---------- Noise & world functions ----------
+function hash(x, z){ let h = (Math.imul(x|0, 374761393) + Math.imul(z|0, 668265263))|0; h = Math.imul(h ^ (h>>>13), 1274126177); return ((h ^ (h>>>16))>>>0) / 4294967296; }
+function vnoise(x, z){ const xi=Math.floor(x), zi=Math.floor(z), xf=x-xi, zf=z-zi; const u=xf*xf*(3-2*xf), v=zf*zf*(3-2*zf);
+  const a=hash(xi,zi), b=hash(xi+1,zi), c=hash(xi,zi+1), d=hash(xi+1,zi+1); return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v; }
+function fbm(x, z){ let s=0, a=0.5, f=1; for (let i=0;i<4;i++){ s+=a*vnoise(x*f+i*17.3, z*f-i*9.1); f*=2.03; a*=0.5; } return s/0.9375; }
+const smooth = (a,b,x) => { const t=Math.min(1,Math.max(0,(x-a)/(b-a))); return t*t*(3-2*t); };
+function roadX(z){ return 55*Math.sin(z/310) + 25*Math.sin(z/123+1.3); }
+const VSP = 520;
+function villageOf(z){ const vi = Math.round(z/VSP); if (vi !== 0 && hash(vi, 7) > 0.72) return null; const cz = vi*VSP; return {vi, cz, cx: roadX(cz)}; }
+function baseH(z){ return 3*Math.sin(z/180) + 2*Math.sin(z/77+2); }
+function flatFactor(x, z){
+  let f = smooth(5, 42, Math.abs(x - roadX(z)));
+  const v = villageOf(z); if (v){ const d = Math.hypot(x-v.cx, z-v.cz); f = Math.min(f, smooth(55, 95, d)); }
+  return f;
+}
+function height(x, z){
+  const hills = (fbm(x*0.0075, z*0.0075)-0.5)*46 + (vnoise(x*0.06, z*0.06)-0.5)*1.4;
+  return baseH(z) + hills*flatFactor(x, z);
+}
+
+// ---------- Renderer / scene ----------
+const renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:"high-performance"});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.6));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const FOG = new THREE.Color(0xdfe6e4);
+scene.fog = new THREE.Fog(FOG, 70, 320);
+const camera = new THREE.PerspectiveCamera(62, innerWidth/innerHeight, 0.2, 1200);
+
+const hemi = new THREE.HemisphereLight(0xcfe4ff, 0x56713f, 0.95); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffe7c4, 2.7);
+const SUN_OFF = new THREE.Vector3(-70, 85, 45);
+sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, {left:-55, right:55, top:55, bottom:-55, near:10, far:260});
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04;
+scene.add(sun); scene.add(sun.target);
+
+// sky dome with warm horizon and sun glow
+const skyMat = new THREE.ShaderMaterial({side:THREE.BackSide, depthWrite:false, fog:false,
+  uniforms:{sunDir:{value:SUN_OFF.clone().normalize()}},
+  vertexShader:`varying vec3 vP; void main(){ vP=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);} `,
+  fragmentShader:`varying vec3 vP; uniform vec3 sunDir; void main(){ float h=clamp(vP.y,-0.2,1.0);
+    vec3 top=vec3(0.36,0.58,0.86), hor=vec3(0.92,0.90,0.84), warm=vec3(1.0,0.82,0.6);
+    vec3 c=mix(hor,top,pow(max(h,0.0),0.55)); float s=max(dot(vP,sunDir),0.0);
+    c+=warm*pow(s,8.0)*0.35+vec3(1.0,0.95,0.85)*pow(s,400.0)*2.0; if(h<0.0) c=hor;
+    gl_FragColor=vec4(c,1.0);} `});
+const sky = new THREE.Mesh(new THREE.SphereGeometry(900, 32, 16), skyMat); scene.add(sky);
+
+// soft clouds
+const cloudMat = new THREE.MeshLambertMaterial({color:0xffffff, transparent:true, opacity:0.85, fog:false});
+const clouds = new THREE.Group(); scene.add(clouds);
+for (let i=0;i<14;i++){ const g=new THREE.Group(); for(let j=0;j<5;j++){ const m=new THREE.Mesh(new THREE.SphereGeometry(18+Math.random()*14,10,8),cloudMat); m.position.set(j*22-44,Math.random()*8,Math.random()*16); m.scale.y=0.45; g.add(m);} const a=Math.random()*Math.PI*2, r=350+Math.random()*250; g.position.set(Math.cos(a)*r,160+Math.random()*60,Math.sin(a)*r); g.rotation.y=Math.random()*3; clouds.add(g); }
+
+// ---------- Procedural textures ----------
+function canvasTex(size, draw, rep){ const c=document.createElement("canvas"); c.width=c.height=size; const g=c.getContext("2d"); draw(g,size);
+  const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(rep,rep); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; return t; }
+const grassTex = canvasTex(256, (g,s)=>{ g.fillStyle="#7f9f63"; g.fillRect(0,0,s,s);
+  for(let i=0;i<9000;i++){ const l=60+Math.random()*40; g.fillStyle=`hsl(${85+Math.random()*25},${30+Math.random()*25}%,${l*0.45}%)`; g.fillRect(Math.random()*s,Math.random()*s,1+Math.random()*2,2+Math.random()*4);} }, 20);
+const pathTex = canvasTex(256, (g,s)=>{ g.fillStyle="#b8a079"; g.fillRect(0,0,s,s);
+  for(let i=0;i<7000;i++){ const l=50+Math.random()*30; g.fillStyle=`hsl(${32+Math.random()*10},${20+Math.random()*15}%,${l}%)`; const r=Math.random()*2.2; g.fillRect(Math.random()*s,Math.random()*s,r,r);} }, 1);
+pathTex.repeat.set(1, 1);
+
+// ---------- Materials & shared geometry ----------
+const M = (c, o={}) => new THREE.MeshStandardMaterial(Object.assign({color:c, roughness:0.85, metalness:0}, o));
+const groundMat = new THREE.MeshStandardMaterial({map:grassTex, vertexColors:true, roughness:0.95});
+const pathMat = new THREE.MeshStandardMaterial({map:pathTex, roughness:1, polygonOffset:true, polygonOffsetFactor:-2, polygonOffsetUnits:-2});
+const trunkMat = M(0x6b4a33), leafMats=[M(0x4d7a3a),M(0x5f8a40),M(0x3f6b35),M(0x7a9a45)], pineMat = M(0x2f5a3a);
+const trunkGeo = new THREE.CylinderGeometry(0.18, 0.28, 2.4, 6); trunkGeo.translate(0, 1.2, 0);
+const crownGeo = new THREE.IcosahedronGeometry(1.9, 1); { const p=crownGeo.attributes.position; for(let i=0;i<p.count;i++){ const k=0.85+Math.random()*0.3; p.setXYZ(i,p.getX(i)*k,p.getY(i)*k*0.9,p.getZ(i)*k);} crownGeo.computeVertexNormals(); crownGeo.translate(0,3.6,0); }
+const pineGeo = new THREE.ConeGeometry(1.7, 5.2, 8); pineGeo.translate(0, 4.4, 0);
+const rockGeo = new THREE.DodecahedronGeometry(0.7, 0); const rockMat = M(0x8d8a82);
+const flowerGeo = new THREE.SphereGeometry(0.09, 5, 4); const flowerMats=[M(0xf2e9d8),M(0xe8b04a),M(0xd86a7a),M(0x9a8ad8)];
+const dummy = new THREE.Object3D();
+
+// ---------- Chunks ----------
+const S = 110, SEG = 34, RANGE = 2;
+const chunks = new Map(), roads = new Map(), villages = new Map();
+
+function makeChunk(cx, cz){
+  const g = new THREE.Group();
+  const geo = new THREE.PlaneGeometry(S, S, SEG, SEG); geo.rotateX(-Math.PI/2);
+  const pos = geo.attributes.position, col = new Float32Array(pos.count*3), uv = geo.attributes.uv;
+  const ox = cx*S, oz = cz*S;
+  for (let i=0;i<pos.count;i++){
+    const x = pos.getX(i)+ox, z = pos.getZ(i)+oz, h = height(x, z);
+    pos.setY(i, h); uv.setXY(i, x/S, z/S);
+    const n = vnoise(x*0.02, z*0.02), m = vnoise(x*0.1+50, z*0.1);
+    const dry = smooth(0.55, 0.9, n);
+    let r=0.86+m*0.18-dry*0.05, gg=0.95+m*0.12-dry*0.12, b=0.78+m*0.1-dry*0.2;
+    const dr = Math.abs(x-roadX(z)); if (dr < 7){ const t = smooth(7,4,dr); r+=t*0.2; gg+=t*0.05; b+=t*0.05; }
+    col[i*3]=r; col[i*3+1]=gg; col[i*3+2]=b;
+  }
+  geo.setAttribute("color", new THREE.BufferAttribute(col, 3)); geo.computeVertexNormals();
+  const ground = new THREE.Mesh(geo, groundMat); ground.position.set(ox, 0, oz); ground.receiveShadow = true; g.add(ground);
+
+  // vegetation
+  let seed = Math.floor(hash(cx*31+7, cz*17+3)*1e9);
+  const rnd = () => (seed = (Math.imul(seed, 1664525) + 1013904223)>>>0) / 4294967296;
+  const trees = [], pines = [], rocks = [], flowers = [[],[],[],[]];
+  const forest = vnoise(cx*0.7+3, cz*0.7-5);
+  const nTrees = Math.floor(18 + forest*55);
+  for (let i=0;i<nTrees;i++){
+    const x = ox+(rnd()-0.5)*S, z = oz+(rnd()-0.5)*S;
+    if (Math.abs(x-roadX(z)) < 8) continue;
+    const v = villageOf(z); if (v && Math.hypot(x-v.cx, z-v.cz) < 70) continue;
+    const t = {x, z, y:height(x,z), s:0.75+rnd()*0.7, r:rnd()*6.28};
+    (rnd() < 0.35 + forest*0.3 ? pines : trees).push(t);
+  }
+  for (let i=0;i<10;i++){ const x=ox+(rnd()-0.5)*S, z=oz+(rnd()-0.5)*S; if (Math.abs(x-roadX(z))<5) continue; rocks.push({x,z,y:height(x,z),s:0.4+rnd()*1.3,r:rnd()*6}); }
+  for (let i=0;i<260;i++){ const x=ox+(rnd()-0.5)*S, z=oz+(rnd()-0.5)*S; if (Math.abs(x-roadX(z))<4) continue; flowers[Math.floor(rnd()*4)].push({x,z,y:height(x,z)+0.12,s:0.7+rnd()*0.8,r:0}); }
+  const inst = (geo, mat, list, shadow=true) => { if (!list.length) return; const im = new THREE.InstancedMesh(geo, mat, list.length);
+    list.forEach((t,i)=>{ dummy.position.set(t.x, t.y, t.z); dummy.rotation.set(0, t.r, 0); dummy.scale.setScalar(t.s); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+    im.castShadow = shadow; im.receiveShadow = true; g.add(im); };
+  inst(trunkGeo, trunkMat, trees.concat(pines)); inst(crownGeo, leafMats[(cx*7+cz*3&3+4)%4], trees); inst(pineGeo, pineMat, pines);
+  inst(rockGeo, rockMat, rocks); flowers.forEach((f,i)=>inst(flowerGeo, flowerMats[i], f, false));
+  scene.add(g); return g;
+}
+
+function makeRoad(cz){
+  const z0 = cz*S - S/2, steps = 40, w = 3.0, verts = [], uvs = [], idx = [];
+  for (let i=0;i<=steps;i++){
+    const z = z0 + (i/steps)*S, x = roadX(z), dx = (roadX(z+0.5)-roadX(z-0.5));
+    const len = Math.hypot(dx, 1), nx = 1/len, nz = -dx/len;
+    for (const sgn of [-1, 1]){ const px = x+nx*w*sgn, pz = z+nz*w*sgn; verts.push(px, height(px,pz)+0.06, pz); uvs.push(sgn<0?0:1, z/6); }
+    if (i<steps){ const a=i*2; idx.push(a,a+2,a+1, a+1,a+2,a+3); }
+  }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(verts,3)); geo.setAttribute("uv", new THREE.Float32BufferAttribute(uvs,2)); geo.setIndex(idx); geo.computeVertexNormals();
+  const m = new THREE.Mesh(geo, pathMat); m.receiveShadow = true; scene.add(m); return m;
+}
+
+// ---------- People (NPCs) ----------
+const skinMats=[M(0xf1c9a5),M(0xd9a47c),M(0xa8714c),M(0x6e4a32)];
+const clothMats=[0x5b7db1,0xc8553d,0x8cbf6a,0xe8b04a,0x6b4caf,0x3a3631,0xf2e9d8,0x2f6f5e,0xd86a7a].map(c=>M(c));
+const hairMats=[M(0x2b1d14),M(0x5a3a22),M(0xc9a35a),M(0x8a8580),M(0x1a1a1a)];
+const box = (w,h,d,mat) => { const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat); m.castShadow=true; return m; };
+function makePerson(r){
+  const p = new THREE.Group(), skin=skinMats[Math.floor(r()*4)], shirt=clothMats[Math.floor(r()*9)], pants=clothMats[Math.floor(r()*9)];
+  const hip = new THREE.Group(); hip.position.y = 0.9; p.add(hip);
+  const torso = box(0.42,0.6,0.24,shirt); torso.position.y = 0.32; hip.add(torso);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.15,12,10), skin); head.position.y=0.8; head.castShadow=true; hip.add(head);
+  const hair = new THREE.Mesh(new THREE.SphereGeometry(0.16,10,8,0,6.29,0,1.6), hairMats[Math.floor(r()*5)]); hair.position.y=0.83; hip.add(hair);
+  const limb = (x, y, len, mat, parent) => { const piv=new THREE.Group(); piv.position.set(x,y,0); const l=box(0.13,len,0.14,mat); l.position.y=-len/2; piv.add(l); parent.add(piv); return piv; };
+  const legL = limb(-0.11,0,0.88,pants,hip), legR = limb(0.11,0,0.88,pants,hip);
+  const armL = limb(-0.28,0.58,0.58,shirt,hip), armR = limb(0.28,0.58,0.58,shirt,hip);
+  const s = 0.9+r()*0.2; p.scale.setScalar(s);
+  p.userData = {hip, legL, legR, armL, armR, torso};
+  return p;
+}
+function animPerson(npc, t, dt){
+  const u = npc.mesh.userData, ph = t*6 + npc.phase;
+  if (npc.mode === "walk"){
+    const tx=npc.tx, tz=npc.tz, dx=tx-npc.x, dz=tz-npc.z, d=Math.hypot(dx,dz);
+    if (d < 0.5){ npc.pick(); } else { npc.x += dx/d*npc.speed*dt; npc.z += dz/d*npc.speed*dt; npc.mesh.rotation.y = Math.atan2(dx,dz); }
+    const sw = Math.sin(ph)*0.6; u.legL.rotation.x=sw; u.legR.rotation.x=-sw; u.armL.rotation.x=-sw*0.8; u.armR.rotation.x=sw*0.8; u.hip.position.y=0.9+Math.abs(Math.cos(ph))*0.04; u.hip.rotation.x=0;
+  } else if (npc.mode === "sit"){
+    u.hip.position.y=0.5; u.legL.rotation.x=u.legR.rotation.x=-1.5; u.armL.rotation.x=u.armR.rotation.x=-0.4; u.hip.rotation.x=Math.sin(t*0.7+npc.phase)*0.04;
+  } else if (npc.mode === "work"){
+    const s = Math.sin(t*3.2+npc.phase); u.hip.rotation.x = 0.35+s*0.15; u.armL.rotation.x=u.armR.rotation.x=-1.0-s*0.9; u.legL.rotation.x=0.15; u.legR.rotation.x=-0.15; u.hip.position.y=0.86;
+  } else { // idle / chat
+    u.hip.rotation.x=0; u.legL.rotation.x=u.legR.rotation.x=0; u.armL.rotation.x=Math.sin(t*1.3+npc.phase)*0.15; u.armR.rotation.x=-0.2+Math.sin(t*2.1+npc.phase)*0.35; u.hip.position.y=0.9;
+  }
+  npc.mesh.position.set(npc.x, height(npc.x, npc.z), npc.z);
+  npc.timer -= dt; if (npc.timer < 0 && npc.flex) npc.switchMode();
+}
+const npcs = [];
+
+// ---------- Villages ----------
+const wallMats=[M(0xf2e9d8),M(0xefe0b9),M(0xe9c9a1),M(0xd9b48f),M(0xf5f0e6)], roofMats=[M(0x8e3b2f),M(0x6b3a2a),M(0x5a4a42),M(0x9c5a3c)];
+const woodMat = M(0x8a6a4a), winMat = M(0x37505f,{roughness:0.25,metalness:0.2}), doorMat = M(0x5a3a25);
+function makeHouse(r){
+  const g=new THREE.Group(), w=6+r()*3, d=5.5+r()*2.5, h=3.2+r()*1.6;
+  const wall=box(w,h,d,wallMats[Math.floor(r()*5)]); wall.position.y=h/2; wall.receiveShadow=true; g.add(wall);
+  const roofGeo=new THREE.CylinderGeometry(0.01,1,1,4,1); roofGeo.rotateY(Math.PI/4); roofGeo.scale(w*0.78,2.2+r(),d*0.78);
+  const roof=new THREE.Mesh(roofGeo, roofMats[Math.floor(r()*4)]); roof.position.y=h+1.1; roof.castShadow=true; g.add(roof);
+  const door=box(1.1,2.1,0.1,doorMat); door.position.set(0,1.05,d/2+0.03); g.add(door);
+  for (const sx of [-1,1]){ const win=box(1.1,1.0,0.08,winMat); win.position.set(sx*w*0.3,h*0.58,d/2+0.03); g.add(win); const fr=box(1.3,0.12,0.14,woodMat); fr.position.set(sx*w*0.3,h*0.58-0.56,d/2+0.06); g.add(fr); }
+  const chim=box(0.6,1.6,0.6,M(0x7a6a62)); chim.position.set(w*0.25,h+1.6,-d*0.15); g.add(chim);
+  return g;
+}
+function makeBench(){ const g=new THREE.Group(); const seat=box(1.8,0.1,0.5,woodMat); seat.position.y=0.48; g.add(seat); const back=box(1.8,0.5,0.08,woodMat); back.position.set(0,0.8,-0.22); g.add(back);
+  for (const sx of [-0.8,0.8]){ const l=box(0.08,0.48,0.45,M(0x3a3631)); l.position.set(sx,0.24,0); g.add(l);} return g; }
+function makeVillage(v){
+  const g = new THREE.Group(); scene.add(g);
+  let seed = Math.floor(hash(v.vi, 99)*1e9); const r = () => (seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296;
+  const place = (obj, x, z, ry) => { obj.position.set(x, height(x,z), z); obj.rotation.y = ry; g.add(obj); };
+  const spots = [], benches = [];
+  for (let k=-3;k<=3;k++){
+    for (const side of [-1,1]){
+      if (r() < 0.2) continue;
+      const z = v.cz + k*17 + (r()-0.5)*4, rx = roadX(z), off = 13+r()*5, x = rx + side*off;
+      const dx = roadX(z+0.5)-roadX(z-0.5), ang = Math.atan2(dx,1);
+      place(makeHouse(r), x, z, ang + (side<0 ? Math.PI/2 : -Math.PI/2));
+      spots.push({x: rx + side*(off-5.5), z});
+      if (r() < 0.4){ // garden fence
+        for (let f=0; f<4; f++){ const post=box(0.1,0.8,0.1,woodMat); place(post, rx+side*(off+5), z-4+f*2.5, 0); }
+      }
+    }
+  }
+  // village square with a well, linden tree and benches
+  const sqx = v.cx + 9*(r()<0.5?-1:1), sqz = v.cz + 3;
+  const well = new THREE.Group(); const ring=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.2,0.9,16,1,true),M(0x9a948a)); ring.position.y=0.45; ring.castShadow=true; well.add(ring);
+  const wroof=new THREE.Mesh(new THREE.ConeGeometry(1.5,0.9,4),roofMats[0]); wroof.position.y=2.6; wroof.rotation.y=Math.PI/4; wroof.castShadow=true; well.add(wroof);
+  for (const sx of [-0.9,0.9]){ const p=box(0.12,2.2,0.12,woodMat); p.position.set(sx,1.1,0); well.add(p); }
+  place(well, sqx, sqz, 0);
+  for (let b=0;b<3;b++){ const a=b*2.1+0.5, bx=sqx+Math.cos(a)*4.5, bz=sqz+Math.sin(a)*4.5; place(makeBench(), bx, bz, -a-Math.PI/2); benches.push({x:bx, z:bz, ry:-a-Math.PI/2}); }
+  // market stall
+  const stall=new THREE.Group(); const top=box(3,0.1,2,M(0xc8553d)); top.position.y=2.3; stall.add(top); const tab=box(2.8,0.1,1.2,woodMat); tab.position.y=0.95; stall.add(tab);
+  for (const [px,pz] of [[-1.4,-0.9],[1.4,-0.9],[-1.4,0.9],[1.4,0.9]]){ const p=box(0.1,2.3,0.1,woodMat); p.position.set(px,1.15,pz); stall.add(p); }
+  for (let i=0;i<8;i++){ const f=new THREE.Mesh(new THREE.SphereGeometry(0.13,8,6), [M(0xd84a3a),M(0xe8b04a),M(0x8cbf6a)][i%3]); f.position.set(-1.1+i*0.3,1.1,0.1); stall.add(f); }
+  place(stall, sqx - 7, sqz + 5, 0.3);
+  // wood pile workplace
+  const wx = sqx + 8, wz = sqz - 6; for (let i=0;i<6;i++){ const l=new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.18,1.4,8),woodMat); l.rotation.z=Math.PI/2; l.castShadow=true; l.position.set(wx+0.0, height(wx,wz)+0.2+Math.floor(i/3)*0.35, wz+(i%3)*0.38); g.add(l); }
+
+  // villagers
+  const list = [];
+  const nN = 7 + Math.floor(r()*5);
+  for (let i=0;i<nN;i++){
+    const mesh = makePerson(r); scene.add(mesh);
+    const npc = {mesh, x:sqx+(r()-0.5)*16, z:sqz+(r()-0.5)*30, tx:0, tz:0, speed:0.9+r()*0.5, phase:r()*6, mode:"walk", timer:5+r()*10, flex:true, bench:null,
+      pick(){ const s = spots[Math.floor(Math.random()*spots.length)] || {x:sqx, z:sqz}; this.tx = s.x+(Math.random()-0.5)*3; this.tz = s.z+(Math.random()-0.5)*3; },
+      switchMode(){ this.timer = 8+Math.random()*14; const roll=Math.random();
+        if (this.bench){ this.bench.used=false; this.bench=null; }
+        if (roll<0.55){ this.mode="walk"; this.pick(); }
+        else if (roll<0.75){ const b=benches.find(b=>!b.used); if (b){ b.used=true; this.bench=b; this.mode="sit"; this.x=b.x; this.z=b.z; this.mesh.rotation.y=b.ry; } else this.mode="idle"; }
+        else this.mode="idle"; }};
+    if (i === 0){ npc.flex=false; npc.mode="work"; npc.x=wx-1.4; npc.z=wz+0.4; mesh.rotation.y=Math.PI/2; }
+    else if (i === 1){ npc.flex=false; npc.mode="idle"; npc.x=sqx-7; npc.z=sqz+6.6; mesh.rotation.y=0.3+Math.PI; } // market seller
+    else npc.pick();
+    list.push(npc); npcs.push(npc);
+  }
+  return {group:g, npcs:list};
+}
+
+// wanderers along the path outside villages
+const wanderers = new Map();
+function makeWanderer(cz){
+  if (hash(cz, 41) > 0.45) return null;
+  const r = Math.random, z = cz*S + (hash(cz,5)-0.5)*S, side = hash(cz,9)<0.5?-1:1;
+  const mesh = makePerson(r); scene.add(mesh);
+  const npc = {mesh, x:roadX(z)+side*3.8, z, tx:0, tz:0, speed:1.0, phase:r()*6, mode:"walk", timer:999, flex:false, dir:hash(cz,13)<0.5?-1:1, side,
+    pick(){ this.dir*=-1; const z2=this.z+this.dir*40; this.tx=roadX(z2)+this.side*3.8; this.tz=z2; }};
+  npc.pick(); npcs.push(npc); return npc;
+}
+
+function disposeGroup(g){ scene.remove(g); g.traverse(o=>{ if (o.isInstancedMesh) o.dispose(); if (o.geometry && o.geometry!==trunkGeo && o.geometry!==crownGeo && o.geometry!==pineGeo && o.geometry!==rockGeo && o.geometry!==flowerGeo) o.geometry.dispose(); }); }
+function removeNpc(n){ scene.remove(n.mesh); n.mesh.traverse(o=>o.geometry&&o.geometry.dispose()); const i=npcs.indexOf(n); if(i>=0) npcs.splice(i,1); }
+
+function updateWorld(px, pz){
+  const ccx = Math.round(px/S), ccz = Math.round(pz/S), want = new Set(), wantRow = new Set();
+  for (let dz=-RANGE; dz<=RANGE; dz++){ wantRow.add(ccz+dz); for (let dx=-RANGE; dx<=RANGE; dx++) want.add((ccx+dx)+","+(ccz+dz)); }
+  let built = 0;
+  for (const k of want) if (!chunks.has(k) && built < 2){ const [a,b]=k.split(",").map(Number); chunks.set(k, makeChunk(a,b)); built++; }
+  for (const [k,g] of chunks) if (!want.has(k)){ disposeGroup(g); chunks.delete(k); }
+  for (const r of wantRow){ if (!roads.has(r)) roads.set(r, makeRoad(r)); if (!wanderers.has(r)) wanderers.set(r, makeWanderer(r)); }
+  for (const [r,m] of roads) if (!wantRow.has(r)){ scene.remove(m); m.geometry.dispose(); roads.delete(r); const w=wanderers.get(r); if (w) removeNpc(w); wanderers.delete(r); }
+  const v = villageOf(pz); const near = new Set();
+  for (const off of [-VSP, 0, VSP]){ const vv = villageOf(pz+off); if (vv && Math.abs(vv.cz-pz) < 330) near.add(vv.vi); if (vv && !villages.has(vv.vi) && Math.abs(vv.cz-pz) < 330) villages.set(vv.vi, makeVillage(vv)); }
+  for (const [vi,obj] of villages) if (!near.has(vi)){ disposeGroup(obj.group); obj.npcs.forEach(removeNpc); villages.delete(vi); }
+  return built;
+}
+
+// ---------- Bicycle ----------
+const bike = new THREE.Group(); scene.add(bike);
+let bikeParts = null;
+function cyl(a, b, r, mat){ const d=new THREE.Vector3().subVectors(b,a), m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),8),mat); m.position.copy(a).add(b).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), d.normalize()); m.castShadow=true; return m; }
+function buildBike(){
+  while (bike.children.length) { const c=bike.children.pop(); c.traverse(o=>o.geometry&&o.geometry.dispose()); }
+  const def = bikeDef(), frame = M(def.color, {roughness:0.35, metalness:0.5}), dark = M(0x1e1e1e,{roughness:0.6}), chrome = M(0xcfd3d6,{roughness:0.2,metalness:0.9});
+  const tire = def.id==="mtb" ? 0.065 : def.id==="road" ? 0.022 : 0.04, R = 0.34;
+  const lean = new THREE.Group(); bike.add(lean);
+  const mkWheel = z => { const w=new THREE.Group(); const t=new THREE.Mesh(new THREE.TorusGeometry(R,tire,10,32),dark); t.rotation.y=Math.PI/2; t.castShadow=true; w.add(t);
+    const rim=new THREE.Mesh(new THREE.TorusGeometry(R-tire,0.012,6,32),chrome); rim.rotation.y=Math.PI/2; w.add(rim);
+    for(let i=0;i<8;i++){ const s=new THREE.Mesh(new THREE.CylinderGeometry(0.004,0.004,(R-tire)*2,3),chrome); s.rotation.x=i*Math.PI/8; w.add(s);} w.position.set(0,R+tire,z); lean.add(w); return w; };
+  const wf = mkWheel(0.55), wb = mkWheel(-0.55), Y = R+tire;
+  const V = (x,y,z)=>new THREE.Vector3(x,y,z);
+  const bb=V(0,Y-0.02,0), seat=V(0,Y+0.55,-0.18), head=V(0,Y+0.6,0.38), steerB=V(0,Y,0.55);
+  lean.add(cyl(bb,seat,0.022,frame), cyl(seat,head,0.022,frame), cyl(bb,head,0.024,frame), cyl(head,steerB,0.018,frame), cyl(bb,V(0,Y,-0.55),0.016,frame), cyl(seat,V(0,Y,-0.55),0.016,frame));
+  const bar = cyl(V(-0.28,Y+0.78,0.34),V(0.28,Y+0.78,0.34),0.014,dark); lean.add(bar, cyl(head,V(0,Y+0.78,0.34),0.016,chrome));
+  const saddle = box(0.14,0.06,0.28,M(0x4a3426)); saddle.position.set(0,Y+0.6,-0.22); lean.add(saddle);
+  if (def.id==="holland" || def.id==="gold"){ const basket=box(0.34,0.24,0.26,M(0xb08a5a)); basket.position.set(0,Y+0.62,0.62); lean.add(basket); }
+  if (def.id==="ebike"){ const bat=box(0.1,0.12,0.42,M(0x222222)); bat.position.set(0,Y+0.25,0.18); bat.rotation.x=-0.5; lean.add(bat); }
+  const crank = new THREE.Group(); crank.position.copy(bb); lean.add(crank);
+  const pedL=box(0.1,0.03,0.06,dark); pedL.position.set(-0.12,0.16,0); const pedR=box(0.1,0.03,0.06,dark); pedR.position.set(0.12,-0.16,0); crank.add(pedL,pedR);
+  // rider
+  const rider = makePerson(()=>0.3); const ru = rider.userData; rider.position.set(0, Y-0.3, -0.24); lean.add(rider);
+  ru.hip.rotation.x = def.id==="road" ? 0.75 : 0.35; ru.armL.rotation.x = ru.armR.rotation.x = -1.1;
+  bikeParts = {lean, wf, wb, crank, rider: ru, R:Y};
+}
+buildBike();
+
+// ---------- Player state & input ----------
+const st = {x: roadX(0), z: 0, y: 0, head: 0, speed: 0, steer: 0, crank: 0, lean: 0, pitch: 0};
+st.head = Math.atan2(roadX(1)-roadX(0), 1);
+const input = {left:false, right:false, pedal:false, brake:false, cruise:false};
+function bindBtn(id, key){ const el=document.getElementById(id);
+  const on=e=>{ e.preventDefault(); input[key]=true; el.classList.add("on"); startAudio(); }, off=e=>{ e.preventDefault(); input[key]=false; el.classList.remove("on"); };
+  el.addEventListener("touchstart",on,{passive:false}); el.addEventListener("touchend",off); el.addEventListener("touchcancel",off); el.addEventListener("mousedown",on); el.addEventListener("mouseup",off); el.addEventListener("mouseleave",off); }
+bindBtn("left","left"); bindBtn("right","right"); bindBtn("pedal","pedal"); bindBtn("brake","brake");
+const cruiseBtn = document.getElementById("cruise");
+const toggleCruise = e => { e.preventDefault(); input.cruise=!input.cruise; cruiseBtn.classList.toggle("on", input.cruise); startAudio(); };
+cruiseBtn.addEventListener("touchstart", toggleCruise, {passive:false}); cruiseBtn.addEventListener("mousedown", toggleCruise);
+const KEYS = {ArrowLeft:"left", a:"left", ArrowRight:"right", d:"right", ArrowUp:"pedal", w:"pedal", ArrowDown:"brake", s:"brake"};
+addEventListener("keydown", e=>{ if (KEYS[e.key]) input[KEYS[e.key]]=true; startAudio(); });
+addEventListener("keyup", e=>{ if (KEYS[e.key]) input[KEYS[e.key]]=false; });
+
+// ---------- HUD, quests, shop ----------
+const $ = id => document.getElementById(id);
+const fmt = (n, d=2) => n.toFixed(d).replace(".", ",");
+function toast(msg){ const t=$("toast"); t.innerHTML=msg; t.style.opacity=1; clearTimeout(toast.h); toast.h=setTimeout(()=>t.style.opacity=0, 3200); }
+function questReward(){ return Math.round(40 * Math.pow(1.25, save.qLevel-1)); }
+function updateHud(){
+  $("speed").textContent = Math.round(st.speed*3.6) + " km/h";
+  $("coins").textContent = "🪙 " + Math.floor(save.coins);
+  $("dist").textContent = fmt(save.total) + " km gesamt";
+  $("qtitle").textContent = "Quest " + save.qLevel;
+  $("qtext").textContent = `Fahre ${fmt(save.qTarget)} km · ${fmt(Math.min(save.qProg, save.qTarget))} km geschafft · Belohnung 🪙 ${questReward()}`;
+  $("qfill").style.width = Math.min(100, save.qProg/save.qTarget*100) + "%";
+}
+function addDistance(km){
+  save.total += km; save.qProg += km; save.coins += km*30;
+  if (save.qProg >= save.qTarget){
+    const rew = questReward(); save.coins += rew;
+    toast(`🎉 Quest ${save.qLevel} geschafft! +${rew} Münzen<br><small>Nächste Quest: ${fmt(save.qTarget*1.25)} km (+25 %)</small>`);
+    save.qLevel++; save.qTarget *= 1.25; save.qProg = 0; chime();
+  }
+}
+function renderShop(){
+  $("bikeList").innerHTML = BIKES.map(b => {
+    const own = save.owned.includes(b.id), cur = save.bike===b.id;
+    const label = cur ? "Ausgewählt" : own ? "Fahren" : `Kaufen · 🪙 ${b.price}`;
+    const dis = cur || (!own && save.coins < b.price);
+    return `<div class="bike"><div class="sw" style="background:#${b.color.toString(16).padStart(6,"0")}"></div><div class="info"><b>${b.name}</b><br>${b.desc}<br>Max. ${b.kmh} km/h · Gelände ${Math.round(b.off*100)} %</div><button data-id="${b.id}" ${dis?"disabled":""}>${label}</button></div>`;
+  }).join("") + `<div style="font-size:13px;color:#7a6f62;margin-top:6px">Du hast 🪙 ${Math.floor(save.coins)}. Pro km gibt es 30 Münzen, dazu Quest-Belohnungen.</div>`;
+  $("bikeList").querySelectorAll("button").forEach(btn => btn.onclick = () => {
+    const b = BIKES.find(x=>x.id===btn.dataset.id);
+    if (!save.owned.includes(b.id)){ if (save.coins < b.price) return; save.coins -= b.price; save.owned.push(b.id); toast(`Neues Fahrrad: ${b.name} 🚲`); chime(); }
+    save.bike = b.id; persist(); buildBike(); renderShop(); updateHud();
+  });
+}
+$("shopBtn").onclick = () => { renderShop(); $("shop").style.display="flex"; };
+$("close").onclick = () => { $("shop").style.display="none"; };
+$("musicBtn").onclick = () => { save.music=!save.music; persist(); $("musicBtn").textContent = save.music ? "♪ Musik an" : "♪ Musik aus"; startAudio(); if (master) master.gain.setTargetAtTime(save.music?0.32:0, actx.currentTime, 0.4); };
+$("musicBtn").textContent = save.music ? "♪ Musik an" : "♪ Musik aus";
+$("start").onclick = () => { $("start").style.display="none"; startAudio(); };
+
+// ---------- Generative cozy music ----------
+let actx = null, master = null, bus = null, nextBar = 0, bar = 0;
+const CHORDS = [[48,55,64,67,71],[45,52,60,64,67],[41,48,57,60,64],[43,50,59,62,67]];
+const PENTA = [72,74,76,79,81,84,86];
+const mtof = m => 440*Math.pow(2,(m-69)/12);
+function startAudio(){
+  if (actx){ if (actx.state==="suspended") actx.resume(); return; }
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+  actx = new AC(); master = actx.createGain(); master.gain.value = save.music ? 0.32 : 0; master.connect(actx.destination);
+  const conv = actx.createConvolver(), len = actx.sampleRate*3.5, ir = actx.createBuffer(2, len, actx.sampleRate);
+  for (let c=0;c<2;c++){ const d=ir.getChannelData(c); for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6); }
+  conv.buffer = ir; const wet = actx.createGain(); wet.gain.value = 0.55; conv.connect(wet); wet.connect(master);
+  bus = actx.createGain(); bus.gain.value = 0.8; bus.connect(master); bus.connect(conv);
+  nextBar = actx.currentTime + 0.2; setInterval(schedule, 250);
+}
+function tone(freq, t, dur, type, vol, attack, cutoff){
+  const o=actx.createOscillator(), g=actx.createGain(), f=actx.createBiquadFilter();
+  o.type=type; o.frequency.value=freq; f.type="lowpass"; f.frequency.value=cutoff;
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+attack); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(f); f.connect(g); g.connect(bus); o.start(t); o.stop(t+dur+0.1);
+}
+function schedule(){
+  if (!actx || actx.state!=="running") return;
+  const BAR = 4.8;
+  while (nextBar < actx.currentTime + 1.0){
+    const ch = CHORDS[bar % 4], t = nextBar;
+    ch.forEach((n,i)=>{ if(i===0) tone(mtof(n-12),t,BAR+1,"sine",0.12,0.4,400); else { tone(mtof(n),t,BAR+1.5,"triangle",0.035,1.6,1100); tone(mtof(n)*1.004,t,BAR+1.5,"sine",0.03,1.8,900);} });
+    for (let s=0;s<8;s++){ if (Math.random()<0.38){ const n=PENTA[Math.floor(Math.random()*PENTA.length)]; tone(mtof(n), t+s*BAR/8, 1.6, "sine", 0.05, 0.01, 3000); } }
+    if (Math.random()<0.5){ const bt=t+Math.random()*BAR; for(let k=0;k<3;k++) bird(bt+k*0.13); }
+    nextBar += BAR; bar++;
+  }
+}
+function bird(t){ const o=actx.createOscillator(), g=actx.createGain(); o.type="sine"; const f0=2600+Math.random()*1400;
+  o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f0*1.5,t+0.08);
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(0.012,t+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t+0.11);
+  o.connect(g); g.connect(bus); o.start(t); o.stop(t+0.15); }
+function chime(){ if (!actx) return; const t=actx.currentTime; [76,79,84,88].forEach((n,i)=>tone(mtof(n),t+i*0.12,1.4,"sine",0.08,0.01,4000)); }
+window.onAppPause = () => { if (actx) actx.suspend(); persist(); };
+window.onAppResume = () => { if (actx) actx.resume(); };
+
+// ---------- Main loop ----------
+const clock = new THREE.Clock(); let saveTimer = 0, hudTimer = 0, elapsed = 0;
+const camPos = new THREE.Vector3(), camLook = new THREE.Vector3(); let camInit = false;
+while (updateWorld(st.x, st.z) > 0) {}
+function frame(){
+  const dt = Math.min(clock.getDelta(), 0.05); elapsed += dt;
+  const def = bikeDef(), vmax = def.kmh/3.6;
+  // terrain & surface
+  const onPath = Math.abs(st.x - roadX(st.z)) < 3.4;
+  const v = villageOf(st.z), inVillage = v && Math.hypot(st.x-v.cx, st.z-v.cz) < 60;
+  const surf = (onPath || inVillage) ? 1 : def.off;
+  const fx = Math.sin(st.head), fz = Math.cos(st.head);
+  const hA = height(st.x+fx*0.8, st.z+fz*0.8), hB = height(st.x-fx*0.8, st.z-fz*0.8), slope = (hA-hB)/1.6;
+  // drive
+  const pedal = input.pedal || input.cruise;
+  let acc = 0;
+  if (pedal) acc += def.acc * Math.max(0, 1 - st.speed/(vmax*surf));
+  acc -= 9.81*slope*0.55;
+  acc -= st.speed*0.04 + (surf<1 ? st.speed*0.25*(1-surf) : 0);
+  if (input.brake) acc -= 5.5;
+  st.speed = Math.max(0, st.speed + acc*dt);
+  if (!pedal && st.speed < 0.15 && slope > -0.02) st.speed = Math.max(0, st.speed - dt);
+  const steerIn = (input.left?1:0) - (input.right?1:0);
+  st.steer += (steerIn - st.steer) * Math.min(1, dt*5);
+  st.head += st.steer * 1.25 * Math.min(1, st.speed/2.5) * dt * (1 - Math.min(0.45, st.speed/30));
+  st.x += Math.sin(st.head)*st.speed*dt; st.z += Math.cos(st.head)*st.speed*dt;
+  st.y = height(st.x, st.z);
+  addDistance(st.speed*dt/1000);
+  // bike visuals
+  st.lean += ((-st.steer*Math.min(1,st.speed/6))*0.32 - st.lean) * Math.min(1, dt*4);
+  st.pitch += (Math.atan(slope) - st.pitch) * Math.min(1, dt*6);
+  bike.position.set(st.x, st.y, st.z); bike.rotation.set(0, st.head, 0); bikeParts.lean.rotation.set(-st.pitch, 0, st.lean);
+  const wr = st.speed*dt/bikeParts.R; bikeParts.wf.rotation.x += wr; bikeParts.wb.rotation.x += wr;
+  if (pedal && st.speed>0.3) st.crank += dt*(2.5+st.speed*0.9); bikeParts.crank.rotation.x = st.crank;
+  const ru = bikeParts.rider; ru.legL.rotation.x = -0.9 + Math.sin(st.crank)*0.5; ru.legR.rotation.x = -0.9 - Math.sin(st.crank)*0.5;
+  // camera
+  const back = 5.2 + st.speed*0.06, tgt = new THREE.Vector3(st.x - fx*back, st.y + 2.4, st.z - fz*back);
+  tgt.y = Math.max(tgt.y, height(tgt.x, tgt.z) + 1.2);
+  const look = new THREE.Vector3(st.x + fx*3, st.y + 1.1, st.z + fz*3);
+  if (!camInit){ camPos.copy(tgt); camLook.copy(look); camInit = true; }
+  camPos.lerp(tgt, Math.min(1, dt*3.2)); camLook.lerp(look, Math.min(1, dt*5));
+  camera.position.copy(camPos); camera.lookAt(camLook);
+  sky.position.copy(camera.position); clouds.position.set(camera.position.x*0.9, 0, camera.position.z*0.9); clouds.rotation.y += dt*0.002;
+  // sun follows player (shadow area)
+  sun.position.set(st.x + SUN_OFF.x, st.y + SUN_OFF.y, st.z + SUN_OFF.z); sun.target.position.set(st.x, st.y, st.z);
+  // world & NPCs
+  updateWorld(st.x, st.z);
+  for (const n of npcs){ if (Math.abs(n.z - st.z) < 160) animPerson(n, elapsed, dt); }
+  hudTimer += dt; if (hudTimer > 0.2){ hudTimer = 0; updateHud(); }
+  saveTimer += dt; if (saveTimer > 5){ saveTimer = 0; persist(); }
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+addEventListener("resize", () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix(); });
+updateHud(); frame();
+</script>
+</body>
+</html>
