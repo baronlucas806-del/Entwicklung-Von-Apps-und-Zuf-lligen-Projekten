@@ -1,0 +1,22 @@
+Schachassistent 2.0 für Windows
+
+Das Kompaktsetup prüft, ob Stockfish 17.1 schon installiert ist. Es kopiert eine passende Engine oder lädt sie einmalig vom offiziellen GitHub-Release. Das vollständige Setup enthält die Engine. Eine frühere App bleibt erhalten.
+
+Öffne dein Offline-Schachspiel mit einer neuen Partie. Das ganze Brett muss sichtbar sein. Klicke auf „Assistent starten“. Beim ersten Mal lernt das Programm die Figuren und die Seite, die unten steht. Spiele deine Züge selbst. Die Pfeile lassen Klicks durch.
+
+Wähle unter „Einstellungen · Design“ eine der vier Kacheln. Galaxy ist violett, Magma orange, Stock klassisch grün und Brilliant eisblau. Deine Auswahl wird gespeichert und gilt auch für die Markierung und die beiden Pfeile.
+
+1 ist die Empfehlung mit durchgezogener Linie. 2 ist die Alternative mit gestrichelter Linie. Beide haben die gleiche Farbe. Die Prozentzahl beschreibt die geschätzte Punktausbeute. Ein Sieg zählt voll und ein Remis halb. 50 % können auch ein praktisch sicheres Remis bedeuten. Die Zahl ist keine Gewinngarantie.
+
+Bei 3190 Elo rechnet Stockfish ohne künstliche Begrenzung. Aggressivität erlaubt offensivere Züge. Über „Engine …“ kannst du eine andere lokale UCI-Engine angeben. Ein leeres Feld verwendet die mitgelieferte Engine.
+
+Wenn das Brett fehlt, wähle den Bildschirm aus und klicke auf „Brett neu suchen“. Alternativ bei „Brett markieren“ ein Quadrat um alle 64 Felder ohne Rahmen ziehen. Ziehe die Ecken nach. W wechselt die Ausrichtung, Doppelklick bestätigt, Esc bricht ab. Ein Klick auf die Zuganzeige korrigiert das Zugrecht, wenn die Stellung das zulässt.
+
+Nach Designwechseln einmal die Grundstellung zeigen. Das Steuerfenster möglichst neben das Spiel legen. „Diagnose-Bild“ speichert nur auf Wunsch den Brettausschnitt inklusive Rand und die Stellung als PNG und JSON in %APPDATA%\SchachAssistent. Vorlagen, Einstellungen und Protokoll bleiben lokal. Während einer Analyse der gegnerischen Antwort kann die CPU-Auslastung steigen. „Assistent stoppen“ beendet auch die Engine.
+
+Quellcode und Hinweise zur GPL v3
+https://github.com/baronlucas806-del/Entwicklung-Von-Apps-und-Zuf-lligen-Projekten/tree/main/ChatGPT/Schachassistent
+Stockfish 17.1 ist unverändert. Quelle einschließlich Bauanleitung und Netzdateinamen
+https://github.com/official-stockfish/Stockfish/tree/sf_17.1
+https://github.com/official-stockfish/Stockfish/releases/tag/sf_17.1
+Die Lizenztexte liegen im Installationsordner unter Lizenzen und engine.
