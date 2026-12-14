@@ -1,4 +1,4 @@
-"""Pack the game's unmodified assets into one HTML file for local browser testing."""
+"""Pack the game's unmodified assets into one HTML file for Android and offline browser use."""
 from pathlib import Path
 import base64
 import re

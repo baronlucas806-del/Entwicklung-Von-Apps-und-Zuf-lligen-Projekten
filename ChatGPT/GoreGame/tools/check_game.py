@@ -1,22 +1,37 @@
 """Run with Playwright and Chromium. Tests the actual files from the signed APK."""
 from pathlib import Path
 import os
+import subprocess
+import sys
+import tempfile
 import zipfile
 from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parents[1]
 output = Path(os.environ.get("SCREENSHOTS", "/tmp/goregame"))
 output.mkdir(parents=True, exist_ok=True)
-types = {"js": "application/javascript", "css": "text/css", "svg": "image/svg+xml",
-         "ttf": "font/ttf", "html": "text/html"}
-
 with zipfile.ZipFile(root / "GoreGame.apk") as apk, sync_playwright() as pw:
+    document = apk.read("assets/index.html")
+    with tempfile.TemporaryDirectory() as tmp:
+        packed = Path(tmp) / "index.html"
+        subprocess.run([sys.executable, root / "tools/standalone.py", packed], check=True)
+        assert packed.read_bytes() == document, "APK is not current"
     for source in (root / "assets").iterdir():
-        assert apk.read("assets/" + source.name) == source.read_bytes(), source
+        if source.suffix == ".html":
+            continue
+        if source.suffix in {".ttf", ".svg"}:
+            import base64
+            assert base64.b64encode(source.read_bytes()) in document, source
+        elif source.suffix == ".js":
+            assert source.read_bytes().replace(b"</script", br"<\/script") in document, source
 
+    requested = []
     def serve(route):
-        asset = route.request.url.split("/")[-1]
-        route.fulfill(body=apk.read("assets/" + asset), content_type=types[asset.split(".")[-1]])
+        requested.append(route.request.url)
+        if route.request.url != "https://game.invalid/index.html":
+            route.abort()
+        else:
+            route.fulfill(body=document, content_type="text/html; charset=utf-8")
 
     browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM", "/usr/bin/chromium"),
                                  args=["--enable-unsafe-swiftshader", "--use-angle=swiftshader"])
@@ -24,7 +39,7 @@ with zipfile.ZipFile(root / "GoreGame.apk") as apk, sync_playwright() as pw:
     page.set_default_timeout(90000)
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
-    page.route("https://game.invalid/*", serve)
+    page.route("**/*", serve)
     page.goto("https://game.invalid/index.html")
     page.evaluate("document.fonts.ready")
     for w, h in [(800, 600), (844, 390), (960, 480)]:
@@ -72,6 +87,7 @@ with zipfile.ZipFile(root / "GoreGame.apk") as apk, sync_playwright() as pw:
     page.screenshot(path=output / "flight.png",timeout=90000)
     page.keyboard.press("Escape")
     assert page.evaluate("mode==='paused'")
+    assert set(requested) == {"https://game.invalid/index.html"}, requested
     assert not errors, errors
     print("APK assets, menu, settings, touch controls, pull, police, flight and pause passed")
     browser.close()

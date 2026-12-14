@@ -26,9 +26,9 @@ Gelbe Punkte auf der Minikarte markieren 18 Energiekerne, die dich beim Einsamme
 
 ## Projekt und Tests
 
-Die Spielwelt liegt in `assets`. `src/Game.java` lädt sie in einer Android WebView aus der APK. Die App fordert keine Internetberechtigung an. Als kompakte Sandbox hat sie eine begrenzte Insel, Außenbereiche und dekorativen Straßenverkehr. Die Autos lassen sich nicht fahren.
+Die Spielwelt liegt in `assets`. `src/Game.java` lädt sie als einzelne HTML-Datei aus der APK in eine Android WebView. Der Build bettet alle Skripte, Schriften und Grafiken in diese Datei ein. Die App fordert keine Internetberechtigung an. Als kompakte Sandbox hat sie eine begrenzte Insel, Außenbereiche und dekorativen Straßenverkehr. Die Autos lassen sich nicht fahren.
 
-Für einen eigenen Build brauchst du ein JDK ab 17, Android SDK Platform 35, Build Tools 35.0.0, Bash und zip. Das Skript verwendet `ANDROID_HOME` oder `ANDROID_SDK_ROOT`. Setze `GOREGAME_PASS` für den lokalen Entwicklungsschlüssel und starte `./build.sh`. Ein vorhandener eigener Schlüssel kann über `GOREGAME_KEYSTORE` angegeben werden. Ohne diese Angabe legt das Skript beim ersten Build einen Schlüssel unter `~/.android/goregame-dev.p12` an. Der private Schlüssel zur mitgelieferten APK liegt außerhalb des Repos. Ein eigener Build mit anderem Schlüssel kann die installierte APK nicht direkt aktualisieren.
+Für einen eigenen Build brauchst du ein JDK ab 17, Android SDK Platform 35, Build Tools 35.0.0, Bash, Python 3 und zip. Das Skript verwendet `ANDROID_HOME` oder `ANDROID_SDK_ROOT`. Setze `GOREGAME_PASS` für den lokalen Entwicklungsschlüssel und starte `./build.sh`. Ein vorhandener eigener Schlüssel kann über `GOREGAME_KEYSTORE` angegeben werden. Ohne diese Angabe legt das Skript beim ersten Build einen Schlüssel unter `~/.android/goregame-dev.p12` an. Der private Schlüssel zur mitgelieferten APK liegt außerhalb des Repos. Ein eigener Build mit anderem Schlüssel kann die installierte APK nicht direkt aktualisieren.
 
 ```sh
 sha256sum -c SHA256SUMS

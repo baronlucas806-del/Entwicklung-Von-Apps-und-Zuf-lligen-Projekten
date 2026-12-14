@@ -8,11 +8,10 @@ import android.widget.Button;
 import android.util.Log;
 import android.view.WindowManager;
 import android.webkit.*;
-import java.io.IOException;
 
 public final class Game extends Activity {
     private WebView view;
-    private static final String ORIGIN = "https://game.invalid/";
+    private static final String ENTRY = "file:///android_asset/index.html";
 
     // A single, offline origin for fonts, scripts and local saves. No JS bridge.
     private final class Assets extends WebViewClient {
@@ -35,30 +34,14 @@ public final class Game extends Activity {
             return true;
         }
         @Override public void onPageFinished(WebView w, String url) {
-            if (url.equals(ORIGIN + "index.html")) {
-                w.evaluateJavascript("typeof window.gameBack === 'function'",
+            if (url.equals(ENTRY)) {
+                w.evaluateJavascript("typeof THREE !== 'undefined' && typeof window.gameBack === 'function'",
                     new ValueCallback<String>() {
                         @Override public void onReceiveValue(String ok) {
                             Log.i("GoreGame", "Game scripts ready = " + ok);
                         }
                     });
             }
-        }
-        @Override public WebResourceResponse shouldInterceptRequest(WebView w, WebResourceRequest request) {
-            String url = request.getUrl().toString();
-            if (url.startsWith(ORIGIN)) {
-                String name = url.substring(ORIGIN.length());
-                if (name.matches("[A-Za-z0-9_-]+[.][a-z]+")) {
-                    String mime = name.endsWith(".js") ? "application/javascript" :
-                        name.endsWith(".css") ? "text/css" : name.endsWith(".svg") ? "image/svg+xml" :
-                        name.endsWith(".ttf") ? "font/ttf" : "text/html";
-                    try {
-                        return new WebResourceResponse(mime, name.endsWith(".ttf") ? null : "UTF-8",
-                            getAssets().open(name));
-                    } catch (IOException missing) { /* Return an empty response below. */ }
-                }
-            }
-            return new WebResourceResponse("text/plain", "UTF-8", null);
         }
     }
 
@@ -78,7 +61,7 @@ public final class Game extends Activity {
         settings.setBlockNetworkLoads(true);
         view.setWebViewClient(new Assets());
         setContentView(view);
-        view.loadUrl(ORIGIN + "index.html");
+        view.loadUrl(ENTRY);
     }
     @Override public void onWindowFocusChanged(boolean focus) {
         super.onWindowFocusChanged(focus);
