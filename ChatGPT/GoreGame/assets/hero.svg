@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+<defs>
+ <pattern id="dots" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><circle cx="4" cy="4" r="3" fill="#121025" opacity=".46"/></pattern>
+ <linearGradient id="fabric" x2=".3" y2="1"><stop stop-color="#ff4c29"/><stop offset=".55" stop-color="#fa173b"/><stop offset="1" stop-color="#af0646"/></linearGradient>
+ <linearGradient id="metal" x2=".56" y2=".85"><stop stop-color="#686090"/><stop offset="1" stop-color="#282141"/></linearGradient>
+ <g id="knuckle" stroke="#120e22" stroke-width="10" stroke-linejoin="round">
+ <path fill="#98183c" d="M5 8L81 0 99 40 95 114 54 136 5 103-8 56Z"/>
+ <path fill="#ff3133" d="M5 8L81 0 91 32 73 66 8 71-8 56Z"/>
+ <path fill="#ff9252" stroke="none" d="M7 15L75 8 81 20 24 30 4 54Z"/>
+ <path fill="#510f35" stroke="none" d="M83 70L82 107 53 119 23 93Z"/>
+ </g>
+</defs>
+<!-- Flying scarf -->
+<g stroke="#130f23" stroke-width="13" stroke-linejoin="round">
+<path fill="url(#fabric)" d="M491 503Q650 332 779 335Q914 349 1030 178L1009 260 1073 238Q988 491 826 468Q666 425 595 579Z"/>
+<path fill="#bd0937" d="M571 494Q681 392 861 439L1030 366 947 458 1027 436Q939 541 816 493Q668 451 618 557Z"/>
+<path fill="#ff7541" stroke="none" d="M600 438Q702 322 812 347Q922 361 993 249Q927 389 799 366Q707 352 600 438"/>
+<path fill="#901136" stroke="none" d="M649 449Q719 377 836 400L799 414 922 389 833 457Z"/>
+<!-- Body -->
+<path fill="#211a39" d="M167 1028L210 718Q219 591 402 508L561 474 750 521 929 745 994 1025Z"/>
+<path fill="url(#metal)" d="M163 1019L228 663 321 557 425 518 529 609 656 544 734 654 657 932 586 1029Z"/>
+<path fill="#151127" d="M296 584L362 558 424 739 493 779 587 662 699 599 659 723 498 856 382 822Z"/>
+<path fill="#ffce30" d="M426 713L523 654 483 754 592 694 421 934 465 808 387 849Z"/>
+<path fill="#fd8932" stroke="none" d="M409 825L519 764 446 891 477 790Z"/>
+<path fill="#1c1732" d="M551 1032L713 658 867 715 844 1041Z"/>
+<path fill="url(#dots)" stroke="none" d="M560 1000L692 686 737 797 614 1000Z"/>
+<!-- Shoulder plates -->
+<path fill="url(#metal)" d="M626 608L706 509 815 506 942 606 997 742 873 816 704 756Z"/>
+<path fill="#19132e" d="M722 752L864 700 939 597 1053 768 1008 1028 734 1033 775 938Z"/>
+<path fill="#493b6b" d="M735 790L889 765 977 694 1006 758 947 834 790 861Z"/>
+<path fill="#ffbe26" d="M738 692L863 641 911 573 942 603 885 683 758 733Z"/>
+<path fill="#ffe17b" stroke="none" d="M741 698L868 646 907 596 869 660Z"/>
+<path fill="#8576a5" stroke="none" d="M657 601L715 530 795 520 858 560 773 548 709 570 727 624Z"/>
+<path fill="#121025" stroke="none" d="M679 618L790 598 864 561 831 616 758 660Z"/>
+<path fill="url(#dots)" stroke="none" d="M791 844L911 766 987 763 920 931 821 997Z"/>
+<path fill="#231b41" d="M781 936L965 844 1022 911 980 1040 757 1033Z"/>
+<!-- Head silhouette -->
+<path fill="#18152f" d="M338 343L263 241 321 258 201 127 352 164 299 66 450 130 423 33 560 125 591 41 638 141 761 79 706 183 839 159 734 252 819 269 705 338 742 364 649 416 558 504 401 450Z"/>
+<path fill="#403258" stroke="none" d="M255 152L385 184 332 98 483 163 446 70 574 159 592 89 626 173 719 109 668 214 784 181 644 286 698 228 543 260 570 214 456 237 490 198 406 211Z"/>
+<path fill="#746895" stroke="none" d="M256 155L368 194 325 190ZM348 115L466 168 410 159ZM463 91L555 161 511 144ZM588 133L592 92 607 157ZM662 166L700 137 666 190Z"/>
+<path fill="#0f0d20" d="M337 252L570 194 661 248 640 378 538 497 386 493 316 368Z"/>
+<path fill="#463861" d="M609 296L677 258 692 318 621 385 594 371Z"/>
+<path fill="#ffae37" d="M636 289L660 277 668 323 634 347Z"/>
+<!-- Skull mask -->
+<path fill="#fff3d4" d="M317 263L404 253 491 217 570 233 611 295 567 386 510 409 476 495 392 508 361 488 348 433 306 399 291 336Z"/>
+<path fill="#aea0b7" stroke="none" d="M570 243L598 293 560 374 504 401 472 485 410 487 445 456 462 405 523 363 557 306 543 275Z"/>
+<path fill="#f3c7ac" stroke="none" d="M318 276L357 273 391 326 377 365 318 351Z"/>
+<path fill="url(#dots)" stroke="none" d="M546 358L576 332 562 378 502 405 479 460 459 448 478 392Z"/>
+<path fill="#211329" d="M298 291L382 344 359 382 312 357Z M414 345L566 270 529 351 458 375Z"/>
+<path fill="#fc173c" stroke="none" d="M311 313L365 346 351 358 322 346ZM438 345L548 293 505 345 458 357Z"/>
+<path fill="#ffe369" stroke="none" d="M318 325L354 345 332 340ZM447 345L522 311 488 341Z"/>
+<path fill="#160e22" stroke-width="5" d="M382 377L403 408 380 402 359 418Z"/>
+<path fill="none" stroke-width="10" d="M343 420L358 434 379 482 M403 432L414 477 M440 424L442 464 M491 255L459 293 480 289 450 325"/>
+<path fill="#211931" stroke="none" d="M360 258L438 243 402 278 413 301 343 263ZM555 242L647 236 655 285 621 329 605 275Z"/>
+<!-- Scarf folds -->
+<path fill="url(#fabric)" d="M315 443L354 461 392 477 524 442 607 368 701 379 664 433 717 434 677 532 512 632 382 603 312 525 330 501Z"/>
+<path fill="#970d39" stroke="none" d="M367 508L447 515 617 433 534 504 431 549 558 513 687 449 662 519 509 615 395 583 338 528 421 557Z"/>
+<path fill="#ff7850" stroke="none" d="M338 474L392 488 527 451 609 386 676 388 586 409 537 468 401 512Z"/>
+<path fill="#4a1235" stroke="none" d="M417 581L540 548 640 489 567 552 505 586Z"/>
+<!-- Foreshortened fist -->
+<path fill="#251d40" d="M47 904L90 736 264 686 421 793 441 1046 58 1023Z"/>
+<path fill="#ffb629" d="M57 856L140 810 343 811 400 921 356 975 290 902 177 897 104 936Z"/>
+<g transform="translate(20 661) rotate(-17)">
+<path fill="#b20935" d="M-5 72L55 7 284-2 352 114 311 238 122 267 22 204Z"/>
+<path fill="url(#dots)" stroke="none" d="M83 176L313 106 323 240 129 252Z"/>
+<use href="#knuckle" transform="translate(0 41) rotate(-10) scale(.8)"/>
+<use href="#knuckle" transform="translate(64 2) rotate(-5) scale(.99)"/>
+<use href="#knuckle" transform="translate(150 -8) rotate(3) scale(1.05)"/>
+<use href="#knuckle" transform="translate(242 5) rotate(9)"/>
+<path fill="#f41939" d="M193 156L260 112 366 118 380 194 303 250 258 214 268 189 210 197Z"/>
+<path fill="#ff7741" stroke="none" d="M212 157L265 123 356 129 324 146 245 156Z"/>
+<path fill="#790d38" stroke="none" d="M228 176L323 153 300 193 355 167 303 232 270 209 285 182Z"/>
+</g></g>
+<path fill="#fff9bb" d="M44 526L121 484 75 573 155 533 12 680 42 608 0 641ZM22 830L115 892 77 901 185 994 5 903 48 892ZM389 715L461 659 425 732 489 695 384 837 413 753 358 777ZM722 430L853 370 813 409 926 363 774 458 810 420Z"/>
+</svg>

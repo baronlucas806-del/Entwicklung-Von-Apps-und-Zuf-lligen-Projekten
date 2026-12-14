@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>GoreGame</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="play" viewBox="0 0 32 32"><path d="M7 3L29 16 7 29Z"/></symbol>
+<symbol id="shield" viewBox="0 0 32 32"><path fill-rule="evenodd" d="M16 1L29 6V16Q27 26 16 31Q5 26 3 16V6ZM16 7L13.6 12 8 13 12 17 11 23 16 20 21 23 20 17 24 13 18 12Z"/></symbol>
+<symbol id="speaker" viewBox="0 0 32 32"><path d="M2 11H8L17 4V28L8 21H2Z"/><path d="M21 11Q26 16 21 21M25 6Q35 16 25 26" stroke="currentColor" stroke-width="3" fill="none"/></symbol>
+<symbol id="mute" viewBox="0 0 32 32"><path d="M2 11H8L17 4V28L8 21H2Z"/><path d="M21 11L30 21M30 11L21 21" stroke="currentColor" stroke-width="3"/></symbol>
+<symbol id="pause" viewBox="0 0 32 32"><path d="M6 4H13V28H6ZM19 4H26V28H19Z"/></symbol>
+<symbol id="fly" viewBox="0 0 32 32"><path d="M2 22L16 2 30 22 17 16 16 31 14 16Z"/></symbol>
+<symbol id="dash" viewBox="0 0 32 32"><path d="M1 7H14L21 16 14 25H1L12 16ZM17 4H22L32 16 22 28H17L26 16Z"/></symbol>
+<symbol id="pulse" viewBox="0 0 32 32"><path d="M16 0L19 9 27 4 24 13 32 16 23 19 27 28 19 23 16 32 13 23 4 28 8 19 0 16 9 13 5 4 13 9Z"/></symbol>
+<symbol id="grip" viewBox="0 0 32 32"><path d="M9 29L2 17Q0 12 5 14L10 19 7 6Q7 2 10 4L14 14 13 3Q13 0 16 1L18 14 20 3Q22 1 24 4L22 15 27 8Q31 6 30 10L26 23 23 30Z"/></symbol>
+<symbol id="shot" viewBox="0 0 32 32"><path d="M17 1H28L19 13H27L5 32 13 18H4Z"/></symbol>
+<symbol id="switch" viewBox="0 0 32 32"><path d="M2 7H20V2L31 10 20 18V13H2ZM30 19V25H12V30L1 22 12 14V19Z"/></symbol>
+<symbol id="heart" viewBox="0 0 32 32"><path d="M16 29L3 16C-4 5 9 -2 16 7C23 -2 36 5 29 16Z"/></symbol>
+<symbol id="core" viewBox="0 0 32 32"><path d="M16 0L28 16 16 32 4 16ZM15 6L9 16H15Z" fill-rule="evenodd"/></symbol>
+</defs></svg>
+<canvas id="world"></canvas>
+<section id="title">
+    <canvas id="backdrop"></canvas>
+    <img id="hero" src="hero.svg" alt="">
+    <div id="brand"><div data-text="Gore">Gore</div><div data-text="Game">Game</div></div>
+    <div id="start">
+        <button id="begin" class="primary"><svg><use href="#play"/></svg><span>Spielen</span></button>
+        <button class="police"><svg><use href="#shield"/></svg>Polizei <b></b></button>
+    </div>
+    <div id="corner">
+        <button class="sound" aria-label="Ton"><svg><use href="#speaker"/></svg></button>
+        <button class="help" aria-label="Steuerung">?</button>
+    </div>
+</section>
+<section id="hud" hidden>
+    <canvas id="radar" width="220" height="220"></canvas>
+    <div id="vitals">
+        <div id="health"><svg><use href="#heart"/></svg><i></i><b>100</b></div>
+        <div id="progress"><svg><use href="#core"/></svg><span></span></div>
+        <div id="wanted"></div>
+    </div>
+    <div id="area"></div>
+    <button id="pauseBtn" aria-label="Pause"><svg><use href="#pause"/></svg></button>
+    <div id="bubbles"></div><div id="focus"></div>
+    <div id="message" hidden></div>
+    <div id="stick"><div></div></div>
+    <div id="abilities">
+        <button data-act="fly"><svg><use href="#fly"/></svg><span>Flug</span></button>
+        <button data-act="dash"><svg><use href="#dash"/></svg><span>Spurt</span></button>
+        <button data-act="pulse"><svg><use href="#pulse"/></svg><span>Welle</span></button>
+        <button data-act="grip"><svg><use href="#grip"/></svg><span>Ziehen</span></button>
+        <button data-act="shot"><svg><use href="#shot"/></svg><span>Blitz</span></button>
+        <button data-act="switch" aria-label="Waffe wechseln"><svg><use href="#switch"/></svg></button>
+    </div>
+    <div id="damage"></div>
+</section>
+<section id="overlay" hidden>
+    <div class="panel" id="pausePanel" hidden>
+        <h1>Pause</h1>
+        <button id="resume" class="primary"><svg><use href="#play"/></svg>Weiter</button>
+        <button class="police"><svg><use href="#shield"/></svg>Polizei <b></b></button>
+        <div class="row"><button class="help">Steuerung</button><button class="sound" aria-label="Ton"><svg><use href="#speaker"/></svg></button></div>
+        <button id="exit">Hauptmenü</button>
+    </div>
+    <div class="panel" id="guide" hidden>
+        <h1>Steuerung</h1>
+        <div class="guide"><b>Bewegen</b><span>Links lenken, rechts die Kamera drehen. Tippe auf eine Figur, um sie anzuvisieren.</span>
+        <b>Ziehen</b><span>Für den „Cheese Pull“ halten und loslassen. Wische links oder rechts für einen Arm, schräg nach unten für ein Bein und nach oben für den Kopf. Kurzes Tippen wählt automatisch.</span>
+        <b>Kräfte</b><span>Flug hebt dich über die Stadt und landet beim zweiten Tippen. Spurt bringt dich vorwärts. Welle stößt Figuren weg.</span>
+        <b>Waffen</b><span>Halte Blitz oder Gravi zum Feuern. Die Doppelpfeile wechseln die Waffe.</span>
+        <b>Karte</b><span>Gelbe Kerne heilen dich. Blaue Punkte zeigen die Polizei. In der Pause kannst du sie abschalten.</span></div>
+        <button id="closeHelp" class="primary">Alles klar</button>
+    </div>
+</section>
+<div id="loading" hidden>Sunset City lädt …</div>
+<div id="rotate">Bitte dreh dein Gerät ins Querformat.</div>
+<script src="three.min.js"></script><script src="sim.js"></script>
+<script src="city.js"></script><script src="render.js"></script>
+<script src="game.js"></script>
+</body></html>
