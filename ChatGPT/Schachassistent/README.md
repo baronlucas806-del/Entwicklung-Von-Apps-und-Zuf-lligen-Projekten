@@ -1,8 +1,14 @@
-# Schachassistent 2.0
+# Mittens · Schachassistent 2.1
 
-**[Windows-Setup herunterladen](https://github.com/baronlucas806-del/Entwicklung-Von-Apps-und-Zuf-lligen-Projekten/raw/refs/heads/main/ChatGPT/Schachassistent/SchachAssistent-Kompakt-2.0.0.exe)** · [Kurzanleitung](LIESMICH.txt) · [Rust-Quellcode](Quellcode-2.0.0.zip) · [Prüfsummen](SHA256SUMS.txt)
+**[Windows-Setup herunterladen](https://github.com/baronlucas806-del/Entwicklung-Von-Apps-und-Zuf-lligen-Projekten/raw/refs/heads/main/ChatGPT/Schachassistent/SchachAssistent-Kompakt-2.1.0.exe)** · [Kurzanleitung](LIESMICH.txt) · [Rust-Quellcode](Quellcode-2.1.0.zip) · [Prüfsummen](SHA256SUMS.txt)
 
-Öffne eine neue Partie im eigenen Offline-Schachspiel, lasse das gesamte Brett sichtbar und klicke auf **Assistent starten**. Das Programm lernt die Figuren aus der Grundstellung. Es liest Bildschirmbilder und legt durchklickbare Pfeile über das Brett. Es spielt keine Züge für dich.
+Öffne eine neue Partie im eigenen Offline-Schachspiel. **Klicke Mittens an** und wähle **Assistent starten**. Das Menü klappt zu. Mittens lernt die Figuren aus der Grundstellung, erkennt auch strukturierte blaue Bretter und zeigt die Vorschläge mit durchklickbaren Pfeilen an. Du ziehst selbst.
+
+- **Klicken** öffnet die Einstellungen. Mit **Ziehen** verschiebst du Mittens. Das Minus oder **Esc** schließt nur das Menü. **×** beendet das Programm.
+- **Sprüche** schaltet kurze lokale Kommentare zu erkannten Gegnerzügen ein oder aus. Mittens reagiert etwa auf Schach, Schlagzüge, Rochade oder eine eingetroffene Vorhersage. Keine Chatnachrichten verlassen den PC.
+- **Mittens-Stil** ist standardmäßig aktiv. Stockfish spielt mit voller Stärke ohne Elo-Begrenzung. Die Bedenkzeit lässt sich bis 12 Sekunden einstellen. Mehr Zeit erlaubt meist eine tiefere Suche.
+- **Brillante Opfer** tragen ein **!!**. Mittens prüft, ob die gezogene Figur legal geschlagen werden kann und der Gegner dabei nach möglichen Rückschlägen auf dem Zielfeld mindestens zwei Bauernwerte gewinnt. So fallen gewöhnliche Tauschaktionen weg. Unter bis zu vier Hauptvarianten bevorzugt sie ein solches Angebot nur bei vergleichbarer Bewertung. Dazu müssen die Varianten bei gleicher Suchtiefe exakt bewertet sein. Ab Tiefe 10 darf der Vorschlag höchstens 0,08 Bauern zurückliegen, keinen Nachteil anzeigen, die geschätzte Siegchance nicht senken und die Verlustchance nicht erhöhen. Ein gefundenes Matt wird nie für einen längeren Weg aufgegeben.
+- Die Opfererkennung und die Persönlichkeit sind eigene Regeln. Sie bilden keine offizielle Plattformwertung ab. Eine Engine kann Opfer übersehen oder eine Stellung falsch einschätzen. Es gibt keine Sieg- oder Ratinggarantie.
 
 ## Fenster und Pfeile
 
@@ -13,9 +19,9 @@ Unter **Einstellungen → Design** wechselst du sofort zwischen den vier Kacheln
 | ![Violettes Fenster](Vorschau/Galaxy.png) | ![Oranges Fenster](Vorschau/Magma.png) | ![Grünes Fenster](Vorschau/Stock.png) | ![Eisblaues Fenster](Vorschau/Brilliant.png) |
 | ![Pfeile mit Planet](Vorschau/Pfeile-Galaxy.png) | ![Pfeile mit Flamme](Vorschau/Pfeile-Magma.png) | ![Pfeile mit Punkt](Vorschau/Pfeile-Stock.png) | ![Pfeile mit Raute](Vorschau/Pfeile-Brilliant.png) |
 
-Die Fenster zeigen einen Testlauf. Die Pfeilbilder zeigen jeweils denselben Beispielzug und dieselbe Alternative.
+Die Fenster zeigen eine Teststellung mit einem Damenopfer. Die Pfeilbilder zeigen jeweils denselben Beispielzug und dieselbe Alternative.
 
-**1** ist die durchgezogene Empfehlung. **2** ist die gestrichelte Alternative. Die Prozentzahl schätzt den Punktanteil aus Sieg plus halbem Remis. Ein sicherer Remisausgang ergibt 50 %. Bei nur einem legalen Zug gibt es nur eine Empfehlung.
+**1** oder **!!** ist die durchgezogene Empfehlung. **2** ist die gestrichelte Alternative. Die Prozentzahl schätzt den Punktanteil aus Sieg plus halbem Remis. Ein sicherer Remisausgang ergibt 50 %. Bei nur einem legalen Zug gibt es nur eine Empfehlung.
 
 ## Installation
 
@@ -33,7 +39,7 @@ Für den Windows-Build werden Rust stable mit dem MSVC-Ziel x64, Visual Studio C
 .\packaging\build.ps1
 ```
 
-Das Skript prüft die Engine und die Formatierung, führt Clippy und die Tests aus und baut die App sowie zwei Installer unter `dist`. `-Offline` verwendet bereits geladene Abhängigkeiten und die lokale Engine. Die Kernlogik ist plattformunabhängig. `cargo test -p core` prüft unter anderem die Erkennung und eine Partie mit 30 Halbzügen. `cargo run -p fake_game --release` öffnet das animierte Testbrett. Das öffentliche Archiv enthält ein separat erzeugtes, geometrisches Testbrett.
+Das Skript prüft die Engine und die Formatierung, führt Clippy und die Tests aus und baut die App sowie zwei Installer unter `dist`. `-Offline` verwendet bereits geladene Abhängigkeiten und die lokale Engine. Die Kernlogik ist plattformunabhängig. `cargo test -p core` prüft unter anderem die Erkennung und eine Partie mit 30 Halbzügen. `cargo run -p fake_game --release` öffnet das animierte Testbrett. Mit `-- --marmor --opfer` zeigt das Testfenster nach der Grundstellung ein Damenopfer mit Matt in zwei. Das öffentliche Archiv enthält zwei separat erzeugte Testbretter. Das mitgelieferte Porträt ist in der fertigen App eingebettet. Für eigene Builds wird ohne `crates/app/assets/mittens.png` das Springer-Symbol eingesetzt. Die Bildkontur in `mittens.rs` passt zum quadratischen Original.
 
 ## Annahmen und Grenzen
 
