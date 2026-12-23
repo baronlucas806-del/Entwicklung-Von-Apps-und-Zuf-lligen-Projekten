@@ -1,0 +1,7 @@
+.gradle/
+build/
+local.properties
+*.jks
+# wird beim Bauen geladen
+app/src/main/assets/face_landmarker.task
+app/src/androidTest/assets/face.png

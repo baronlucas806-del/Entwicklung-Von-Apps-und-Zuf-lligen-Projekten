@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Alles bleibt auf dem Handy: die App darf gar nicht ins Internet. -->
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <uses-feature android:name="android.hardware.camera.front" android:required="true" />
+
+    <application android:label="Blickpunkt" android:icon="@mipmap/ic_launcher" android:theme="@style/App"
+        android:allowBackup="false" android:extractNativeLibs="true" tools:replace="android:allowBackup">
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".CalibrationActivity" android:exported="false" android:theme="@style/App.Full"
+            android:launchMode="singleTop" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" android:taskAffinity="de.piinteractives.eyetracker.calib" android:excludeFromRecents="true" />
+        <activity android:name=".RecordPermissionActivity" android:exported="false" android:theme="@style/App.Clear"
+            android:taskAffinity="de.piinteractives.eyetracker.rec" android:excludeFromRecents="true" />
+        <service android:name=".GazeService" android:exported="false" android:foregroundServiceType="camera|mediaProjection" />
+    </application>
+</manifest>

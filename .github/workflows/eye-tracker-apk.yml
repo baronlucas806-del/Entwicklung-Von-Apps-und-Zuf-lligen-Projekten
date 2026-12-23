@@ -1,0 +1,86 @@
+name: Eye-Tracker APK bauen
+
+on:
+  push:
+    branches: [main, eye-tracker-app]
+    paths:
+      - "Claude/Opus 5.6/EyeTracker/**"
+      - ".github/workflows/eye-tracker-apk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eye-tracker-${{ github.ref }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+        working-directory: "Claude/Opus 5.6/EyeTracker"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.9" }
+      - name: Rechenkern testen
+        run: |
+          javac -d /tmp/core app/src/main/java/de/piinteractives/eyetracker/core/*.java app/src/sharedTest/java/de/piinteractives/eyetracker/core/*.java
+          java -ea -cp /tmp/core de.piinteractives.eyetracker.core.Simulation
+      - name: Modell und Testfoto laden
+        run: |
+          mkdir -p app/src/main/assets app/src/androidTest/assets
+          curl -fsSL -o app/src/main/assets/face_landmarker.task https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
+          pip download -q --no-deps -d /tmp/ski scikit-image==0.24.0
+          unzip -p /tmp/ski/*.whl skimage/data/astronaut.png > app/src/androidTest/assets/face.png
+          ls -l app/src/main/assets app/src/androidTest/assets
+      - name: Bauen
+        run: |
+          set -o pipefail
+          gradle --no-daemon :app:assembleRelease 2>&1 | tail -60
+          cp app/build/outputs/apk/release/app-release.apk /tmp/Blickpunkt.apk
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BT/apksigner" verify --verbose /tmp/Blickpunkt.apk | head -6
+          "$BT/aapt2" dump badging /tmp/Blickpunkt.apk | grep -E "package|sdk|Sdk|permission|native"
+          ls -l /tmp/Blickpunkt.apk
+      - name: Test-Version bauen
+        if: github.ref != 'refs/heads/main'
+        run: |
+          set -o pipefail
+          gradle --no-daemon -Pabis=x86_64 :app:assembleDebug :app:assembleDebugAndroidTest 2>&1 | tail -40
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Test im Emulator
+        if: github.ref != 'refs/heads/main'
+        id: emu
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-front emulated
+          working-directory: "Claude/Opus 5.6/EyeTracker"
+          script: bash emulator-test.sh
+      - name: Ergebnis in den Arbeitszweig legen
+        if: always() && github.ref != 'refs/heads/main'
+        run: |
+          mkdir -p /tmp/res && cp /tmp/Blickpunkt.apk /tmp/res/ 2>/dev/null || true
+          cp -r /tmp/shots/. /tmp/res/ 2>/dev/null || true
+          cd /tmp/res && git init -q -b eye-tracker-result && git config user.name "github-actions[bot]" && git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          echo "emulator: ${{ steps.emu.outcome }} commit: $GITHUB_SHA" > status.txt
+          git add -A && git commit -qm "Testergebnis [skip ci]"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" eye-tracker-result
+      - name: APK ins Repo legen
+        if: github.ref == 'refs/heads/main'
+        run: |
+          cp /tmp/Blickpunkt.apk ../Blickpunkt.apk
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -f ../Blickpunkt.apk; git commit -m "Blickpunkt APK automatisch gebaut [skip ci]" || echo "Keine Änderung"
+          git pull --rebase; git push

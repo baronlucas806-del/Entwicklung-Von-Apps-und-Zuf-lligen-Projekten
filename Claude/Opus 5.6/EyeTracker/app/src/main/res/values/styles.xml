@@ -1,0 +1,14 @@
+<resources>
+    <color name="bg">#12161C</color>
+    <style name="App" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+        <item name="android:colorAccent">#FF6B4A</item>
+    </style>
+    <style name="App.Full">
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+    <style name="App.Clear" parent="android:Theme.Translucent.NoTitleBar" />
+</resources>

@@ -1,0 +1,145 @@
+package de.piinteractives.eyetracker.core;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
+/** Kuenstlicher Mensch vor kuenstlicher Kamera: rendert Augenbilder mit bekannter Blickrichtung. */
+public final class Simulation {
+    static final int W = 1080, H = 1440;
+    static final double F = H / 2.0 / Math.tan(Math.toRadians(36)); // echte Kamera, anders als MediaPipes Annahme
+    static final double SW = 6.5, SH = 14.1, CAMY = 0.4;
+    final Random rnd; double ptNoise, netNoise, pixNoise, eyeR = 1.0, back = 0.85, kappa = 0.06;
+
+    Simulation(long seed, double ptNoise, double netNoise, double pixNoise) {
+        rnd = new Random(seed); this.ptNoise = ptNoise; this.netNoise = netNoise; this.pixNoise = pixNoise;
+    }
+
+    static double[][] rot(double yaw, double pitch, double roll) {
+        double cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), cr = Math.cos(roll), sr = Math.sin(roll);
+        double[][] y = {{cy, 0, sy}, {0, 1, 0}, {-sy, 0, cy}}, p = {{1, 0, 0}, {0, cp, -sp}, {0, sp, cp}}, r = {{cr, -sr, 0}, {sr, cr, 0}, {0, 0, 1}};
+        return mul(r, mul(y, p));
+    }
+    static double[][] mul(double[][] a, double[][] b) {
+        double[][] c = new double[3][3];
+        for (int i = 0; i < 3; i++) for (int j = 0; j < 3; j++) for (int k = 0; k < 3; k++) c[i][j] += a[i][k] * b[k][j];
+        return c;
+    }
+    static double[] mv(double[][] a, double[] v) { double[] o = new double[3]; for (int i = 0; i < 3; i++) for (int k = 0; k < 3; k++) o[i] += a[i][k] * v[k]; return o; }
+
+    double[] proj(double[] p) { return new double[]{W / 2.0 + F * p[0] / -p[2], H / 2.0 - F * p[1] / -p[2]}; }
+
+    /** head = {x, y, z(negativ), yaw, pitch, roll}; Ziel in Bildschirm-cm. */
+    FaceFrame frame(double[] head, double sx, double sy, long t) {
+        FaceFrame f = new FaceFrame(); f.timeMs = t; f.width = W; f.height = H; f.focalPx = F; f.pts = new float[956];
+        f.rot = rot(head[3], head[4], head[5]);
+        double[] tr = {head[0], head[1], head[2]};
+        // Bildschirmpunkt in Kamerakoordinaten: gespiegelt in x
+        double[] tgt = {-(sx - SW / 2), -(sy - CAMY), 0};
+        double depth = 0;
+        for (int e = 0; e < 2; e++) {
+            boolean right = e == 0; double side = right ? -1 : 1;
+            int[] k = right ? FeatureExtractor.R : FeatureExtractor.L;
+            double[] c = mv(f.rot, new double[]{side * 3.1, 3, -back}); for (int i = 0; i < 3; i++) c[i] += tr[i];
+            double[] g = {tgt[0] - c[0], tgt[1] - c[1], tgt[2] - c[2]}; double m = Math.sqrt(g[0] * g[0] + g[1] * g[1] + g[2] * g[2]);
+            for (int i = 0; i < 3; i++) g[i] /= m;
+            g[0] += side * kappa; // Sehachse weicht von der optischen Achse ab
+            m = Math.sqrt(g[0] * g[0] + g[1] * g[1] + g[2] * g[2]); for (int i = 0; i < 3; i++) g[i] /= m;
+            double[] ic = proj(new double[]{c[0] + eyeR * g[0], c[1] + eyeR * g[1], c[2] + eyeR * g[2]});
+            double pxcm = F / -(c[2] + eyeR); double ir = 0.585 * pxcm;
+            double down = -g[1] - (-(mv(f.rot, new double[]{0, 0, 1})[1]));
+            double up = 0.52 - 0.55 * down, lo = 0.38 + 0.12 * down;
+            double[][] face = {{side * 4.55, 3, 0}, {side * 1.65, 3, 0}, {side * 3.1, 3 + up, .1}, {side * 2.8, 3 + up * .96, .1}, {side * 3.4, 3 + up * .96, .1},
+                    {side * 3.1, 3 - lo, .1}, {side * 3.4, 3 - lo * .96, .1}, {side * 2.8, 3 - lo * .96, .1}};
+            double[][] pp = new double[8][];
+            for (int i = 0; i < 8; i++) {
+                double[] q = mv(f.rot, face[i]); for (int j = 0; j < 3; j++) q[j] += tr[j];
+                pp[i] = proj(q); set(f, k[i], pp[i][0] + n(ptNoise), pp[i][1] + n(ptNoise));
+            }
+            double nx = n(netNoise), ny = n(netNoise);
+            set(f, k[8], ic[0] + nx, ic[1] + ny);
+            for (int i = 0; i < 4; i++) set(f, k[9] + i, ic[0] + nx + ir * Math.cos(i * Math.PI / 2), ic[1] + ny + ir * Math.sin(i * Math.PI / 2));
+            // Augenbild malen
+            double mx = (pp[0][0] + pp[1][0]) / 2, my = (pp[0][1] + pp[1][1]) / 2, hw = Math.abs(pp[0][0] - pp[1][0]) / 2;
+            int w = (int) (hw * 2.8), h = (int) (hw * 1.6), x0 = (int) (mx - w / 2.0), y0 = (int) (my - h / 2.0); float[] v = new float[w * h];
+            for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) {
+                double X = x0 + x + .5, Y = y0 + y + .5, u = (X - mx) / hw;
+                double env = Math.abs(u) < 1 ? Math.sqrt(1 - u * u) : 0;
+                double top = my - up * pxcm * env, bot = my + lo * pxcm * env, val;
+                if (Y < top || Y > bot || env == 0) val = 150 - 25 * Math.exp(-Math.abs(Y - top) / 4);
+                else {
+                    double d = Math.hypot(X - ic[0], Y - ic[1]);
+                    double a = 1 / (1 + Math.exp((d - ir) * 1.3)), b = 1 / (1 + Math.exp((d - ir * .4) * 1.3));
+                    val = 205 * (1 - a) + a * (75 * (1 - b) + 25 * b);
+                    if (Math.hypot(X - ic[0] - ir * .3, Y - ic[1] + ir * .3) < ir * .15) val = 250;
+                }
+                v[y * w + x] = (float) Math.max(0, Math.min(255, val + n(pixNoise)));
+            }
+            GrayPatch g2 = new GrayPatch(x0, y0, w, h, v); if (right) f.patchR = g2; else f.patchL = g2;
+            depth += -tr[2] / 2;
+        }
+        f.depthMp = depth * f.focalMp() / F * (1 + n(0.006)); // MediaPipe rechnet mit anderer Brennweite
+        double a = 0.006; double[][] j = rot(n(a), n(a), n(a)); f.rot = mul(j, f.rot);
+        return f;
+    }
+    void set(FaceFrame f, int i, double x, double y) { f.pts[2 * i] = (float) x; f.pts[2 * i + 1] = (float) y; }
+    double n(double s) { return rnd.nextGaussian() * s; }
+
+    static final double[][] CAL = {{.5,.5},{.1,.06},{.9,.06},{.9,.5},{.1,.5},{.1,.94},{.9,.94},{.5,.94},{.5,.06},{.3,.28},{.7,.28},{.7,.72},{.3,.72}};
+    static final double[][] VAL = {{.5,.2},{.25,.6},{.75,.6},{.5,.8}};
+
+    List<GazeModel.Sample> run(double[][] pts, int first, double[] base, double wobble, int frames) {
+        List<GazeModel.Sample> s = new ArrayList<>(); double[] h = base.clone();
+        for (int t = 0; t < pts.length; t++) {
+            for (int i = 0; i < 6; i++) h[i] = base[i] + n(wobble) * (i < 3 ? 1 : 0.05);
+            for (int k = 0; k < frames; k++) {
+                double x = pts[t][0] * SW, y = pts[t][1] * SH;
+                s.add(new GazeModel.Sample(FeatureExtractor.extract(frame(h, x + n(.12), y + n(.12), k * 33)), x, y, first + t));
+            }
+        }
+        return s;
+    }
+
+    public static void main(String[] a) {
+        double worst = 0;
+        // Iris-Verfeinerung
+        Simulation q = new Simulation(5, 0, 1.2, 4); double en = 0, er = 0; int c = 0;
+        for (int i = 0; i < 200; i++) {
+            double x = q.rnd.nextDouble() * SW, y = q.rnd.nextDouble() * SH; double[] hd = {0, -5, -32, q.n(.1), q.n(.1), q.n(.05)};
+            FaceFrame f = q.frame(hd, x, y, 0);
+            double[] net = FeatureExtractor.netIris(f, true), r = FeatureExtractor.extract(f).irisR;
+            
+            double[] R = q.truthR(hd, x, y); en += Math.hypot(net[0] - R[0], net[1] - R[1]); er += Math.hypot(r[0] - R[0], r[1] - R[1]); c++;
+        }
+        System.out.printf("Iris: Netz %.2f px -> verfeinert %.2f px%n", en / c, er / c);
+        for (double[] cfg : new double[][]{{.3, .6, 3}, {.6, 1.2, 5}, {1.0, 2.0, 8}}) {
+            double same = 0, moved = 0, cv = 0; String d = "";
+            for (int seed = 0; seed < 6; seed++) {
+                Simulation s = new Simulation(seed, cfg[0], cfg[1], cfg[2]);
+                double[] base = {s.n(1), -5 + s.n(1), -32 + s.n(3), s.n(.08), -.2 + s.n(.08), s.n(.05)};
+                long t0 = System.nanoTime(); GazeModel m = GazeModel.train(s.run(CAL, 0, base, .3, 25)); long ms = (System.nanoTime() - t0) / 1000000;
+                GazeModel m2 = GazeModel.load(m.save());
+                List<GazeModel.Sample> v = s.run(VAL, 100, base, .3, 25);
+                same += m2.testError(v, -1) / 6; cv += m.errorCm / 6;
+                double[] b2 = base.clone(); b2[0] += 2.5; b2[1] += 1.5; b2[2] -= 5; b2[3] += .12; b2[4] += .1;
+                moved += m2.testError(s.run(VAL, 200, b2, .3, 25), -1) / 6; d = m.describe() + " " + ms + " ms";
+            }
+            System.out.printf("Rauschen %.1f px: Kreuzprobe %.2f cm, Test %.2f cm, Kopf bewegt %.2f cm  (%s)%n", cfg[0], cv, same, moved, d);
+            worst = Math.max(worst, same);
+        }
+        GazeSmoother sm = new GazeSmoother(); Random r = new Random(1); double rawJ = 0, smJ = 0; int lat = -1; double[] o = null;
+        for (int i = 0; i < 120; i++) { double t = i < 60 ? 2 : 6, p = t + r.nextGaussian() * .5; o = sm.add(p, 5 + r.nextGaussian() * .5, i * 33L);
+            if (i > 20 && i < 60) { rawJ += Math.abs(p - 2) / 39; smJ += Math.abs(o[0] - 2) / 39; } if (i >= 60 && lat < 0 && o[0] > 5) lat = (i - 60) * 33; }
+        System.out.printf("Glaettung: Zittern %.2f -> %.2f cm, Sprung nach %d ms%n", rawJ, smJ, lat);
+        FixationTracker ft = new FixationTracker(1, 120); for (int i = 0; i < 90; i++) ft.add(i < 30 ? 1 : i < 60 ? 4 : 1, i < 60 ? 2 : 9, i * 33L);
+        System.out.println("Fixationen: " + ft.finished().size() + " fertig, laufend " + (ft.current() != null));
+        if (worst > 2.5 || ft.finished().size() != 2 || ft.current() == null || er > en) throw new AssertionError("Simulation ausserhalb der Grenzen");
+        System.out.println("OK");
+    }
+    double[] truthR(double[] head, double sx, double sy) {
+        double[][] R = rot(head[3], head[4], head[5]); double[] c = mv(R, new double[]{-3.1, 3, -back}); for (int i = 0; i < 3; i++) c[i] += head[i];
+        double[] g = {-(sx - SW / 2) - c[0], -(sy - CAMY) - c[1], -c[2]}; double m = Math.sqrt(g[0]*g[0]+g[1]*g[1]+g[2]*g[2]); for (int i = 0; i < 3; i++) g[i] /= m;
+        g[0] -= kappa; m = Math.sqrt(g[0]*g[0]+g[1]*g[1]+g[2]*g[2]); for (int i = 0; i < 3; i++) g[i] /= m;
+        return proj(new double[]{c[0] + eyeR * g[0], c[1] + eyeR * g[1], c[2] + eyeR * g[2]});
+    }
+}
