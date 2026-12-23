@@ -10,9 +10,11 @@ adb install -r -g app/build/outputs/apk/androidTest/debug/app-debug-androidTest.
 adb shell appops set $P SYSTEM_ALERT_WINDOW allow
 adb shell appops set $P PROJECT_MEDIA allow
 adb logcat -c
-adb shell am instrument -w $P.test/androidx.test.runner.AndroidJUnitRunner | tee /tmp/shots/test.txt
-adb logcat -d -v brief | grep -E "BPTEST|Blickpunkt|AndroidRuntime|FATAL|SecurityException" | tail -150 > /tmp/shots/log.txt
+for t in a_realFace b_flow; do
+  adb shell am instrument -w -e class $P.AppTest#$t $P.test/androidx.test.runner.AndroidJUnitRunner | tee -a /tmp/shots/test.txt
+done
+adb logcat -d -v brief | grep -E "BPTEST|Blickpunkt|FATAL|eyetracker|DEBUG|libc|tflite|mediapipe" | cut -c1-260 | tail -400 > /tmp/shots/log.txt
 adb pull /sdcard/Android/data/$P/files/. /tmp/shots/ || true
 adb pull /sdcard/Movies/Blickpunkt/. /tmp/shots/ || true
 ls -l /tmp/shots
-grep -q "^OK (" /tmp/shots/test.txt
+[ "$(grep -c "^OK (" /tmp/shots/test.txt)" = 2 ]
