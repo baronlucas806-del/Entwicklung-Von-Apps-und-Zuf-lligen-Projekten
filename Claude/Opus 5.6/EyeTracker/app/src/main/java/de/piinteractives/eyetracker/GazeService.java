@@ -168,7 +168,7 @@ public final class GazeService extends LifecycleService {
         } catch (Throwable e) {
             Log.e(TAG, "Auswertung", e); GazeHub.cameraError = "Die Augen-Erkennung ist abgestürzt: " + e.getMessage();
             GazeHub.publish(new GazeHub.Frame());
-        }
+        } finally { bmp.recycle(); }
     }
 
     private static Bitmap preview(Bitmap b, float s) {

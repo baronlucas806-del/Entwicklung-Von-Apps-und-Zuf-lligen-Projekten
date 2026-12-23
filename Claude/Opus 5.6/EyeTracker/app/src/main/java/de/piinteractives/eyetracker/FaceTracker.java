@@ -33,7 +33,8 @@ final class FaceTracker implements AutoCloseable {
     FaceFrame detect(Bitmap bmp, long tMs, double focalPx) {
         lastTs = Math.max(tMs, lastTs + 1);
         FaceLandmarkerResult res;
-        try (MPImage img = new BitmapImageBuilder(bmp).build()) { res = lm.detectForVideo(img, lastTs); }
+        MPImage img = new BitmapImageBuilder(bmp).build(); // nicht schliessen: close() wuerde das Bitmap freigeben, das unten noch gebraucht wird
+        res = lm.detectForVideo(img, lastTs);
         if (res.faceLandmarks().isEmpty() || !res.facialTransformationMatrixes().isPresent()
                 || res.facialTransformationMatrixes().get().isEmpty()) return null;
         List<NormalizedLandmark> p = res.faceLandmarks().get(0);
