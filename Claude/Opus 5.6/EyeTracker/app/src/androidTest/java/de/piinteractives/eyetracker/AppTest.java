@@ -46,7 +46,7 @@ public class AppTest {
         Bitmap src; try (InputStream i = in.getContext().getAssets().open("face.png")) { src = BitmapFactory.decodeStream(i); }
         try (FaceTracker t = new FaceTracker(app)) {
             double lastX = 0;
-            for (float s : new float[]{1.5f, 2.2f}) {
+            for (float s : new float[]{3f, 5f}) {
                 Bitmap b = Bitmap.createBitmap(1080, 1440, Bitmap.Config.ARGB_8888); Matrix m = new Matrix();
                 m.setScale(s, s); m.postTranslate(540 - 225 * s, 600 - 110 * s);
                 new Canvas(b).drawBitmap(src, m, new Paint(Paint.FILTER_BITMAP_FLAG));
@@ -64,7 +64,7 @@ public class AppTest {
                 Canvas c = new Canvas(b); Paint p = new Paint(Paint.ANTI_ALIAS_FLAG); p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(1.5f);
                 p.setColor(0xFF00FF66); for (double[] q : new double[][]{e.irisR, e.irisL}) c.drawCircle((float) q[0], (float) q[1], (float) q[2], p);
                 try (java.io.OutputStream o = new java.io.FileOutputStream(new File(app.getExternalFilesDir(null), "iris_" + s + ".png"))) {
-                    Bitmap.createBitmap(b, 340, 440, 400, 320).compress(Bitmap.CompressFormat.PNG, 100, o); }
+                    Bitmap.createBitmap(b, 240, 400, 600, 400).compress(Bitmap.CompressFormat.PNG, 100, o); }
             }
         }
     }
