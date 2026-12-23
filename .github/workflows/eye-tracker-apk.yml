@@ -36,23 +36,23 @@ jobs:
         run: |
           mkdir -p app/src/main/assets app/src/androidTest/assets
           curl -fsSL -o app/src/main/assets/face_landmarker.task https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
-          pip download -q --no-deps -d /tmp/ski scikit-image==0.24.0
+          pip download -q --no-deps --only-binary :all: --python-version 3.12 -d /tmp/ski scikit-image==0.24.0
           unzip -p /tmp/ski/*.whl skimage/data/astronaut.png > app/src/androidTest/assets/face.png
           ls -l app/src/main/assets app/src/androidTest/assets
       - name: Bauen
         run: |
           set -o pipefail
-          gradle --no-daemon :app:assembleRelease 2>&1 | tail -60
+          gradle --no-daemon :app:assembleRelease 2>&1 | tee /tmp/build.log | tail -60
           cp app/build/outputs/apk/release/app-release.apk /tmp/Blickpunkt.apk
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           "$BT/apksigner" verify --verbose /tmp/Blickpunkt.apk | head -6
-          "$BT/aapt2" dump badging /tmp/Blickpunkt.apk | grep -E "package|sdk|Sdk|permission|native"
+          "$BT/aapt2" dump badging /tmp/Blickpunkt.apk | grep -E "package|sdk|Sdk|permission|native" | tee /tmp/shots-badging.txt
           ls -l /tmp/Blickpunkt.apk
       - name: Test-Version bauen
         if: github.ref != 'refs/heads/main'
         run: |
           set -o pipefail
-          gradle --no-daemon -Pabis=x86_64 :app:assembleDebug :app:assembleDebugAndroidTest 2>&1 | tail -40
+          gradle --no-daemon -Pabis=x86_64 :app:assembleDebug :app:assembleDebugAndroidTest 2>&1 | tee /tmp/build2.log | tail -40
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - name: Test im Emulator
@@ -72,7 +72,9 @@ jobs:
         if: always() && github.ref != 'refs/heads/main'
         run: |
           mkdir -p /tmp/res && cp /tmp/Blickpunkt.apk /tmp/res/ 2>/dev/null || true
+          for f in build build2; do tail -80 /tmp/$f.log > /tmp/res/$f.txt 2>/dev/null || true; done
           cp -r /tmp/shots/. /tmp/res/ 2>/dev/null || true
+          cp /tmp/shots-badging.txt /tmp/res/badging.txt 2>/dev/null || true
           cd /tmp/res && git init -q -b eye-tracker-result && git config user.name "github-actions[bot]" && git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           echo "emulator: ${{ steps.emu.outcome }} commit: $GITHUB_SHA" > status.txt
           git add -A && git commit -qm "Testergebnis [skip ci]"
