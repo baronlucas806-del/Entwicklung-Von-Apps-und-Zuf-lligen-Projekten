@@ -8,6 +8,10 @@ Die Frontkamera verfolgt deine Augen, und kleine runde Punkte zeigen live auf de
 3. In der App die drei Schritte abarbeiten: Kamera erlauben, „Über anderen Apps anzeigen“ einschalten, kalibrieren.
    Ist der Schalter ausgegraut: App-Info von Blickpunkt → drei Punkte oben rechts → *Eingeschränkte Einstellungen zulassen*.
 
+## Kalibrieren
+- **Gründlich (6 Minuten)** oder **sehr gründlich (10 Minuten)**: ruckartig springender Punkt, aufploppende Bilder, kleine bewegte Szenen und verschiedene Kopf- und Handyhaltungen, am Ende ein Genauigkeitstest an neuen Stellen. Zwischen den Teilen ist Pause, „Zurück“ unterbricht ohne Datenverlust.
+- **Schnell (40 Sekunden)** zum Ausprobieren.
+
 ## Benutzen
 - **Starten** drücken. Unten schwebt eine kleine Leiste: aufnehmen, Punkte aus/ein, löschen, nachjustieren, beenden.
 - Videos landen in der Galerie im Ordner `Movies/Blickpunkt` (ohne Ton).

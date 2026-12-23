@@ -76,7 +76,8 @@ public class AppTest {
     /** Ganze Kette: Startseite, Kalibrierung mit simulierten Augen, Punkte, Fixationen, Waermekarte, Aufnahme. */
     @Test public void b_flow() throws Exception {
         MainActivity main = launch(MainActivity.class); SystemClock.sleep(1500); shot("1_start");
-        CalibrationActivity cal = launch(CalibrationActivity.class);
+        CalibrationActivity cal = (CalibrationActivity) in.startActivitySync(new Intent(app, CalibrationActivity.class)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).putExtra("scale", 0.3));
         for (int i = 0; i < 100 && GazeHub.service == null; i++) SystemClock.sleep(100);
         assertNotNull(GazeHub.service); SystemClock.sleep(5000); shot("2_kalibrieren_kamera");
         Log.i(TAG, "Kamerafehler: " + GazeHub.cameraError);
@@ -84,15 +85,25 @@ public class AppTest {
         Sim sim = new Sim(); double[] look = {3, 6};
         for (int i = 0; i < 20; i++) { feed(sim, look); SystemClock.sleep(30); }
         shot("3_kalibrieren_bereit");
-        dev.findObject(By.text("Los geht’s")).click();
-        long end = SystemClock.uptimeMillis() + 150000; boolean pic = false;
-        while (cal.phase() != 3 && SystemClock.uptimeMillis() < end) {
+        dev.wait(Until.findObject(By.textContains("Gründlich, etwa")), 5000).click();
+        long end = SystemClock.uptimeMillis() + 280000; int cards = 0; long shotAt = 0;
+        while (cal.phase() != CalibrationActivity.RESULT && SystemClock.uptimeMillis() < end) {
+            if (cal.phase() == CalibrationActivity.CARD) {
+                if (cards == 0 || cards == 4) shot("4_karte" + cards);
+                UiObject2 go = dev.wait(Until.findObject(By.text(cards == 0 ? "Los geht’s" : "Weiter")), 5000); assertNotNull(go);
+                go.click(); cards++; SystemClock.sleep(400); shotAt = SystemClock.uptimeMillis() + 2500;
+                if (cards == 2) { // unterbrechen und weitermachen
+                    in.runOnMainSync(cal::onBackPressed); assertEquals(CalibrationActivity.CARD, cal.phase()); shot("4_pause");
+                    dev.wait(Until.findObject(By.text("Weiter")), 5000).click(); SystemClock.sleep(400);
+                }
+            }
             double[][] c = new double[1][]; in.runOnMainSync(() -> c[0] = cal.targetCm());
             if (c[0] != null) look = c[0];
-            feed(sim, look); SystemClock.sleep(25);
-            if (!pic && c[0] != null && c[0][1] > 8) { shot("4_punkt"); pic = true; }
+            feed(sim, look); SystemClock.sleep(20);
+            if (shotAt > 0 && SystemClock.uptimeMillis() > shotAt && cards <= 4 && cal.phase() == CalibrationActivity.RUN) { shot("4_teil" + cards); shotAt = 0; }
         }
-        assertEquals("Kalibrierung nicht fertig", 3, cal.phase());
+        assertTrue("zu wenige Teile: " + cards, cards >= 10);
+        assertEquals("Kalibrierung nicht fertig", CalibrationActivity.RESULT, cal.phase());
         for (int i = 0; i < 30; i++) { feed(sim, new double[]{4, 9}); SystemClock.sleep(25); }
         shot("5_ergebnis");
         assertTrue(GazeHub.service.calibrated()); assertTrue(new Prefs(app).model(0).errorCm < 1.5);

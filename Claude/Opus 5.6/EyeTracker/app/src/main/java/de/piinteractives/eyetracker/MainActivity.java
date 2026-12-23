@@ -57,7 +57,7 @@ public final class MainActivity extends Activity {
             TextView h = Ui.text(this, "Schalter ausgegraut? Hier tippen, dann oben rechts auf die drei Punkte und „Eingeschränkte Einstellungen zulassen“.", 14, false, Ui.WARN);
             h.setPadding(Ui.dp(this, 4), Ui.dp(this, 10), 0, 0); h.setMinHeight(Ui.dp(this, 48)); h.setOnClickListener(v -> appSettings()); page.addView(h);
         }
-        step(m != null, "Kalibrieren", m == null ? "40 Sekunden Punkte anschauen, dann kennt die App deine Augen."
+        step(m != null, "Kalibrieren", m == null ? "Punkten, Bildern und kleinen Filmen folgen, dann kennt die App deine Augen. 6 Minuten sind ideal."
                 : String.format(Locale.GERMANY, "Genau auf etwa %.1f cm. Antippen für eine neue Kalibrierung.", m.errorCm), () -> {
             if (!camera()) { Toast.makeText(this, "Erlaube zuerst die Kamera.", Toast.LENGTH_SHORT).show(); return; }
             startActivity(new Intent(this, CalibrationActivity.class));
