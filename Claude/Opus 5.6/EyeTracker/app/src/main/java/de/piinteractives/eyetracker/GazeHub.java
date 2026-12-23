@@ -13,6 +13,14 @@ public final class GazeHub {
     public static final class Frame {
         public long t;
         public boolean blink;
+        /** Bild verwackelt oder widerspruechlich. */
+        public boolean poor;
+        /** Umgebung hat sich gerade geaendert. */
+        public boolean newPlace;
+        /** Vorhersage in cm: ungeglaettet ohne und mit Anpassung an den Ort. */
+        public double rawX = Double.NaN, rawY = Double.NaN, cmX = Double.NaN, cmY = Double.NaN;
+        /** Helligkeit des ganzen Bilds (0..255), -1 unbekannt. */
+        public double sceneLight = -1;
         /** null = kein Gesicht im Bild. */
         public EyeFeatures features;
         /** Blickpunkt in Bildschirmpixeln, NaN ohne Kalibrierung, Gesicht oder beim Blinzeln. */

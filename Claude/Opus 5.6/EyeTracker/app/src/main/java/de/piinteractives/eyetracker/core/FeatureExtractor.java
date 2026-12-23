@@ -16,7 +16,7 @@ public final class FeatureExtractor {
     private FeatureExtractor() { }
 
     private static final class Eye {
-        double tanX, tanY, posX, posY, pogX, pogY, up, lo, netX, netY;
+        double tanX, tanY, score, posX, posY, pogX, pogY, up, lo, netX, netY;
     }
 
     /** Grobe Irislage direkt aus dem Netz: {x, y, r}. */
@@ -50,7 +50,7 @@ public final class FeatureExtractor {
         }
         IrisRefiner.Result it = IrisRefiner.refine(right ? f.patchR : f.patchL,
                 new IrisRefiner.Lids(mx, my, ax / wd, ay / wd, wd / 2, e.up * wd, e.lo * wd), net[0], net[1], net[2]);
-        irisOut[0] = it.x; irisOut[1] = it.y; irisOut[2] = it.r;
+        irisOut[0] = it.x; irisOut[1] = it.y; irisOut[2] = it.r; e.score = it.score;
         // Augapfelmitte: von der Augenwinkel-Linie nach hinten in den Kopf (−z des Kopfes)
         double ex = mx - pxPerCm * EYEBALL_BACK * f.rot[0][2];
         double ey = my + pxPerCm * EYEBALL_BACK * f.rot[1][2]; // Bild-y zeigt nach unten
@@ -73,10 +73,11 @@ public final class FeatureExtractor {
         return new double[]{x / z, y / z};
     }
 
-    private static void patch(FaceFrame f, boolean right, double[] out, int off) {
+    /** @return mittlere Helligkeit */
+    private static double patch(FaceFrame f, boolean right, double[] out, int off) {
         GrayPatch p = right ? f.patchR : f.patchL;
         int n = EyeFeatures.PW * EyeFeatures.PH;
-        if (p == null) return;
+        if (p == null) return 100;
         int[] k = right ? R : L;
         double x0 = f.x(right ? k[0] : k[1]), y0 = f.y(right ? k[0] : k[1]);
         double x1 = f.x(right ? k[1] : k[0]), y1 = f.y(right ? k[1] : k[0]);
@@ -95,6 +96,7 @@ public final class FeatureExtractor {
         for (int i = 0; i < n; i++) var += Math.pow(out[off + i] - mean, 2) / n;
         double sd = Math.max(4, Math.sqrt(var));
         for (int i = 0; i < n; i++) out[off + i] = (out[off + i] - mean) / sd;
+        return mean;
     }
 
     public static EyeFeatures extract(FaceFrame f) {
@@ -128,8 +130,9 @@ public final class FeatureExtractor {
                 (r.up + l.up) / 2 * ty / 0.06, (depth - 32) * tx / 4, (depth - 32) * ty / 5
         };
         System.arraycopy(g, 0, o.geo, 0, g.length);
-        patch(f, true, o.app, 0);
-        patch(f, false, o.app, EyeFeatures.PW * EyeFeatures.PH);
+        double lr = Math.max(4, patch(f, true, o.app, 0)), ll = Math.max(4, patch(f, false, o.app, EyeFeatures.PW * EyeFeatures.PH));
+        o.light = (lr + ll) / 2; o.shade = Math.log(lr / ll) / Math.log(2);
+        o.quality = Math.min(r.score, l.score) / o.light; o.splitX = r.pogX - l.pogX; o.splitY = r.pogY - l.pogY;
         return o;
     }
 }

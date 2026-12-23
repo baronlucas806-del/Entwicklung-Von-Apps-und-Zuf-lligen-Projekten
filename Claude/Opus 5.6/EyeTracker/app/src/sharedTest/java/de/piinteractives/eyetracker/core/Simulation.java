@@ -9,7 +9,7 @@ public final class Simulation {
     static final int W = 1080, H = 1440;
     static final double F = H / 2.0 / Math.tan(Math.toRadians(36)); // echte Kamera, anders als MediaPipes Annahme
     static final double SW = 6.5, SH = 14.1, CAMY = 0.4;
-    final Random rnd; double ptNoise, netNoise, pixNoise, eyeR = 1.0, back = 0.85, kappa = 0.06, quirk = 0;
+    final Random rnd; double ptNoise, netNoise, pixNoise, eyeR = 1.0, back = 0.85, kappa = 0.06, quirk = 0, cornX = 0, cornY = 0, light = 1, shade = 0;
 
     Simulation(long seed, double ptNoise, double netNoise, double pixNoise) {
         rnd = new Random(seed); this.ptNoise = ptNoise; this.netNoise = netNoise; this.pixNoise = pixNoise;
@@ -55,7 +55,7 @@ public final class Simulation {
             for (int i = 0; i < 8; i++) {
                 double[] q = mv(f.rot, face[i]); for (int j = 0; j < 3; j++) q[j] += tr[j];
                 pp[i] = proj(q); double bx = i < 2 ? quirk * pxcm * (g[0] + 2.5 * g[0] * g[1]) : 0, by = i < 2 ? quirk * pxcm * (1.5 * g[1] * g[1] - g[1]) : 0;
-                set(f, k[i], pp[i][0] + bx + n(ptNoise), pp[i][1] + by + n(ptNoise));
+                set(f, k[i], pp[i][0] + bx + cornX + n(ptNoise), pp[i][1] + by + cornY + n(ptNoise));
             }
             double nx = n(netNoise), ny = n(netNoise);
             set(f, k[8], ic[0] + nx, ic[1] + ny);
@@ -74,7 +74,7 @@ public final class Simulation {
                     val = 205 * (1 - a) + a * (75 * (1 - b) + 25 * b);
                     if (Math.hypot(X - ic[0] - ir * .3, Y - ic[1] + ir * .3) < ir * .15) val = 250;
                 }
-                v[y * w + x] = (float) Math.max(0, Math.min(255, val + n(pixNoise)));
+                v[y * w + x] = (float) Math.max(0, Math.min(255, val * light * (1 + shade * (x / (double) w - .5)) + n(pixNoise)));
             }
             GrayPatch g2 = new GrayPatch(x0, y0, w, h, v); if (right) f.patchR = g2; else f.patchL = g2;
             depth += -tr[2] / 2;
@@ -102,6 +102,7 @@ public final class Simulation {
     }
 
     public static void main(String[] a) {
+        if (a.length > 0) { places(); return; }
         double worst = 0;
         // Iris-Verfeinerung
         Simulation q = new Simulation(5, 0, 1.2, 4); double en = 0, er = 0; int c = 0;
@@ -128,7 +129,7 @@ public final class Simulation {
             System.out.printf("Rauschen %.1f px: Kreuzprobe %.2f cm, Test %.2f cm, Kopf bewegt %.2f cm  (%s)%n", cfg[0], cv, same, moved, d);
             worst = Math.max(worst, same);
         }
-        longVsShort();
+        longVsShort(); places();
         GazeSmoother sm = new GazeSmoother(); Random r = new Random(1); double rawJ = 0, smJ = 0; int lat = -1; double[] o = null;
         for (int i = 0; i < 120; i++) { double t = i < 60 ? 2 : 6, p = t + r.nextGaussian() * .5; o = sm.add(p, 5 + r.nextGaussian() * .5, i * 33L);
             if (i > 20 && i < 60) { rawJ += Math.abs(p - 2) / 39; smJ += Math.abs(o[0] - 2) / 39; } if (i >= 60 && lat < 0 && o[0] > 5) lat = (i - 60) * 33; }
@@ -161,7 +162,7 @@ public final class Simulation {
                     double[] q = path.at(t - 140); mov.add(new LongTrainer.Moving(FeatureExtractor.extract(s.frame(base, q[0] * SW + s.n(.2), q[1] * SH + s.n(.2), t)), path, t, 0, 0, SW, SH, 1000 + sc * 100 + t / 900)); }
             }
             LongTrainer lt = new LongTrainer(); long t0 = System.nanoTime();
-            GazeModel big = GazeModel.load(GazeModel.train(lt.merge(fix, mov, 4500)).save()); ms += (System.nanoTime() - t0) / 1000000 / N; lag += lt.lagMs / N; d = big.describe();
+            GazeModel big = GazeModel.load(GazeModel.trainAll(java.util.Collections.singletonList(lt.merge(fix, mov, 4500)), 4000).save()); ms += (System.nanoTime() - t0) / 1000000 / N; lag += lt.lagMs / N; d = big.describe();
             double[] h2 = base.clone(); h2[0] += 2; h2[1] += 1.5; h2[2] -= 5; h2[3] += .12; h2[4] += .1;
             List<GazeModel.Sample> v = s.run(VAL, 5000, base, .3, 25), w = s.run(VAL, 6000, h2, .3, 25);
             sum[0] += quick.testError(v) / N; sum[1] += quick.testError(w) / N; sum[2] += big.testError(v) / N; sum[3] += big.testError(w) / N;
@@ -169,6 +170,51 @@ public final class Simulation {
         System.out.printf("Kurz: Test %.2f cm, Kopf bewegt %.2f cm%nLang: Test %.2f cm, Kopf bewegt %.2f cm  (Verzoegerung %.0f ms, echt 140; %s; %d ms)%n", sum[0], sum[1], sum[2], sum[3], lag, d, ms);
         if (sum[3] > sum[1] || sum[2] > sum[0] * 1.1 || Math.abs(lag - 140) > 40) throw new AssertionError("lange Kalibrierung bringt nichts");
     }
+    /** Gleiche Person an mehreren Orten: anderes Licht, andere Haltung. Getestet wird an einem Ort, den das Modell nicht kennt. */
+    static void places() throws RuntimeException {
+        double[] sum = new double[4]; int N = 3; int ok = 0, wrong = 0;
+        if (System.getProperty("seeds") != null) N = Integer.parseInt(System.getProperty("seeds"));
+        for (int seed = 0; seed < N; seed++) {
+            Simulation s = new Simulation(300 + seed, 0.8, 1.6, 7); s.quirk = .25; SampleStore st = new SampleStore(); GazeModel one = null;
+            for (int place = 0; place < 4; place++) {
+                double[] h = {s.n(1.5), -5 + s.n(1.5), -32 + s.n(4), s.n(.12), -.2 + s.n(.12), s.n(.06)};
+                s.cornX = s.n(.9); s.cornY = s.n(.9); s.light = .55 + .5 * s.rnd.nextDouble(); s.shade = s.n(.3);
+                if (place < 3) {
+                    int n = 80; double[][] p = new double[n][]; for (int i = 0; i < n; i++) p[i] = new double[]{.06 + .88 * s.rnd.nextDouble(), .05 + .9 * s.rnd.nextDouble()};
+                    SampleStore.Session q = new SampleStore.Session(); q.samples = s.run(p, 0, h, .5, 12); st.add(q);
+                    if (place == 0) one = st.train(4500);
+                    continue;
+                }
+                try { java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream(); st.write(o); st = SampleStore.read(new java.io.ByteArrayInputStream(o.toByteArray())); }
+                catch (java.io.IOException e) { throw new RuntimeException(e); }
+                GazeModel all = st.train(4500); List<GazeModel.Sample> v = s.run(spread(20, s.rnd), 0, h, .4, 12);
+                sum[0] += one.testError(v) / N; sum[1] += all.testError(v) / N;
+                double[] prior = st.memory(all).suggest(Place.mean(v)); all.offX = prior[0]; all.offY = prior[1]; sum[3] += all.testError(v) / N; all.offX = all.offY = 0;
+                // Lernpunkte am neuen Ort, manche werden ignoriert
+                LocalOffset lo = new LocalOffset(); int good = 0; double[] at = {.5, .5};
+                for (int i = 0; i < 16; i++) {
+                    double[] next = spread(1, s.rnd)[0]; boolean look = i % 4 != 3; if (Math.hypot((next[0] - at[0]) * SW, (next[1] - at[1]) * SH) < 3) continue;
+                    List<double[]> b = new ArrayList<>(), a = new ArrayList<>(); double[] of = lo.at(0, prior); all.offX = of[0]; all.offY = of[1];
+                    for (GazeModel.Sample q : s.run(new double[][]{at}, 0, h, 0, 8)) b.add(all.predict(q.f));
+                    double[] real = look ? next : spread(1, s.rnd)[0]; List<GazeModel.Sample> z = s.run(new double[][]{real}, 0, h, 0, 14);
+                    for (GazeModel.Sample q : z) a.add(all.predict(q.f)); at = real;
+                    if (LookCheck.looked(b, a, next[0] * SW, next[1] * SH, good >= 3)) {
+                        if (look) ok++; else wrong++;
+                        good++; double[] m = LookCheck.mid(a); lo.add(0, next[0] * SW - m[0] + of[0], next[1] * SH - m[1] + of[1], 1);
+                    }
+                }
+                double[] of = lo.at(0, prior); all.offX = of[0]; all.offY = of[1]; sum[2] += all.testError(v) / N;
+            }
+        }
+        // Umgebungswechsel: Licht geht aus -> genau eine Meldung, vorher keine
+        Simulation w = new Simulation(9, .8, 1.6, 7); Place.Watch pw = new Place.Watch(); FrameCheck fc = new FrameCheck(); double[] hd = {0, -5, -32, 0, -.2, 0}; int before = 0, after = 0, good = 0;
+        for (int i = 0; i < 400; i++) { w.light = i < 200 ? 1 : .35; EyeFeatures f = FeatureExtractor.extract(w.frame(hd, 1 + i % 5, 2 + i / 7 % 10, i * 33L)); if (fc.good(f)) good++; if (pw.add(f, i * 33L)) { if (i < 200) before++; else after++; } }
+        System.out.printf("Lichtwechsel: %d falsche, %d richtige Meldung, %d/400 Bilder brauchbar%n", before, after, good);
+        if (before != 0 || after != 1 || good < 340) throw new AssertionError("Umgebungswechsel");
+        System.out.printf("Fremder Ort: 1 Kalibrierung %.2f cm, 3 gestapelt %.2f cm, mit Ortsgedaechtnis %.2f cm, plus Lernpunkte %.2f cm (Blicke gewertet %d, faelschlich %d)%n", sum[0], sum[1], sum[3], sum[2], ok, wrong);
+        if (sum[1] > sum[0] || sum[2] > sum[1] || ok < 10 || wrong > 3) throw new AssertionError("Stapeln bringt nichts");
+    }
+    static double[][] spread(int n, Random r) { double[][] p = new double[n][]; for (int i = 0; i < n; i++) p[i] = new double[]{.07 + .86 * r.nextDouble(), .06 + .88 * r.nextDouble()}; return p; }
     double[] truthR(double[] head, double sx, double sy) {
         double[][] R = rot(head[3], head[4], head[5]); double[] c = mv(R, new double[]{-3.1, 3, -back}); for (int i = 0; i < 3; i++) c[i] += head[i];
         double[] g = {-(sx - SW / 2) - c[0], -(sy - CAMY) - c[1], -c[2]}; double m = Math.sqrt(g[0]*g[0]+g[1]*g[1]+g[2]*g[2]); for (int i = 0; i < 3; i++) g[i] /= m;

@@ -109,6 +109,7 @@ public class AppTest {
         assertTrue(GazeHub.service.calibrated()); assertTrue(new Prefs(app).model(0).errorCm < 1.5);
         dev.findObject(By.text("Fertig")).click(); SystemClock.sleep(1500);
 
+        new Prefs(app).learnEvery(0);
         for (int mode = 0; mode < 3; mode++) {
             new Prefs(app).mode(mode); int md = mode;
             if (GazeHub.service == null || !GazeHub.service.overlayRunning()) {
@@ -119,6 +120,32 @@ public class AppTest {
             if (mode == 1) dev.pressHome();
             wander(sim, 200, mode == 0); shot("6_modus" + mode);
         }
+        // Lernpunkte: die Simulation schaut hin, ausser bei jedem vierten; danach geht das Licht aus
+        new Prefs(app).learnEvery(1); new Prefs(app).mode(0); in.runOnMainSync(() -> GazeHub.service.settingsChanged());
+        double[] eye = {3, 6}; int dots = 0; boolean was = false, pictured = false; long until = SystemClock.uptimeMillis() + 75000;
+        while (SystemClock.uptimeMillis() < until && dots < 14) {
+            double[] c = GazeView.learnTargetPx; if (c != null && !was) dots++; was = c != null;
+            if (c != null && dots % 4 != 0) { Screen s = new Screen(app); eye = new double[]{c[0] / s.pxPerCmX, c[1] / s.pxPerCmY}; }
+            if (dots == 8) sim.light(.35);
+            feed(sim, eye); SystemClock.sleep(25);
+            if (!pictured && dots == 3 && c != null) { shot("8_lernpunkt"); pictured = true; }
+        }
+        int[] got = new int[1]; for (int i = 0; i < 50; i++) feed(sim, eye); shot("8_neue_umgebung");
+        java.util.concurrent.CountDownLatch l = new java.util.concurrent.CountDownLatch(1);
+        new Prefs(app).learnEvery(0); in.runOnMainSync(() -> GazeHub.service.settingsChanged()); in.runOnMainSync(() -> GazeHub.service.pauseOverlay(true)); in.runOnMainSync(() -> GazeHub.service.pauseOverlay(false));
+        Brain.get(app).info(0, i -> { for (de.piinteractives.eyetracker.core.SampleStore.Session s : i.sessions) if (s.kind == 1) got[0] += s.targets(); Log.i(TAG, "Runden: " + i.full + " + " + i.places); l.countDown(); });
+        assertTrue(l.await(60, java.util.concurrent.TimeUnit.SECONDS)); Log.i(TAG, "Lernpunkte gezeigt " + dots + ", gewertet " + got[0]);
+        assertTrue("Lernpunkte werden nicht gewertet: " + got[0] + " von " + dots, got[0] >= 5 && got[0] < dots);
+        sim.light(1);
+        // Sichern und Laden, danach aus allem neu lernen
+        File bak = new File(app.getCacheDir(), "bak.bin"); Object[] r = new Object[2]; java.util.concurrent.CountDownLatch l2 = new java.util.concurrent.CountDownLatch(2);
+        Brain.get(app).backup(new java.io.FileOutputStream(bak), ok -> { r[0] = ok; l2.countDown(); });
+        Brain.get(app).forget(0, null, () -> { });
+        while (new Prefs(app).model(0) != null) SystemClock.sleep(200);
+        Brain.get(app).restore(new java.io.FileInputStream(bak), n -> { r[1] = n; l2.countDown(); });
+        assertTrue(l2.await(150, java.util.concurrent.TimeUnit.SECONDS)); assertEquals(true, r[0]); assertTrue((int) r[1] >= 2);
+        assertNotNull(new Prefs(app).model(0)); SystemClock.sleep(500); wander(sim, 200, true);
+
         // Aufnahme (die Erlaubnis kommt im Test per appops)
         new Prefs(app).mode(0); in.runOnMainSync(() -> GazeHub.service.settingsChanged());
         UiObject2 rec = dev.wait(Until.findObject(By.desc("Aufnahme starten oder stoppen")), 5000); assertNotNull(rec); rec.click();

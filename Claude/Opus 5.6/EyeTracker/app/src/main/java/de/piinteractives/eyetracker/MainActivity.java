@@ -58,10 +58,20 @@ public final class MainActivity extends Activity {
             h.setPadding(Ui.dp(this, 4), Ui.dp(this, 10), 0, 0); h.setMinHeight(Ui.dp(this, 48)); h.setOnClickListener(v -> appSettings()); page.addView(h);
         }
         step(m != null, "Kalibrieren", m == null ? "Punkten, Bildern und kleinen Filmen folgen, dann kennt die App deine Augen. 6 Minuten sind ideal."
-                : String.format(Locale.GERMANY, "Genau auf etwa %.2f cm. Antippen für eine neue Kalibrierung.", m.errorCm), () -> {
+                : String.format(Locale.GERMANY, "Genau auf etwa %.2f cm. Antippen, um eine weitere dazuzulernen.", m.errorCm), () -> {
             if (!camera()) { Toast.makeText(this, "Erlaube zuerst die Kamera.", Toast.LENGTH_SHORT).show(); return; }
             startActivity(new Intent(this, CalibrationActivity.class));
         });
+
+        label("Nebenbei lernen");
+        choice(new String[]{"Aus", "5 Sek.", "15 Sek.", "1 Min."}, new int[]{0, 5, 15, 60}, prefs.learnEvery(), v -> prefs.learnEvery(v));
+        note("Während die App läuft, taucht ab und zu ein blauer Punkt auf. Schau kurz hin, bis er grün wird. So passt sich die App an Ort und Licht an.");
+        label("Gelernt"); learned = Ui.text(this, "…", 16, false, Ui.INK); page.addView(learned); int rot = new Screen(this).rotation;
+        Brain.get(this).info(rot, i -> learned.setText(i.sessions.isEmpty() ? "Noch nichts. Fang mit einer Kalibrierung an."
+                : (i.full == 1 ? "1 Kalibrierung" : i.full + " Kalibrierungen") + (i.places == 0 ? "" : i.places == 1 ? ", 1 Runde nebenbei" : ", " + i.places + " Runden nebenbei") + ", zusammen " + i.targets + " Punkte"));
+        LinearLayout row = new LinearLayout(this); page.addView(row); String[] n = {"Verwalten", "Sichern", "Laden"}; Runnable[] act = {() -> manage(rot),
+                () -> pick(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/octet-stream").putExtra(Intent.EXTRA_TITLE, "Blickpunkt_Lerndaten.bin"), 2), () -> pick(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*"), 3)};
+        for (int k = 0; k < 3; k++) { TextView x = Ui.button(this, n[k], false, act[k]); x.setTextSize(15); x.setPadding(0, 0, 0, 0); LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, Ui.dp(this, 48), 1); if (k > 0) lp.leftMargin = Ui.dp(this, 8); row.addView(x, lp); }
 
         label("Anzeige");
         choice(new String[]{"Punkte", "Fixationen", "Wärmekarte"}, new int[]{Prefs.POINTS, Prefs.FIXATIONS, Prefs.HEAT}, prefs.mode(), v -> prefs.mode(v));
@@ -82,6 +92,33 @@ public final class MainActivity extends Activity {
         TextView f = Ui.text(this, "Nach dem Start schwebt unten eine kleine Leiste. Der rote Knopf nimmt den Bildschirm samt Punkten auf. "
                 + "Mit dem Fadenkreuz justierst du nach, wenn die Punkte versetzt sind.\n\nAlles wird auf dem Handy berechnet. Die App hat keinen Internetzugriff.", 14, false, Ui.MUTED);
         f.setPadding(0, Ui.dp(this, 18), 0, Ui.dp(this, 24)); page.addView(f);
+    }
+
+    private TextView learned;
+    private void note(String s) { TextView t = Ui.text(this, s, 14, false, Ui.MUTED); t.setPadding(Ui.dp(this, 4), Ui.dp(this, 8), 0, 0); page.addView(t); }
+    private void toast(String s) { Toast.makeText(this, s, Toast.LENGTH_LONG).show(); }
+    private void pick(Intent i, int code) { try { startActivityForResult(i.addCategory(Intent.CATEGORY_OPENABLE), code); } catch (RuntimeException e) { toast("Dafür fehlt auf dem Handy eine Dateien-App."); } }
+
+    @Override protected void onActivityResult(int req, int res, Intent data) {
+        super.onActivityResult(req, res, data); if (res != RESULT_OK || data == null || data.getData() == null) return;
+        try {
+            if (req == 2) Brain.get(this).backup(getContentResolver().openOutputStream(data.getData()), ok -> toast(ok ? "Lerndaten gesichert." : "Das Sichern hat nicht geklappt."));
+            if (req == 3) { toast("Lade und lerne …"); Brain.get(this).restore(getContentResolver().openInputStream(data.getData()), n -> { toast(n < 0 ? "Das ist keine Blickpunkt-Sicherung." : n == 0 ? "Alles davon war schon da." : n + " Runden geladen."); if (!isDestroyed()) build(); }); }
+        } catch (java.io.IOException | RuntimeException e) { toast("Die Datei ließ sich nicht öffnen."); }
+    }
+
+    /** Einzelne Kalibrierungen oder alles vergessen. */
+    private void manage(int rot) {
+        Brain.get(this).info(rot, i -> {
+            if (isFinishing()) return; if (i.sessions.isEmpty()) { toast("Es ist noch nichts gespeichert."); return; }
+            java.text.DateFormat df = new java.text.SimpleDateFormat("d. MMM, HH:mm", Locale.GERMANY); int n = i.sessions.size(); String[] names = new String[n + 1];
+            for (int k = 0; k < n; k++) { de.piinteractives.eyetracker.core.SampleStore.Session s = i.sessions.get(k);
+                names[k] = (s.kind == 0 ? "Kalibrierung" : "Nebenbei") + ", " + df.format(new java.util.Date(s.time)) + "\n" + s.targets() + " Punkte" + (Double.isNaN(s.errorCm) ? "" : String.format(Locale.GERMANY, ", %.2f cm", s.errorCm)); }
+            names[n] = "Alles vergessen";
+            new android.app.AlertDialog.Builder(this).setTitle("Antippen zum Löschen").setNegativeButton("Schließen", null).setItems(names, (d, k) ->
+                    new android.app.AlertDialog.Builder(this).setMessage(k == n ? "Wirklich alles Gelernte löschen?" : "Diese Runde löschen?\n\n" + names[k]).setNegativeButton("Behalten", null)
+                            .setPositiveButton("Löschen", (a, b) -> { toast("Lerne neu …"); Brain.get(this).forget(rot, k == n ? null : i.sessions.get(k), () -> { if (!isDestroyed()) build(); }); }).show()).show();
+        });
     }
 
     private void step(boolean done, String title, String sub, Runnable r) {

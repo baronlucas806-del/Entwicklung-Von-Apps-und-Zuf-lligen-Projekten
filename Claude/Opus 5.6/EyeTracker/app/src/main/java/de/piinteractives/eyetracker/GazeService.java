@@ -47,8 +47,11 @@ import java.util.concurrent.Executors;
 import de.piinteractives.eyetracker.core.EyeFeatures;
 import de.piinteractives.eyetracker.core.FaceFrame;
 import de.piinteractives.eyetracker.core.FeatureExtractor;
+import de.piinteractives.eyetracker.core.FrameCheck;
 import de.piinteractives.eyetracker.core.GazeModel;
 import de.piinteractives.eyetracker.core.GazeSmoother;
+import de.piinteractives.eyetracker.core.LocalOffset;
+import de.piinteractives.eyetracker.core.Place;
 
 /** Laeuft weiter, waehrend andere Apps offen sind: Kamera -> Augen -> Blickpunkt -> Punkte auf dem Bildschirm. */
 public final class GazeService extends LifecycleService {
@@ -63,7 +66,9 @@ public final class GazeService extends LifecycleService {
     private volatile GazeModel model; private volatile Screen screen;
     private final GazeSmoother smoother = new GazeSmoother();
     private double openAvg; private boolean destroyed;
-    private Overlay overlay; private ScreenRecorder recorder;
+    private Overlay overlay; private ScreenRecorder recorder; private FaceExposure exposure;
+    private final FrameCheck check = new FrameCheck(); private volatile Place.Watch watch = new Place.Watch();
+    private Place.Memory memory = new Place.Memory(); private LocalOffset local = new LocalOffset(); private volatile double[] here = {0, 0}; private long hereAt;
     private boolean overlayWanted;
 
     static void start(Context c, String action) {
@@ -91,7 +96,7 @@ public final class GazeService extends LifecycleService {
             stopSelf(); return START_NOT_STICKY;
         }
         startCamera();
-        if (a.equals(SHOW)) showOverlay(true);
+        if (a.equals(SHOW)) { showOverlay(true); Brain.get(this).catchUp(screen.rotation); }
         if (a.equals(RECORD)) {
             showOverlay(true);
             Intent data = i.getParcelableExtra("data");
@@ -128,7 +133,7 @@ public final class GazeService extends LifecycleService {
             try {
                 provider = f.get();
                 Camera cam = provider.bindToLifecycle(this, CameraSelector.DEFAULT_FRONT_CAMERA, analysis);
-                readFocal(cam);
+                readFocal(cam); exposure = new FaceExposure(cam, analysis);
             } catch (Exception e) {
                 Log.e(TAG, "Kamera", e); GazeHub.cameraError = "Die Frontkamera ließ sich nicht öffnen.";
                 GazeHub.publish(new GazeHub.Frame());
@@ -160,6 +165,11 @@ public final class GazeService extends LifecycleService {
             if (tracker == null) tracker = new FaceTracker(this);
             FaceFrame f = tracker.detect(bmp, t, focalPerWidth * Math.max(bmp.getWidth(), bmp.getHeight()));
             GazeHub.Frame out = process(f == null ? null : FeatureExtractor.extract(f), t);
+            out.sceneLight = sceneLight(bmp);
+            if (f != null) {
+                double u = (f.x(33) + f.x(263)) / 2 / f.width, v = (f.y(33) + f.y(263)) / 2 / f.height, li = out.features.light; int rot = screen.rotation;
+                main.post(() -> { if (exposure != null && !destroyed) exposure.update(u, v, li, rot, t); });
+            }
             if (GazeHub.wantPreview) {
                 float s = 420f / Math.max(bmp.getWidth(), bmp.getHeight());
                 out.preview = preview(bmp, s); out.previewScale = s;
@@ -169,6 +179,14 @@ public final class GazeService extends LifecycleService {
             Log.e(TAG, "Auswertung", e); GazeHub.cameraError = "Die Augen-Erkennung ist abgestürzt: " + e.getMessage();
             GazeHub.publish(new GazeHub.Frame());
         } finally { bmp.recycle(); }
+    }
+
+    private static double sceneLight(Bitmap b) {
+        double s = 0; int n = 0;
+        for (int y = b.getHeight() / 24; y < b.getHeight(); y += b.getHeight() / 12) for (int x = b.getWidth() / 24; x < b.getWidth(); x += b.getWidth() / 12) {
+            int c = b.getPixel(x, y); s += 0.45 * ((c >> 16) & 255) + 0.45 * ((c >> 8) & 255) + 0.1 * (c & 255); n++;
+        }
+        return s / n;
     }
 
     private static Bitmap preview(Bitmap b, float s) {
@@ -185,9 +203,11 @@ public final class GazeService extends LifecycleService {
         if (openAvg == 0) openAvg = e.open;
         out.blink = e.open < 0.55 * openAvg || e.open < 0.09;
         openAvg += (out.blink ? 0.004 : 0.03) * (e.open - openAvg);
+        if (!out.blink) { out.poor = !check.good(e); if (!out.poor) out.newPlace = watch.add(e, t); }
         GazeModel m = model; Screen s = screen;
-        if (m != null && !out.blink) {
-            double[] cm = m.predict(e);
+        if (m != null && !out.blink && !out.poor) {
+            double[] cm = m.predict(e), o = here;
+            out.rawX = cm[0]; out.rawY = cm[1]; cm[0] = out.cmX = cm[0] + o[0]; cm[1] = out.cmY = cm[1] + o[1];
             double w = s.w / s.pxPerCmX, h = s.h / s.pxPerCmY;
             double[] q = smoother.add(Math.max(-1, Math.min(w + 1, cm[0])), Math.max(-1, Math.min(h + 1, cm[1])), t);
             out.x = Math.max(0, Math.min(s.w, q[0] * s.pxPerCmX));
@@ -196,14 +216,28 @@ public final class GazeService extends LifecycleService {
         return out;
     }
 
-    void reloadModel() { model = new Prefs(this).model(screen.rotation); }
+    void reloadModel() { Prefs p = new Prefs(this); local = p.local(screen.rotation); memory = p.memory(screen.rotation); model = p.model(screen.rotation); hereAt = 0; updateHere(); }
+    Screen screen() { return screen; }
+    LocalOffset local() { return local; }
+
+    /** Korrektur fuer hier und jetzt: eigene Lernpunkte, sonst die aehnlichste bekannte Umgebung. */
+    void updateHere() {
+        long now = SystemClock.uptimeMillis(); if (hereAt != 0 && now - hereAt < 1000) return; hereAt = now;
+        double[] c = watch.current(), to = local.at(System.currentTimeMillis(), c == null ? new double[2] : memory.suggest(c.clone())), o = here;
+        here = c == null ? to : new double[]{o[0] + 0.5 * (to[0] - o[0]), o[1] + 0.5 * (to[1] - o[1])};
+    }
+    /** Ein bestaetigter Blick: so weit lag das allgemeine Modell daneben. */
+    void observe(double dx, double dy) { observe(dx, dy, 1); }
+    void observe(double dx, double dy, double weight) { local.add(System.currentTimeMillis(), dx, dy, weight); new Prefs(this).local(screen.rotation, local); hereAt = 0; updateHere(); }
+    void placeChanged() { local.fade(0.2); hereAt = 0; updateHere(); }
     boolean calibrated() { return model != null; }
 
     @Override public void onConfigurationChanged(@NonNull Configuration c) {
         super.onConfigurationChanged(c);
         Screen n = new Screen(this);
         if (n.rotation == screen.rotation && n.w == screen.w && n.h == screen.h) return;
-        screen = n; reloadModel(); worker.execute(smoother::reset);
+        if (overlay != null) overlay.beforeRotate();
+        screen = n; watch = new Place.Watch(); reloadModel(); worker.execute(smoother::reset);
         if (analysis != null) analysis.setTargetRotation(n.rotation);
         if (overlay != null) overlay.resize();
     }

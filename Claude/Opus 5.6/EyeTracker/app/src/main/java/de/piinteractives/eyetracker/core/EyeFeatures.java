@@ -14,6 +14,10 @@ public final class EyeFeatures {
     public double distanceCm;
     /** Rein geometrischer Schaetzwert in cm, Ursprung = Kamera, x rechts auf dem Bildschirm, y nach unten. */
     public double physX, physY;
+    /** Helligkeit am Auge (0..255) und Unterschied rechts/links (log2), beschreibt das Licht. */
+    public double light = 100, shade;
+    /** Wie deutlich der Irisrand war, und wie weit beide Augen auseinander zeigen (cm). Nicht gespeichert. */
+    public double quality, splitX, splitY;
     /** Fuer die Vorschau: Irismitte und Radius je Auge in Bildpixeln {x,y,r}. */
     public final double[] irisR = new double[3], irisL = new double[3];
 }

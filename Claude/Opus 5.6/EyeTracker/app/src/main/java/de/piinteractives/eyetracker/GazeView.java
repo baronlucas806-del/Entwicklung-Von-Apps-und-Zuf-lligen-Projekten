@@ -20,6 +20,9 @@ final class GazeView extends View {
     private final ArrayDeque<float[]> trail = new ArrayDeque<>(); // x, y
     private final ArrayDeque<Long> times = new ArrayDeque<>();
     private final float d; private final Prefs prefs; private final int[] loc = new int[2];
+    /** Aktueller Lernpunkt, nur fuer den automatischen Test. */
+    static volatile double[] learnTargetPx;
+    private boolean hidden; private int learn; private float lx, ly; private long learnAt;
     private int mode, keep; private double pxCm;
     private FixationTracker fix;
     private float cx = Float.NaN, cy; private long lastGaze, now;
@@ -37,6 +40,21 @@ final class GazeView extends View {
         pxCm = new Screen(getContext()).pxPerCmX;
         fix = new FixationTracker(1.0 * pxCm, 130);
         invalidate();
+    }
+
+    /** Blickpunkte ein- oder ausblenden; Lernpunkte bleiben sichtbar. */
+    boolean toggle() { hidden = !hidden; invalidate(); return !hidden; }
+    /** state: 0 weg, 1 Lernpunkt zeigen, 2 erkannt. x,y in Bildschirmpixeln. */
+    void learnDot(float x, float y, int state) { if (state == 1) learnAt = android.os.SystemClock.uptimeMillis(); learn = state; lx = x; ly = y; learnTargetPx = state == 1 ? new double[]{x, y} : null; cx = Float.NaN; invalidate(); }
+    void tick(long t) { now = t; }
+
+    private void drawLearn(Canvas c) {
+        if (learn == 0) return;
+        getLocationOnScreen(loc); float x = lx - loc[0], y = ly - loc[1], a = Math.min(1, (android.os.SystemClock.uptimeMillis() - learnAt) / 220f);
+        p.setStyle(Paint.Style.FILL); p.setColor(0xFFFFFFFF); float r = learn == 2 ? 15 * d : (17 + 16 * (1 - a)) * d; c.drawCircle(x, y, r + 2 * d, p);
+        p.setColor(learn == 2 ? 0xFF2FA36F : 0xFF3F7BFF); c.drawCircle(x, y, r, p);
+        p.setColor(0xFFFFFFFF); c.drawCircle(x, y, 4.5f * d, p); p.setColor(0xFF12161C); c.drawCircle(x, y, 2 * d, p);
+        if (a < 1) postInvalidateOnAnimation();
     }
 
     void onFrame(GazeHub.Frame f) {
@@ -97,6 +115,11 @@ final class GazeView extends View {
     }
 
     @Override protected void onDraw(Canvas c) {
+        if (!hidden) drawGaze(c);
+        drawLearn(c);
+    }
+
+    private void drawGaze(Canvas c) {
         if (mode == Prefs.POINTS) {
             if (baked != null) c.drawBitmap(baked, null, new RectF(0, 0, baked.getWidth() * 2f, baked.getHeight() * 2f), null);
             java.util.Iterator<Long> it = times.iterator();

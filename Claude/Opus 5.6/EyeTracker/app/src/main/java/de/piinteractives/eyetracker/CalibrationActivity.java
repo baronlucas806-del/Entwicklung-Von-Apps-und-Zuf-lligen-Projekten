@@ -4,7 +4,6 @@ import android.app.Activity;
 import android.content.pm.ActivityInfo;
 import android.os.Bundle;
 import android.os.SystemClock;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.WindowInsets;
@@ -70,7 +69,7 @@ public final class CalibrationActivity extends Activity implements GazeHub.Liste
         intro.addView(preview, pp);
         intro.addView(Ui.text(this, "Kalibrieren", 26, true, Ui.INK));
         intro.addView(Ui.text(this, "Halte das Handy so wie immer, ungefähr 30 cm vor dem Gesicht. Schau immer genau auf den kleinen weißen Punkt in der Mitte, "
-                + "egal ob er springt, auf einem Bild sitzt oder sich bewegt. Je länger du kalibrierst, desto genauer wird es, auch wenn du dich bewegst.", 16, false, Ui.MUTED));
+                + "egal ob er springt, auf einem Bild sitzt oder sich bewegt. Je länger du kalibrierst, desto genauer wird es. Jede Kalibrierung kommt zu den früheren dazu.", 16, false, Ui.MUTED));
         state = Ui.text(this, "Suche dein Gesicht …", 16, true, Ui.WARN); intro.addView(state);
         start("Gründlich, etwa 6 Minuten", true, LONG); start("Sehr gründlich, etwa 10 Minuten", false, VERY_LONG); start("Schnell, 40 Sekunden", false, SHORT);
         intro.addView(Ui.button(this, "Abbrechen", false, this::finish));
@@ -176,7 +175,7 @@ public final class CalibrationActivity extends Activity implements GazeHub.Liste
         introScroll.setVisibility(p == INTRO ? View.VISIBLE : View.GONE); card.setVisibility(p == CARD ? View.VISIBLE : View.GONE);
         result.setVisibility(p == RESULT ? View.VISIBLE : View.GONE); stage.setVisibility(p == RUN || p == RECENTER ? View.VISIBLE : View.GONE);
         live.setVisibility(p == RESULT ? View.VISIBLE : View.GONE); hint.setVisibility(p == WORKING ? View.VISIBLE : View.GONE);
-        if (p == WORKING) { hint.setTextColor(Ui.INK); hint.setText("Die App lernt jetzt deine Augen.\nDas dauert ein paar Sekunden."); }
+        if (p == WORKING) { hint.setTextColor(Ui.INK); hint.setText("Die App lernt jetzt deine Augen.\nDas kann bis zu einer Minute dauern."); }
         if (p == RESULT) live.clear();
     }
 
@@ -200,7 +199,7 @@ public final class CalibrationActivity extends Activity implements GazeHub.Liste
 
     @Override public void onFrame(GazeHub.Frame f) {
         if (phase == INTRO) { intro(f); return; }
-        if (phase == RESULT) { live.onFrame(f); return; }
+        if (phase == RESULT) { if (GazeHub.service != null) GazeHub.service.updateHere(); live.onFrame(f); return; }
         if (phase != RUN && phase != RECENTER) return;
         long now = SystemClock.uptimeMillis(), dt = Math.min(120, now - lastFrame); lastFrame = now;
         if (stage.getWidth() == 0) { shownAt = now; return; }
@@ -251,39 +250,26 @@ public final class CalibrationActivity extends Activity implements GazeHub.Liste
         show(WORKING);
         List<GazeModel.Sample> a = new ArrayList<>(train), t = new ArrayList<>(test); List<LongTrainer.Moving> mv = new ArrayList<>(moving); int rot = screen.rotation;
         new Thread(() -> {
-            GazeModel m = null; double err = 0;
-            try {
-                long t0 = SystemClock.uptimeMillis(); LongTrainer lt = new LongTrainer(); List<GazeModel.Sample> all = lt.merge(a, mv, MAX_SAMPLES);
-                m = GazeModel.train(all);
-                err = t.isEmpty() ? m.errorCm : m.testError(t); // gemessen an Punkten, die das Modell nie gesehen hat
-                all = new ArrayList<>(all); all.addAll(t); m = m.refit(all); m.errorCm = err;
-                Log.i("Blickpunkt", "Kalibriert: " + m.describe() + " Bilder " + a.size() + "+" + mv.size() + " Verzoegerung " + lt.lagMs + " Fehler " + err + " Rechenzeit " + (SystemClock.uptimeMillis() - t0) + " ms");
-            } catch (RuntimeException e) { Log.e("Blickpunkt", "Kalibrierung", e); m = null; }
-            GazeModel done = m; double e = err;
-            runOnUiThread(() -> { if (!isFinishing()) finished(done, e, rot); });
+            List<GazeModel.Sample> all = new LongTrainer().merge(a, mv, MAX_SAMPLES);
+            Brain.get(this).addCalibration(rot, all, t, r -> { if (!isFinishing()) finished(r); });
         }).start();
     }
 
-    private void finished(GazeModel m, double err, int rot) {
-        if (m == null || Double.isNaN(err)) { resultTitle.setText("Das hat nicht geklappt"); resultText.setText("Bitte kalibriere noch mal."); show(RESULT); return; }
-        new Prefs(this).model(rot, m);
-        if (GazeHub.service != null) GazeHub.service.reloadModel();
+    private void finished(double[] r) {
+        if (r == null || Double.isNaN(r[0])) { resultTitle.setText("Das hat nicht geklappt"); resultText.setText("Bitte kalibriere noch mal. Deine früheren Kalibrierungen sind noch da."); show(RESULT); return; }
+        double err = r[0]; int n = (int) r[1];
         resultTitle.setText(String.format(Locale.GERMANY, "Genau auf etwa %.2f cm", err));
         resultText.setText((err < 1.3 ? "Das ist für eine Handykamera sehr gut." : err < 2.3 ? "Das ist für eine Handykamera normal."
                 : "Das ist eher ungenau. Mehr Licht von vorn, Brille ab und eine ruhige Hand helfen meistens.")
-                + " Der Punkt zeigt jetzt schon live, wo du hinschaust. Probier es aus.");
+                + (n > 1 ? " Die App lernt jetzt aus " + n + " Kalibrierungen zusammen." : " Kalibriere auch mal an anderen Orten und bei anderem Licht, die App lernt aus allen zusammen.")
+                + " Der Punkt zeigt schon live, wo du hinschaust.");
         show(RESULT);
     }
 
     /** Ein Punkt in der Mitte: verschiebt die vorhandene Kalibrierung. */
     private void recenter() {
-        Prefs p = new Prefs(this); GazeModel m = p.model(screen.rotation);
-        if (m != null) {
-            double dx = 0, dy = 0; int n = train.size();
-            for (GazeModel.Sample s : train) { double[] q = m.predict(s.f); dx += (s.x - q[0]) / n; dy += (s.y - q[1]) / n; }
-            m.offX += dx; m.offY += dy; p.model(screen.rotation, m);
-            if (GazeHub.service != null) GazeHub.service.reloadModel();
-        }
+        GazeModel m = new Prefs(this).model(screen.rotation); GazeService v = GazeHub.service;
+        if (m != null && v != null) { double[] o = m.offset(train); v.observe(o[0], o[1], 6); }
         finish();
     }
 

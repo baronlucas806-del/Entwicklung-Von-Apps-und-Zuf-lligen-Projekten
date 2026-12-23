@@ -35,7 +35,7 @@ public final class GazeModel {
     private int nGeo, nWave; private double appW, lambda;
     private double[] mean, wx, wy;
     private double bx, by;
-    /** Nachjustierung in cm. */
+    /** Anpassung an den aktuellen Ort in cm, siehe LocalOffset. */
     public double offX, offY;
     /** Mittlerer Fehler aus der Kreuzprobe bzw. aus dem Test nach der Kalibrierung, in cm. */
     public double errorCm;
@@ -215,6 +215,97 @@ public final class GazeModel {
                 if (e[l] < bestE * (p > bestP && best != null ? 0.97 : 1)) { bestE = e[l]; bestP = p; best = solve(all, set, LAMBDAS[l]); best.errorCm = bestE; }
         }
         return best;
+    }
+
+    /** Putzt eine Kalibrierung fuer sich allein: Ausreisser und abgelenkte Ziele raus. */
+    static List<Sample> prepare(List<Sample> s) {
+        s = clean(s, solve(s, new double[]{EyeFeatures.N_SMALL, 0, 0}, 0.1));
+        return dropDistracted(s, solve(s, new double[]{EyeFeatures.N_FULL, 0, 0}, 0.1));
+    }
+
+    /**
+     * Lernt aus mehreren Kalibrierungen (Orte, Licht, Tage) ein gemeinsames Modell. Jede Kalibrierung darf dabei ihren
+     * eigenen Versatz haben, damit ein schief gehaltenes Handy an einem Ort nicht das Allgemeine verbiegt.
+     * Ab drei Kalibrierungen wird zur Auswahl jeweils eine ganze weggelassen: So gewinnt, was an fremden Orten klappt.
+     */
+    public static GazeModel trainAll(List<List<Sample>> sessions, int max) {
+        List<List<Sample>> use = new ArrayList<>(); int total = 0, big = 0;
+        for (List<Sample> s : sessions) if (new java.util.HashSet<>(ids(s)).size() >= 4) {
+            List<Sample> c = prepare(s); use.add(c); total += c.size(); if (new java.util.HashSet<>(ids(c)).size() >= 10) big++;
+        }
+        if (use.isEmpty()) throw new IllegalArgumentException("keine Kalibrierung");
+        if (use.size() == 1 && new java.util.HashSet<>(ids(use.get(0))).size() <= 20) return train(use.get(0));
+        int K = use.size(), quota = max / K;
+        if (total > max) for (int pass = 0; pass < 3; pass++) { // Platz kleiner Kalibrierungen an die grossen weitergeben
+            int left = max, n = 0; for (List<Sample> s : use) if (s.size() <= quota) left -= s.size(); else n++;
+            if (n > 0) quota = left / n;
+        } else quota = max;
+        List<List<Sample>> parts = new ArrayList<>(); List<Integer> partSession = new ArrayList<>();
+        boolean bySession = big >= 3; int targets = 0;
+        for (int k = 0; k < K; k++) {
+            List<Sample> s = thin(use.get(k), quota); List<Integer> id = new ArrayList<>(new java.util.LinkedHashSet<>(ids(s))); targets += id.size();
+            int f = bySession ? 1 : Math.min(5, id.size()); List<List<Sample>> mine = new ArrayList<>(); for (int i = 0; i < f; i++) mine.add(new ArrayList<>());
+            for (Sample a : s) mine.get(id.indexOf(a.target) * f / id.size()).add(a);
+            for (List<Sample> m : mine) { parts.add(m); partSession.add(k); }
+        }
+        int folds = Math.min(8, bySession ? K : 5);
+        List<double[]> sets = new ArrayList<>(java.util.Arrays.asList(SETS)); if (targets >= 60) sets.addAll(java.util.Arrays.asList(BIG_SETS));
+        GazeModel best = null; double bestE = 1e9; int bestP = 0;
+        for (double[] set : sets) {
+            int p = size(set); java.util.Random rnd = new java.util.Random(7); Stats all = new Stats(p + K); List<Stats> st = new ArrayList<>(); for (int i = 0; i < folds; i++) st.add(new Stats(p + K));
+            for (int i = 0; i < parts.size(); i++) for (Sample a : parts.get(i)) {
+                double[] v = java.util.Arrays.copyOf(vec(a.f, (int) set[0], set[1], (int) set[2]), p + K); v[p + partSession.get(i)] = 1.5;
+                st.get(i % folds).add(v, a.x, a.y);
+                if (set[1] > 0) { // dasselbe Auge noch mal in erfundenem Licht
+                    double[] u = relight(v, (int) set[0], set[1], rnd); st.get(i % folds).add(u, a.x, a.y);
+                }
+            }
+            for (Stats t : st) all.add(t, 1);
+            double[] e = new double[LAMBDAS.length];
+            for (int f = 0; f < folds; f++) {
+                Stats rest = new Stats(p + K); rest.add(all, 1); rest.add(st.get(f), -1);
+                for (int l = 0; l < e.length; l++) {
+                    GazeModel m = solve(rest, set, LAMBDAS[l]).cut(p);
+                    for (int i = f; i < parts.size(); i += folds) { // halb mit, halb ohne Versatz: den gleichen Lernpunkte spaeter aus
+                        double[] o = m.offset(parts.get(i)); double raw = m.testError(parts.get(i)); m.offX = o[0]; m.offY = o[1];
+                        e[l] += (raw + m.testError(parts.get(i))) / 2 / parts.size(); m.offX = m.offY = 0;
+                    }
+                }
+            }
+            for (int l = 0; l < e.length; l++)
+                if (e[l] < bestE * (p > bestP && best != null ? 0.97 : 1)) { bestE = e[l]; bestP = p; best = solve(all, set, LAMBDAS[l]).cut(p); best.errorCm = bestE; }
+        }
+        return best;
+    }
+
+    /** Legt einen zufaelligen Schattenverlauf und Kontrast ueber beide Augenbilder, damit fremdes Licht spaeter weniger stoert. */
+    private static double[] relight(double[] v, int from, double w, java.util.Random r) {
+        double[] o = v.clone(); int n = EyeFeatures.PW * EyeFeatures.PH; double gx = r.nextGaussian() * .7, gy = r.nextGaussian() * .7, bend = r.nextGaussian() * .15;
+        for (int e = 0; e < 2; e++) {
+            double m = 0, q = 0; double[] t = new double[n];
+            for (int i = 0; i < n; i++) {
+                double a = v[from + e * n + i] / w; t[i] = a + bend * (a * a - 1) + gx * ((i % EyeFeatures.PW) / (EyeFeatures.PW - 1.0) - .5) + gy * ((i / EyeFeatures.PW) / (EyeFeatures.PH - 1.0) - .5) + r.nextGaussian() * .05;
+                m += t[i] / n;
+            }
+            for (double a : t) q += (a - m) * (a - m) / n;
+            q = Math.max(.2, Math.sqrt(q)); for (int i = 0; i < n; i++) o[from + e * n + i] = (t[i] - m) / q * w;
+        }
+        return o;
+    }
+
+    /** Laesst die Versatz-Anteile der einzelnen Kalibrierungen weg; uebrig bleibt das Allgemeine. */
+    private GazeModel cut(int p) { mean = java.util.Arrays.copyOf(mean, p); wx = java.util.Arrays.copyOf(wx, p); wy = java.util.Arrays.copyOf(wy, p); return this; }
+
+    /** Mittlere Abweichung (Ziel minus Vorhersage ohne Anpassung) ueber alle Ziele. */
+    public double[] offset(List<Sample> s) {
+        double x = 0, y = 0; java.util.Map<Integer, double[]> r = residuals(s);
+        for (double[] t : r.values()) { x -= t[0] / t[2]; y -= t[1] / t[2]; }
+        return r.isEmpty() ? new double[2] : new double[]{x / r.size() + offX, y / r.size() + offY};
+    }
+
+    static List<Sample> thin(List<Sample> s, int max) {
+        if (s.size() <= max) return s;
+        List<Sample> r = new ArrayList<>(); for (int i = 0; i < max; i++) r.add(s.get((int) ((long) i * s.size() / max))); return r;
     }
 
     /** Schnelles einfaches Modell, nur als Zwischenschritt. */

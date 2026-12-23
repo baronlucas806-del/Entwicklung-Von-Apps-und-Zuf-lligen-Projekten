@@ -20,14 +20,14 @@ import android.widget.TextView;
 /** Zwei Fenster ueber allen Apps: die Punkte (laesst Beruehrungen durch) und eine kleine Bedienleiste. */
 final class Overlay implements GazeHub.Listener {
     private final GazeService svc; private final WindowManager wm;
-    private final GazeView gaze; private final LinearLayout bar; private final TextView status;
+    private final GazeView gaze; private final Learner learner; private final LinearLayout bar; private final TextView status;
     private final ImageView rec, eye; private final View[] buttons;
     private final WindowManager.LayoutParams gp, bp;
-    private boolean open = true; private long lastFace = SystemClock.uptimeMillis();
+    private double dark, backlit; private boolean open = true; private long lastFace = SystemClock.uptimeMillis();
 
     Overlay(GazeService s) {
         svc = s; wm = s.getSystemService(WindowManager.class);
-        gaze = new GazeView(s);
+        gaze = new GazeView(s); learner = new Learner(s, gaze);
         gp = params(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
         gp.gravity = Gravity.TOP | Gravity.START;
         // Ab Android 12 gehen Beruehrungen nur durch, wenn das Fenster leicht durchsichtig ist
@@ -78,8 +78,7 @@ final class Overlay implements GazeHub.Listener {
     private void launch(Class<?> c) { svc.startActivity(new Intent(svc, c).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
 
     private void toggle() {
-        boolean on = gaze.getVisibility() != View.VISIBLE;
-        gaze.setVisibility(on ? View.VISIBLE : View.INVISIBLE);
+        boolean on = gaze.toggle();
         eye.setImageResource(on ? R.drawable.ic_eye : R.drawable.ic_eye_off);
     }
 
@@ -111,7 +110,8 @@ final class Overlay implements GazeHub.Listener {
     }
 
     void resize() { size(); wm.updateViewLayout(gaze, gp); gaze.clear(); bp.x = 0; bp.y = dp(84); wm.updateViewLayout(bar, bp); }
-    void settingsChanged() { gaze.settingsChanged(); }
+    void settingsChanged() { gaze.settingsChanged(); learner.settingsChanged(); }
+    void beforeRotate() { learner.newSession(); }
     void recordingChanged() {
         rec.setImageResource(svc.recording() ? R.drawable.ic_stop : R.drawable.ic_rec);
         if (svc.recording()) { gaze.clear(); expand(false); } else expand(true); // im Video soll die Leiste klein sein
@@ -119,16 +119,25 @@ final class Overlay implements GazeHub.Listener {
 
     @Override public void onFrame(GazeHub.Frame f) {
         long now = SystemClock.uptimeMillis();
-        if (f.features != null) lastFace = now;
+        if (f.features != null) {
+            lastFace = now; double l = f.features.light;
+            dark += 0.03 * ((l < 38 ? 1 : 0) - dark); backlit += 0.03 * ((f.sceneLight > 0 && l < 75 && f.sceneLight > 1.8 * l ? 1 : 0) - backlit);
+        }
         String s; int c = Color.WHITE;
         if (GazeHub.cameraError != null) { s = "Kamera-Fehler"; c = 0xFFFFB199; }
         else if (now - lastFace > 700) { s = "Kein Gesicht"; c = 0xFFFFB199; }
         else if (!svc.calibrated()) { s = "Erst kalibrieren"; c = 0xFFFFD37A; }
         else if (svc.recording()) { long t = (SystemClock.elapsedRealtime() - svc.recordingSince()) / 1000; s = String.format(java.util.Locale.US, "● %d:%02d", t / 60, t % 60); c = 0xFFFF7A6B; }
-        else s = "Blick aktiv";
+        else if (learner.newPlace()) { s = "Neue Umgebung"; c = 0xFF9CC2FF; }
+        else if (dark > 0.6) { s = "Zu dunkel"; c = 0xFFFFD37A; }
+        else if (backlit > 0.6) { s = "Gegenlicht"; c = 0xFFFFD37A; }
+        else s = learner.accepted > 0 ? "Aktiv, +" + learner.accepted + " gelernt" : "Blick aktiv";
         if (!s.contentEquals(status.getText())) { status.setText(s); status.setTextColor(c); }
-        gaze.onFrame(f);
+        svc.updateHere();
+        if (f.newPlace) { svc.placeChanged(); learner.placeChanged(); }
+        if (!learner.showing()) gaze.onFrame(f); else gaze.tick(f.t);
+        learner.onFrame(f, !svc.recording() && svc.calibrated()); // im Video sollen keine Lernpunkte auftauchen
     }
 
-    void remove() { GazeHub.remove(this); wm.removeView(gaze); wm.removeView(bar); }
+    void remove() { learner.stop(); GazeHub.remove(this); wm.removeView(gaze); wm.removeView(bar); }
 }

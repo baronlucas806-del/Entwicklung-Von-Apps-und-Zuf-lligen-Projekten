@@ -11,7 +11,7 @@
     <uses-feature android:name="android.hardware.camera.front" android:required="true" />
 
     <application android:label="Blickpunkt" android:icon="@mipmap/ic_launcher" android:theme="@style/App"
-        android:allowBackup="false" android:extractNativeLibs="true" tools:replace="android:allowBackup">
+        android:allowBackup="false" android:largeHeap="true" android:extractNativeLibs="true" tools:replace="android:allowBackup">
         <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
