@@ -1,0 +1,16 @@
+
+de.piinteractives.eyetracker.AppTest:.
+
+Time: 12.062
+
+OK (1 test)
+
+
+
+de.piinteractives.eyetracker.AppTest:.
+
+Time: 367.942
+
+OK (1 test)
+
+

@@ -1,0 +1,400 @@
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{b893a8e com.android.internal.systemui.navbar.gestural_extra_wide_back/10045} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{11962af com.android.systemui.emulation.pixel_3/10015} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{63a86bc com.android.systemui.emulation.pixel_4/10037} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{d60d645 com.android.systemui.emulation.pixel_5/10071} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{1e2719a com.android.systemui.emulation.pixel_6/10074} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{3237acb com.android.systemui.emulation.pixel_7/10072} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{98752a8 com.android.systemui.emulation.pixel_8/10070} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{fbd91c1 com.android.nfc.auto_generated_rro_product__/10027} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{2660d66 com.android.printspooler/10104} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{6cf8a7 com.android.emergency.auto_generated_rro_product__/10041} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{a52f154 com.google.android.connectivity.resources.goldfish.overlay/10079} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{5d088fd com.android.dreams.basic/10103} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{43599f2 com.google.android.networkstack.tethering.emulator/10022} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{2e67843 com.android.providers.settings.auto_generated_rro_product__/10002} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{b97cec0 com.google.android.as.oss/10121} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{921b7f9 com.android.traceur.auto_generated_rro_product__/10005} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{cff633e com.google.android.devicelockcontroller/10181} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{8ee559f com.google.android.dialer/10128} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{38b16ec com.android.internal.emulation.pixel_3/10046} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{9bcdab5 com.android.internal.emulation.pixel_4/10060} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{d0a754a com.android.internal.emulation.pixel_5/10012} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{e6cacbb com.android.internal.emulation.pixel_6/10038} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{488b5d8 com.android.internal.emulation.pixel_7/10067} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{2ad6d31 com.android.internal.emulation.pixel_8/10039} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{29c16 com.google.android.captiveportallogin/10113} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{baf5997 com.android.musicfx/10088} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{8bf5784 com.google.android.apps.docs/10153} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{69e8529 com.google.android.apps.maps/10155} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{a3aab6d com.google.android.modulemetadata/10147} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{e8463a2 com.google.android.markup/10135} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{605f833 com.android.providers.settings.auto_generated_rro_vendor__/10080} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{c9c67f0 com.google.android.webview/10134} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{9e39169 com.google.android.rkpdapp/10185} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{f5bb7ff com.google.android.contacts/10154} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{e1de48f com.android.server.telecom.auto_generated_rro_product__/10032} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{3f8131c com.google.android.overlay.googleconfig/10055} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{a1adb25 com.android.chrome/10150} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{fd2c4fa com.android.bips.auto_generated_rro_product__/10035} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{81e3aab com.google.android.apps.customization.pixel/10143} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{6014508 com.google.android.tag/10082} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{dc304a1 com.google.android.overlay.permissioncontroller/10003} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{cf836c6 com.google.android.partnersetup/10124} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{983d687 com.google.android.apps.wallpaper.nexus/10142} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{be9a9b4 com.google.android.apps.nexuslauncher/10169} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{96a49dd com.google.android.nearby.halfsheet/10184} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{2b0f952 com.android.theme.font.notoserifsource/10066} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{8bd5423 com.google.android.safetycenter.resources/10172} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{e51ad20 com.android.internal.display.cutout.emulation.waterfall/10040} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{246a6d9 com.android.internal.systemui.navbar.transparent/10029} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{3c1589e com.google.android.connectivity.resources/10183} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{a870f7f com.android.providers.contacts.auto_generated_rro_product__/10019} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{524e7e4 com.google.android.feedback/10162} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{db6644d com.google.android.printservice.recommendation/10110} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{9c65b02 com.google.android.apps.photos/10140} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{1d9e32d com.google.android.calendar/10145} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{ebb8c13 com.google.android.documentsui/10099} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{43a9e50 com.android.systemui.emulation.pixel_3a_xl/10021} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{b11f849 com.android.systemui.emulation.pixel_6_pro/10063} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{1c3254e com.android.systemui.emulation.pixel_7_pro/10054} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{dc8d66f com.android.systemui.emulation.pixel_8_pro/10001} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{8b34f7c com.google.mainline.telemetry/10151} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{c78d005 com.android.carrierconfig.auto_generated_rro_product__/10064} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{7b0485a com.android.providers.partnerbookmarks/10101} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{bb66a8b com.android.wallpaper.livepicker/10090} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{3a3e768 com.android.providers.telephony.auto_generated_rro_product__/10062} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{fbb6781 com.android.phone.auto_generated_rro_vendor__/10081} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{b1a9026 com.google.mainline.adservices/10137} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{59f2467 com.android.imsserviceentitlement/10117} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{841214 com.google.android.healthconnect.controller/10177} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{535fabd com.android.internal.emulation.pixel_2_xl/10016} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{56fa003 com.android.internal.emulation.pixel_3_xl/10056} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{89a3b80 com.android.internal.emulation.pixel_4_xl/10047} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{ccc85b9 com.android.internal.emulation.pixel_fold/10006} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{9e97dfe com.android.bookmarkprovider/10114} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{d42395f com.google.android.overlay.pixelconfigcommon/10014} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{1278fac com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10050} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{6a6c475 com.android.systemui.emulation.pixel_3a/10013} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{c5b7c0a com.android.systemui.emulation.pixel_4a/10000} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{c7b0c7b com.android.systemui.emulation.pixel_6a/10042} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{53fa98 com.android.systemui.emulation.pixel_7a/10017} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{3ac32f1 com.google.android.settings.intelligence/10118} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{b6986a4 com.google.android.projection.gearhead/10123} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{f3d4ed6 com.google.android.uwb.resources/10186} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{9cc7c0d com.android.cts.ctsshim/10189} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{aa3f557 com.google.android.wifi.resources/10174} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{4da2844 com.google.android.wifi.dialog/10175} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{1c00d2d com.google.android.apps.wallpaper/10161} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{978262 com.google.android.odad/10122} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{4088ff3 com.android.settings.auto_generated_rro_product__/10028} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{c7384b0 com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{fbd4f29 com.google.android.apps.youtube.music/10156} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{46f62ae com.android.bluetoothmidiservice/10108} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{412384f com.android.storagemanager.auto_generated_rro_product__/10026} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{5043bdc com.google.android.cellbroadcastreceiver/10187} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{532b4e5 com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{7d2fbba android.auto_generated_rro_product__/10069} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{9640a6b com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{48739c8 com.google.android.inputmethod.latin/10141} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{9deba61 android.auto_generated_rro_vendor__/10075} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{8a51986 com.google.android.apps.restore/10119} BLOCKED
+I/TestRunner( 5431): started: b_flow(de.piinteractives.eyetracker.AppTest)
+W/ActivityTaskManager(  522): Background activity start for de.piinteractives.eyetracker allowed because SYSTEM_ALERT_WINDOW permission is granted.
+V/SplashScreenExceptionList(  522): SplashScreen checking exception for package de.piinteractives.eyetracker (target sdk:34) -> false
+I/ActivityTaskManager(  522): START u0 {flg=0x14000000 cmp=de.piinteractives.eyetracker/.MainActivity} with LAUNCH_SINGLE_TASK from uid 10192 (BAL_ALLOW_SAW_PERMISSION) result code=0
+D/CoreBackPreview(  522): Window{2b6d134 u0 Splash Screen de.piinteractives.eyetracker}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a4c41a3, mPriority=0, mIsAnimationCallback=false}
+V/WindowManagerShell(  836): Transition requested: android.os.BinderProxy@3771967 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x14000000 cmp=de.piinteractives.eyetracker/.Main
+V/WindowManager(  522): Sent Transition #9 createdAt=12-23 16:32:01.048 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x14000000 cmp=de.piinteractives.eyetracker/.Ma
+V/WindowManager(  522):     info={id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{6757bef Task{fa2f488 #8 type=standard A=10192:de.piinteractives.eyetracker}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0x3bdc1c9 sb=Rect(0, 0 - 1080, 2400) eb=Rect
+D/LifecycleMonitor( 5431): Lifecycle status change: de.piinteractives.eyetracker.MainActivity@4922ee0 in: PRE_ON_CREATE
+D/LifecycleMonitor( 5431): Lifecycle status change: de.piinteractives.eyetracker.MainActivity@4922ee0 in: CREATED
+D/LifecycleMonitor( 5431): Lifecycle status change: de.piinteractives.eyetracker.MainActivity@4922ee0 in: STARTED
+D/LifecycleMonitor( 5431): Lifecycle status change: de.piinteractives.eyetracker.MainActivity@4922ee0 in: RESUMED
+D/CoreBackPreview(  522): Window{95b10e u0 de.piinteractives.eyetracker/de.piinteractives.eyetracker.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@be76241, mPriority=0, mIsAnimationCal
+D/nativeloader( 5462): InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so
+D/nativeloader( 5462): InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.
+D/nativeloader( 5534): InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so
+D/nativeloader( 5534): InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.
+W/system_server(  522): Failed to determine oat file name for dex location /data/app/~~micTfWOFPo8Lj-UVImgEEw==/de.piinteractives.eyetracker-Hp_qj27daDO0TTRWbljT1w==/base.apk: Dalvik cache directory does not exist
+W/ziparchive(  522): Unable to open '/data/app/~~micTfWOFPo8Lj-UVImgEEw==/de.piinteractives.eyetracker-Hp_qj27daDO0TTRWbljT1w==/base.dm': No such file or directory
+I/ActivityTaskManager(  522): Displayed de.piinteractives.eyetracker/.MainActivity for user 0: +1s548ms
+I/ImeTracker(  522): de.piinteractives.eyetracker:32e2a8c3: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+I/ImeTracker(  522): de.piinteractives.eyetracker:32e2a8c3: onCancelled at PHASE_SERVER_SHOULD_HIDE
+I/GoogleInputMethodService( 1574): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCaps
+D/CoreBackPreview(  522): Window{2b6d134 u0 Splash Screen de.piinteractives.eyetracker EXITING}: Setting back callback null
+W/InputManager-JNI(  522): Input channel object '2b6d134 Splash Screen de.piinteractives.eyetracker (client)' was disposed without first being removed with the input manager!
+I/ContentCaptureHelper( 3710): Setting logging level to DEBUG
+I/ChimeraConfigurator( 5534): Starting update, reason: 4 urgentFeatures: tflite_dynamite:-1, maps_core:-1, mlkit.barcode.ui:0, vision.ocr:-1, mlkit.ocr.common:1
+I/ChimeraConfigurator( 5534): Detected pending changes for urgent request: [tflite_dynamite, maps_core, mlkit.barcode.ui, vision.ocr, mlkit.ocr.common]. Pending module sets: container:2318189190800+mlkit.barcode.ui+mlkit.ocr.common+vision.barcode,maps_core:264
+W/ZappDownloader( 5534): No successful module downloads for requested features [tflite_dynamite, maps_core, mlkit.barcode.ui, vision.ocr, mlkit.ocr.common].
+I/GmsDebugLogger( 5534): [83] 1 [maps_core, mlkit.barcode.ui, mlkit.ocr.common, tflite_dynamite, vision.ocr]
+I/ChimeraConfigurator( 5534): Starting update, reason: 4 urgentFeatures: tflite_dynamite:-1
+W/libc    ( 5534): Access denied finding property "ro.hardware.chipname"
+I/ChimeraConfigurator( 5534): Detected pending changes for urgent request: [tflite_dynamite]. Pending module sets: container:2318189190800,tflite_dynamite:2640104055100800+tflite_dynamite
+W/ZappDownloader( 5534): No successful module downloads for requested features [tflite_dynamite].
+I/GmsDebugLogger( 5534): [83] 1 [tflite_dynamite]
+I/ChimeraConfigurator( 5534): Detected pending changes for urgent request: [mlkit.barcode.ui]. Pending module sets: container:2318189190800+mlkit.barcode.ui+vision.barcode,tflite_dynamite:2640104055100800+tflite_dynamite
+I/ChimeraConfigurator( 5534): Starting update, reason: 4 urgentFeatures: tflite_dynamite:-1
+I/ChimeraConfigurator( 5534): Detected pending changes for urgent request: [tflite_dynamite]. Pending module sets: container:2318189190800,tflite_dynamite:2640104055100800+tflite_dynamite
+W/ZappDownloader( 5534): No successful module downloads for requested features [tflite_dynamite].
+I/GmsDebugLogger( 5534): [83] 1 [tflite_dynamite]
+I/ChimeraConfigurator( 5534): Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+D/UiDevice( 5431): Taking screenshot (scale=1.000000, quality=90) and storing at /storage/emulated/0/Android/data/de.piinteractives.eyetracker/files/1_start.png.
+I/ChimeraConfigurator( 5534): Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+V/SplashScreenExceptionList(  522): SplashScreen checking exception for package de.piinteractives.eyetracker (target sdk:34) -> false
+I/ActivityTaskManager(  522): START u0 {flg=0x10000000 cmp=de.piinteractives.eyetracker/.CalibrationActivity (has extras)} with LAUNCH_SINGLE_TOP from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+D/LifecycleMonitor( 5431): Lifecycle status change: de.piinteractives.eyetracker.MainActivity@4922ee0 in: PAUSED
+D/LifecycleMonitor( 5431): Lifecycle status change: de.piinteractives.eyetracker.CalibrationActivity@41af2a6 in: PRE_ON_CREATE
+V/WindowManagerShell(  836): Transition requested: android.os.BinderProxy@1c7e83f TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10800000 cmp=de.piinteractives.eyetracker/.Cali
+D/CoreBackPreview(  522): Window{f141b3e u0 Splash Screen de.piinteractives.eyetracker}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@182f2b5, mPriority=0, mIsAnimationCallback=false}
+D/LifecycleMonitor( 5431): Lifecycle status change: de.piinteractives.eyetracker.CalibrationActivity@41af2a6 in: CREATED
+I/ActivityManager(  522): Background started FGS: Allowed [callingPackage: de.piinteractives.eyetracker; callingUid: 10192; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { act=engine cmp=de.piinteractives.eyetracker/.GazeService }; code:PROC_STATE_TOP; tempA
+D/LifecycleMonitor( 5431): Lifecycle status change: de.piinteractives.eyetracker.CalibrationActivity@41af2a6 in: STARTED
+D/LifecycleMonitor( 5431): Lifecycle status change: de.piinteractives.eyetracker.CalibrationActivity@41af2a6 in: RESUMED
+V/WindowManager(  522): Sent Transition #10 createdAt=12-23 16:32:04.872 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10800000 cmp=de.piinteractives.eyetracker/.C
+V/WindowManager(  522):     info={id=10 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{e887af6 Task{addaff6 #9 type=standard A=10192:de.piinteractives.eyetracker.calib}}} m=OPEN f=NONE leash=Surface(name=Task=9)/@0xcd6262a sb=Rect(0, 0 - 1080, 2400) 
+D/CoreBackPreview(  522): Window{efb9ba2 u0 de.piinteractives.eyetracker/de.piinteractives.eyetracker.CalibrationActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2ff2ce, mPriority=0, mIsAnima
+I/ActivityTaskManager(  522): Displayed de.piinteractives.eyetracker/.CalibrationActivity for user 0: +821ms
+D/CoreBackPreview(  522): Window{f141b3e u0 Splash Screen de.piinteractives.eyetracker EXITING}: Setting back callback null
+W/InputManager-JNI(  522): Input channel object 'f141b3e Splash Screen de.piinteractives.eyetracker (client)' was disposed without first being removed with the input manager!
+I/ImeTracker(  522): de.piinteractives.eyetracker:40ceb259: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+I/ImeTracker(  522): de.piinteractives.eyetracker:40ceb259: onCancelled at PHASE_SERVER_SHOULD_HIDE
+I/GoogleInputMethodService( 1574): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCaps
+D/ProfileInstaller( 5431): Installing profile for de.piinteractives.eyetracker
+D/LifecycleMonitor( 5431): Lifecycle status change: de.piinteractives.eyetracker.MainActivity@4922ee0 in: STOPPED
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{5505cf7 com.google.android.contacts/10154} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{a5739cc de.piinteractives.eyetracker.test/10193} -> PackageSetting{5505cf7 com.google.android.contacts/10154} BLOCKED
+I/CameraService(  460): CameraService::connect call (PID 5431 "de.piinteractives.eyetracker", camera ID 1) and Camera API version 2
+I/Camera2ClientBase(  460): Camera 1: Opened. Client: de.piinteractives.eyetracker (PID 5431, UID 10192)
+I/SemanticLocation( 5462): 	at libcore.io.IoBridge.open(IoBridge.java:574)
+I/SemanticLocation( 5462): 	at libcore.io.Linux.open(Native Method)
+I/SemanticLocation( 5462): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+I/SemanticLocation( 5462): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+I/SemanticLocation( 5462): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+I/SemanticLocation( 5462): 	at libcore.io.IoBridge.open(IoBridge.java:560)
+I/ChimeraConfigurator( 5534): Starting update, reason: 4 urgentFeatures: tflite_dynamite:-1
+I/ChimeraConfigurator( 5534): Detected pending changes for urgent request: [tflite_dynamite]. Pending module sets: container:2318189190800,tflite_dynamite:2640104055100800+tflite_dynamite
+I/SemanticLocation( 5462): 	at libcore.io.IoBridge.open(IoBridge.java:574)
+I/SemanticLocation( 5462): 	at libcore.io.Linux.open(Native Method)
+I/SemanticLocation( 5462): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+I/SemanticLocation( 5462): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+I/SemanticLocation( 5462): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+I/SemanticLocation( 5462): 	at libcore.io.IoBridge.open(IoBridge.java:560)
+W/ZappDownloader( 5534): No successful module downloads for requested features [tflite_dynamite].
+I/GmsDebugLogger( 5534): [83] 1 [tflite_dynamite]
+W/libc    ( 2935): Access denied finding property "persist.adb.tls_server.enable"
+W/libc    ( 2935): Access denied finding property "service.adb.tls.port"
+I/tflite  ( 5431): Initialized TensorFlow Lite runtime.
+W/mediapipe/5813( 5431): type=1400 audit(0.0:53): avc:  denied  { getattr } for  path="/dev/pmsg0" dev="tmpfs" ino=401 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:pmsg_device:s0 tclass=chr_file permissive=0 app=de.piinteractives.eyetr
+W/libc    ( 5431): Access denied finding property "ro.hardware.chipname"
+I/tflite  ( 5431): Created TensorFlow Lite XNNPACK delegate for CPU.
+I/tflite  ( 5431): Replacing 164 out of 164 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for the whole graph.
+I/tflite  ( 5431): Replacing 471 out of 471 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for the whole graph.
+I/tflite  ( 5431): Replacing 177 out of 182 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 8 partitions for the whole graph.
+D/nativeloader( 5820): InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so
+D/nativeloader( 5820): InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.
+I/ives.eyetracker( 5431): NativeAlloc concurrent copying GC freed 44083(2684KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 14MB/28MB, paused 20us,9us total 115.884ms
+D/UiDevice( 5431): Taking screenshot (scale=1.000000, quality=90) and storing at /storage/emulated/0/Android/data/de.piinteractives.eyetracker/files/2_kalibrieren_kamera.png.
+I/BPTEST  ( 5431): Kamerafehler: null
+E/RecoverySnapshotStorage(  522): 	at libcore.io.IoBridge.open(IoBridge.java:574)
+E/RecoverySnapshotStorage(  522): 	at libcore.io.Linux.open(Native Method)
+E/RecoverySnapshotStorage(  522): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+E/RecoverySnapshotStorage(  522): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+E/RecoverySnapshotStorage(  522): 	at libcore.io.IoBridge.open(IoBridge.java:560)
+W/libc    ( 5534): Access denied finding property "ro.hardware.chipname"
+W/libc    ( 2935): Access denied finding property "persist.adb.tls_server.enable"
+W/libc    ( 2935): Access denied finding property "service.adb.tls.port"
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{29e6839 com.google.android.googlequicksearchbox/10132} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{a5739cc de.piinteractives.eyetracker.test/10193} -> PackageSetting{29e6839 com.google.android.googlequicksearchbox/10132} BLOCKED
+I/ChimeraConfigurator( 5534): Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+I/ChimeraConfigurator( 5534): Detected pending changes for urgent request: [mlkit.barcode.ui]. Pending module sets: container:2318189190800+mlkit.barcode.ui+vision.barcode,tflite_dynamite:2640104055100800+tflite_dynamite
+I/ChimeraConfigurator( 5534): Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+I/SemanticLocation( 5462): 	at libcore.io.IoBridge.open(IoBridge.java:574)
+I/SemanticLocation( 5462): 	at libcore.io.Linux.open(Native Method)
+I/SemanticLocation( 5462): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+I/SemanticLocation( 5462): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+I/SemanticLocation( 5462): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+I/SemanticLocation( 5462): 	at libcore.io.IoBridge.open(IoBridge.java:560)
+I/ChimeraConfigurator( 5534): Starting update, reason: 4 urgentFeatures: tflite_dynamite:-1
+I/ChimeraConfigurator( 5534): Detected pending changes for urgent request: [tflite_dynamite]. Pending module sets: container:2318189190800,tflite_dynamite:2640104055100800+tflite_dynamite
+W/ZappDownloader( 5534): No successful module downloads for requested features [tflite_dynamite].
+I/GmsDebugLogger( 5534): [83] 1 [tflite_dynamite]
+I/SemanticLocation( 5462): 	at libcore.io.IoBridge.open(IoBridge.java:574)
+I/SemanticLocation( 5462): 	at libcore.io.Linux.open(Native Method)
+I/SemanticLocation( 5462): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+I/SemanticLocation( 5462): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+I/SemanticLocation( 5462): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+I/SemanticLocation( 5462): 	at libcore.io.IoBridge.open(IoBridge.java:560)
+D/UiDevice( 5431): Taking screenshot (scale=1.000000, quality=90) and storing at /storage/emulated/0/Android/data/de.piinteractives.eyetracker/files/3_kalibrieren_bereit.png.
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{c15c545 com.google.android.contacts/10154} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{a5739cc de.piinteractives.eyetracker.test/10193} -> PackageSetting{c15c545 com.google.android.contacts/10154} BLOCKED
+W/ives.eyetracker( 5431): Accessing hidden method Landroid/view/MotionEvent;->setDisplayId(I)V (blocked,test-api, reflection, allowed)
+D/UiDevice( 5431): Taking screenshot (scale=1.000000, quality=90) and storing at /storage/emulated/0/Android/data/de.piinteractives.eyetracker/files/4_karte0.png.
+W/libc    ( 2935): Access denied finding property "persist.adb.tls_server.enable"
+W/libc    ( 2935): Access denied finding property "service.adb.tls.port"
+E/TransportRuntime.Executor( 5431): 	at libcore.io.Linux.android_getaddrinfo(Native Method)
+E/TransportRuntime.Executor( 5431): 	at libcore.io.ForwardingOs.android_getaddrinfo(ForwardingOs.java:133)
+E/TransportRuntime.Executor( 5431): 	at libcore.io.BlockGuardOs.android_getaddrinfo(BlockGuardOs.java:222)
+E/TransportRuntime.Executor( 5431): 	at libcore.io.ForwardingOs.android_getaddrinfo(ForwardingOs.java:133)
+E/FrameTracker( 5431): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@de.piinteractives.eyetracker>
+D/UiDevice( 5431): Taking screenshot (scale=1.000000, quality=90) and storing at /storage/emulated/0/Android/data/de.piinteractives.eyetracker/files/4_teil1.png.
+I/ChimeraConfigurator( 5534): Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{c84d42d com.google.android.contacts/10154} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{a5739cc de.piinteractives.eyetracker.test/10193} -> PackageSetting{c84d42d com.google.android.contacts/10154} BLOCKED
+I/ives.eyetracker( 5431): NativeAlloc concurrent copying GC freed 74902(3483KB) AllocSpace objects, 244(9272KB) LOS objects, 49% free, 14MB/29MB, paused 6.690ms,10us total 340.277ms
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{79a4739 com.google.android.contacts/10154} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{a5739cc de.piinteractives.eyetracker.test/10193} -> PackageSetting{79a4739 com.google.android.contacts/10154} BLOCKED
+I/ChimeraConfigurator( 5534): Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{87f5c89 com.google.android.contacts/10154} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{a5739cc de.piinteractives.eyetracker.test/10193} -> PackageSetting{87f5c89 com.google.android.contacts/10154} BLOCKED
+D/UiDevice( 5431): Taking screenshot (scale=1.000000, quality=90) and storing at /storage/emulated/0/Android/data/de.piinteractives.eyetracker/files/4_pause.png.
+D/UiDevice( 5431): Taking screenshot (scale=1.000000, quality=90) and storing at /storage/emulated/0/Android/data/de.piinteractives.eyetracker/files/4_teil2.png.
+I/ChimeraConfigurator( 5534): Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{6126fe2 com.google.android.contacts/10154} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{a5739cc de.piinteractives.eyetracker.test/10193} -> PackageSetting{6126fe2 com.google.android.contacts/10154} BLOCKED
+W/libc    ( 2935): Access denied finding property "persist.adb.tls_server.enable"
+W/libc    ( 2935): Access denied finding property "service.adb.tls.port"
+W/libc    ( 5534): Access denied finding property "ro.hardware.chipname"
+I/ChimeraConfigurator( 5534): Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+I/ChimeraConfigurator( 5534): Detected pending changes for urgent request: [mlkit.barcode.ui]. Pending module sets: container:2318189190800+mlkit.barcode.ui+vision.barcode,tflite_dynamite:2640104055100800+tflite_dynamite
+I/SemanticLocation( 5462): 	at libcore.io.IoBridge.open(IoBridge.java:574)
+I/SemanticLocation( 5462): 	at libcore.io.Linux.open(Native Method)
+I/SemanticLocation( 5462): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+I/SemanticLocation( 5462): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+I/SemanticLocation( 5462): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+I/SemanticLocation( 5462): 	at libcore.io.IoBridge.open(IoBridge.java:560)
+I/SemanticLocation( 5462): 	at libcore.io.IoBridge.open(IoBridge.java:574)
+I/SemanticLocation( 5462): 	at libcore.io.Linux.open(Native Method)
+I/SemanticLocation( 5462): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+I/SemanticLocation( 5462): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+I/SemanticLocation( 5462): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+I/SemanticLocation( 5462): 	at libcore.io.IoBridge.open(IoBridge.java:560)
+I/ChimeraConfigurator( 5534): Starting update, reason: 4 urgentFeatures: tflite_dynamite:-1
+I/ChimeraConfigurator( 5534): Detected pending changes for urgent request: [tflite_dynamite]. Pending module sets: container:2318189190800,tflite_dynamite:2640104055100800+tflite_dynamite
+W/ZappDownloader( 5534): No successful module downloads for requested features [tflite_dynamite].
+I/GmsDebugLogger( 5534): [83] 1 [tflite_dynamite]
+I/ChimeraConfigurator( 5534): Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{837557f com.google.android.contacts/10154} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{a5739cc de.piinteractives.eyetracker.test/10193} -> PackageSetting{837557f com.google.android.contacts/10154} BLOCKED
+I/ChimeraConfigurator( 5534): Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+D/UiDevice( 5431): Taking screenshot (scale=1.000000, quality=90) and storing at /storage/emulated/0/Android/data/de.piinteractives.eyetracker/files/4_teil3.png.
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{6ac4dbb com.google.android.contacts/10154} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{a5739cc de.piinteractives.eyetracker.test/10193} -> PackageSetting{6ac4dbb com.google.android.contacts/10154} BLOCKED
+D/UiDevice( 5431): Taking screenshot (scale=1.000000, quality=90) and storing at /storage/emulated/0/Android/data/de.piinteractives.eyetracker/files/4_teil4.png.
+D/UiDevice( 5431): Taking screenshot (scale=1.000000, quality=90) and storing at /storage/emulated/0/Android/data/de.piinteractives.eyetracker/files/4_karte4.png.
+I/ChimeraConfigurator( 5534): Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+W/libc    ( 2935): Access denied finding property "persist.adb.tls_server.enable"
+W/libc    ( 2935): Access denied finding property "service.adb.tls.port"
+W/libc    ( 2935): Access denied finding property "persist.adb.tls_server.enable"
+W/libc    ( 2935): Access denied finding property "service.adb.tls.port"
+I/ives.eyetracker( 5431): Background concurrent copying GC freed 86703(3845KB) AllocSpace objects, 296(10MB) LOS objects, 49% free, 15MB/31MB, paused 19us,13us total 133.650ms
+I/ives.eyetracker( 5431): Background concurrent copying GC freed 39770(19MB) AllocSpace objects, 22(836KB) LOS objects, 49% free, 21MB/43MB, paused 1.841ms,485us total 169.716ms
+W/ives.eyetracker( 5431): Weak pointer dereference blocked for 14 milliseconds.
+I/ives.eyetracker( 5431): Background concurrent copying GC freed 29389(24MB) AllocSpace objects, 16(608KB) LOS objects, 49% free, 21MB/42MB, paused 14.609ms,18us total 167.172ms
+I/Blickpunkt( 5431): Gelernt aus 1 Kalibrierungen: geo=34 app=0.30 wellen=0 lambda=0.003 Kreuzprobe 0.10999980422244977 Rechenzeit 8957 ms
+I/Blickpunkt( 5431): Kalibriert: Fehler 0.10257603337471748
+D/UiDevice( 5431): Taking screenshot (scale=1.000000, quality=90) and storing at /storage/emulated/0/Android/data/de.piinteractives.eyetracker/files/5_ergebnis.png.
+V/WindowManagerShell(  836): Transition requested: android.os.BinderProxy@5c54cbd TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=false baseIntent=Intent { flg=0x10800000 cmp=de.piinteractives.eyetracker/.Ca
+D/LifecycleMonitor( 5431): Lifecycle status change: de.piinteractives.eyetracker.CalibrationActivity@41af2a6 in: PAUSED
+D/LifecycleMonitor( 5431): Lifecycle status change: de.piinteractives.eyetracker.MainActivity@4922ee0 in: RESTARTED
+D/LifecycleMonitor( 5431): Lifecycle status change: de.piinteractives.eyetracker.MainActivity@4922ee0 in: STARTED
+D/LifecycleMonitor( 5431): Lifecycle status change: de.piinteractives.eyetracker.MainActivity@4922ee0 in: RESUMED
+V/WindowManager(  522): Sent Transition #11 createdAt=12-23 16:34:40.901 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=false baseIntent=Intent { flg=0x10800000 cmp=de.piinteractives.eyetracker/
+V/WindowManager(  522):     info={id=11 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{6757bef Task{fa2f488 #8 type=standard A=10192:de.piinteractives.eyetracker}}} m=TO_FRONT f=NONE leash=Surface(name=Task=8)/@0x3bdc1c9 sb=Rect(0, 0 - 1080, 2400) e
+D/LifecycleMonitor( 5431): Lifecycle status change: de.piinteractives.eyetracker.CalibrationActivity@41af2a6 in: STOPPED
+D/LifecycleMonitor( 5431): Lifecycle status change: de.piinteractives.eyetracker.CalibrationActivity@41af2a6 in: DESTROYED
+D/CoreBackPreview(  522): Window{efb9ba2 u0 de.piinteractives.eyetracker/de.piinteractives.eyetracker.CalibrationActivity}: Setting back callback null
+W/InputManager-JNI(  522): Input channel object 'efb9ba2 de.piinteractives.eyetracker/de.piinteractives.eyetracker.CalibrationActivity (client)' was disposed without first being removed with the input manager!
+I/ImeTracker(  522): de.piinteractives.eyetracker:fa4a24db: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+I/ImeTracker(  522): de.piinteractives.eyetracker:fa4a24db: onCancelled at PHASE_SERVER_SHOULD_HIDE
+I/GoogleInputMethodService( 1574): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCaps
+W/ives.eyetracker( 5431): Long monitor contention with owner CameraX-core_camera_1 (5757) at void android.hardware.camera2.impl.CameraDeviceImpl.close()(CameraDeviceImpl.java:1457) waiters=0 in void android.hardware.camera2.impl.CameraDeviceImpl$CameraDeviceCa
+I/ActivityManager(  522): Background started FGS: Allowed [callingPackage: de.piinteractives.eyetracker; callingUid: 10192; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { act=show cmp=de.piinteractives.eyetracker/.GazeService }; code:PROC_STATE_TOP; tempAll
+W/AppOps  (  522): Noting op not finished: uid 10192 pkg de.piinteractives.eyetracker code 24 startTime of in progress event=1798043682459
+D/CoreBackPreview(  522): Window{91f6a79 u0 de.piinteractives.eyetracker}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@95eefb1, mPriority=0, mIsAnimationCallback=false}
+D/CoreBackPreview(  522): Window{931fdca u0 de.piinteractives.eyetracker}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@20766b3, mPriority=0, mIsAnimationCallback=false}
+I/CameraService(  460): CameraService::connect call (PID 5431 "de.piinteractives.eyetracker", camera ID 1) and Camera API version 2
+I/Camera2ClientBase(  460): Camera 1: Opened. Client: de.piinteractives.eyetracker (PID 5431, UID 10192)
+I/ChimeraConfigurator( 5534): Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+I/ives.eyetracker( 5431): Background concurrent copying GC freed 59006(7624KB) AllocSpace objects, 222(8464KB) LOS objects, 47% free, 26MB/50MB, paused 15us,12us total 205.956ms
+I/Camera2ClientBase(  460): ~Camera2ClientBase: Client object's dtor for Camera Id 1 completed. Client was: de.piinteractives.eyetracker (PID 5431, UID 10192)
+I/BPTEST  ( 5431): Abweichung in der Simulation: 0.11131342990609308 cm
+D/UiDevice( 5431): Taking screenshot (scale=1.000000, quality=90) and storing at /storage/emulated/0/Android/data/de.piinteractives.eyetracker/files/6_modus0.png.
+D/LifecycleMonitor( 5431): Lifecycle status change: de.piinteractives.eyetracker.MainActivity@4922ee0 in: PAUSED
+I/ContentCaptureHelper( 1746): Setting logging level to DEBUG
+V/WindowManager(  522):     info={id=12 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{1d7b185 Task{2ff0ee7 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x17fb8c7 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 
+D/LifecycleMonitor( 5431): Lifecycle status change: de.piinteractives.eyetracker.MainActivity@4922ee0 in: STOPPED
+I/BPTEST  ( 5431): Abweichung in der Simulation: 0.12312523701674948 cm
+D/UiDevice( 5431): Taking screenshot (scale=1.000000, quality=90) and storing at /storage/emulated/0/Android/data/de.piinteractives.eyetracker/files/6_modus1.png.
+I/ives.eyetracker( 5431): Background young concurrent copying GC freed 109486(5744KB) AllocSpace objects, 478(17MB) LOS objects, 46% free, 27MB/50MB, paused 16us,15us total 128.408ms
+E/TransportRuntime.Executor( 5431): 	at libcore.io.Linux.android_getaddrinfo(Native Method)
+E/TransportRuntime.Executor( 5431): 	at libcore.io.ForwardingOs.android_getaddrinfo(ForwardingOs.java:133)
+E/TransportRuntime.Executor( 5431): 	at libcore.io.BlockGuardOs.android_getaddrinfo(BlockGuardOs.java:222)
+E/TransportRuntime.Executor( 5431): 	at libcore.io.ForwardingOs.android_getaddrinfo(ForwardingOs.java:133)
+I/ives.eyetracker( 5431): Background concurrent copying GC freed 300758(10MB) AllocSpace objects, 353(13MB) LOS objects, 47% free, 26MB/50MB, paused 6.952ms,11us total 152.904ms
+I/BPTEST  ( 5431): Abweichung in der Simulation: 0.10177974977221693 cm
+D/UiDevice( 5431): Taking screenshot (scale=1.000000, quality=90) and storing at /storage/emulated/0/Android/data/de.piinteractives.eyetracker/files/6_modus2.png.
+D/UiDevice( 5431): Taking screenshot (scale=1.000000, quality=90) and storing at /storage/emulated/0/Android/data/de.piinteractives.eyetracker/files/8_lernpunkt.png.
+I/ives.eyetracker( 5431): Background concurrent copying GC freed 121065(6077KB) AllocSpace objects, 481(18MB) LOS objects, 46% free, 27MB/51MB, paused 30us,9us total 380.704ms
+D/UiDevice( 5431): Taking screenshot (scale=1.000000, quality=90) and storing at /storage/emulated/0/Android/data/de.piinteractives.eyetracker/files/8_neue_umgebung.png.
+D/CoreBackPreview(  522): Window{91f6a79 u0 de.piinteractives.eyetracker}: Setting back callback null
+W/InputManager-JNI(  522): Input channel object '91f6a79 de.piinteractives.eyetracker (client)' was disposed without first being removed with the input manager!
+D/CoreBackPreview(  522): Window{931fdca u0 de.piinteractives.eyetracker}: Setting back callback null
+W/InputManager-JNI(  522): Input channel object '931fdca de.piinteractives.eyetracker (client)' was disposed without first being removed with the input manager!
+W/AppOps  (  522): Noting op not finished: uid 10192 pkg de.piinteractives.eyetracker code 24 startTime of in progress event=1798043812664
+D/CoreBackPreview(  522): Window{5be87ba u0 de.piinteractives.eyetracker}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@47a5412, mPriority=0, mIsAnimationCallback=false}
+D/CoreBackPreview(  522): Window{c373e47 u0 de.piinteractives.eyetracker}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6a59f5e, mPriority=0, mIsAnimationCallback=false}
+I/BPTEST  ( 5431): Runden: 1 + 2
+I/BPTEST  ( 5431): Lernpunkte gezeigt 14, gewertet 11
+I/Blickpunkt( 5431): Gelernt aus 3 Kalibrierungen: geo=34 app=0.30 wellen=200 lambda=0.003 Kreuzprobe 0.07736269465787177 Rechenzeit 4362 ms
+I/ChimeraConfigurator( 5534): Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+W/libc    ( 2935): Access denied finding property "persist.adb.tls_server.enable"
+W/libc    ( 2935): Access denied finding property "service.adb.tls.port"
+I/ives.eyetracker( 5431): Background young concurrent copying GC freed 117565(8727KB) AllocSpace objects, 394(14MB) LOS objects, 41% free, 33MB/56MB, paused 1.005ms,12us total 220.670ms
+I/BPTEST  ( 5431): Abweichung in der Simulation: 0.11174540021935626 cm
+V/SplashScreenExceptionList(  522): SplashScreen checking exception for package de.piinteractives.eyetracker (target sdk:34) -> false
+V/WindowManagerShell(  836): Transition requested: android.os.BinderProxy@5333bd7 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=true baseIntent=Intent { flg=0x10800000 cmp=de.piinteractives.eyetracker/.Rec
+I/ActivityTaskManager(  522): START u0 {flg=0x10000000 cmp=de.piinteractives.eyetracker/.RecordPermissionActivity} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+D/LifecycleMonitor( 5431): Lifecycle status change: de.piinteractives.eyetracker.RecordPermissionActivity@87a0eb6 in: PRE_ON_CREATE
+D/LifecycleMonitor( 5431): Lifecycle status change: de.piinteractives.eyetracker.RecordPermissionActivity@87a0eb6 in: CREATED
+D/LifecycleMonitor( 5431): Lifecycle status change: de.piinteractives.eyetracker.RecordPermissionActivity@87a0eb6 in: STARTED
+D/LifecycleMonitor( 5431): Lifecycle status change: de.piinteractives.eyetracker.RecordPermissionActivity@87a0eb6 in: RESUMED
+D/LifecycleMonitor( 5431): Lifecycle status change: de.piinteractives.eyetracker.RecordPermissionActivity@87a0eb6 in: PAUSED
+D/CoreBackPreview(  522): Window{acdf998 u0 de.piinteractives.eyetracker/de.piinteractives.eyetracker.RecordPermissionActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6751744, mPriority=0, mI
+I/MediaProvider( 1650): Open with lower FS for /storage/emulated/0/Movies/Blickpunkt/.pending-1798648646-Blick_2026-12-23_16-37-26.mp4. Uid: 10192
+W/ActivityTaskManager(  522): Activity top resumed state loss timeout for ActivityRecord{240458b u0 de.piinteractives.eyetracker/.RecordPermissionActivity t10 f}}
+W/ActivityTaskManager(  522): Activity pause timeout for ActivityRecord{240458b u0 de.piinteractives.eyetracker/.RecordPermissionActivity t10 f}}
+V/WindowManager(  522): Sent Transition #13 createdAt=12-23 16:37:25.338 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=true baseIntent=Intent { flg=0x10800000 cmp=de.piinteractives.eyetracker/.
+I/DisplayDeviceRepository(  522): Display device added: DisplayDeviceInfo{"Blickpunkt": uniqueId="virtual:de.piinteractives.eyetracker,10192,Blickpunkt,0", 1080 x 2400, modeId 2, renderFrameRate 60.0, defaultModeId 2, supportedModes [{id=2, width=1080, height=
+I/LogicalDisplayMapper(  522): Adding new display: 2: DisplayInfo{"Blickpunkt", displayId 2, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 1080 x 2400, largest app 1080 x 2400, smallest app 1080 x 2400, appVsyncOff 0, presDeadline 16666666, mode 260.
+I/DisplayDevice(  522): [2] Layerstack set to 2 for virtual:de.piinteractives.eyetracker,10192,Blickpunkt,0
+I/DisplayPowerController2[2](  522): BrightnessEvent: disp=2, physDisp=virtual:de.piinteractives.eyetracker,10192,Blickpunkt,0, brt=0.0, initBrt=NaN, rcmdBrt=NaN, preBrt=NaN, lux=0.0, preLux=0.0, hbmMax=1.0, hbmMode=off, rbcStrength=-1, thrmMax=1.0, powerFacto
+D/LifecycleMonitor( 5431): Lifecycle status change: de.piinteractives.eyetracker.RecordPermissionActivity@87a0eb6 in: STOPPED
+D/LifecycleMonitor( 5431): Lifecycle status change: de.piinteractives.eyetracker.RecordPermissionActivity@87a0eb6 in: DESTROYED
+D/CoreBackPreview(  522): Window{acdf998 u0 de.piinteractives.eyetracker/de.piinteractives.eyetracker.RecordPermissionActivity}: Setting back callback null
+W/InputManager-JNI(  522): Input channel object 'acdf998 de.piinteractives.eyetracker/de.piinteractives.eyetracker.RecordPermissionActivity (client)' was disposed without first being removed with the input manager!
+W/NotificationService(  522): Toast already killed. pkg=de.piinteractives.eyetracker token=android.os.BinderProxy@cfaca6
+I/ChimeraConfigurator( 5534): Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{d45cce com.google.android.contacts/10154} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{a5739cc de.piinteractives.eyetracker.test/10193} -> PackageSetting{d45cce com.google.android.contacts/10154} BLOCKED
+I/ChimeraConfigurator( 5534): Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+I/AppsFilter(  522): interaction: PackageSetting{6be2e8a de.piinteractives.eyetracker/10192} -> PackageSetting{5a9e678 com.google.android.contacts/10154} BLOCKED
+I/AppsFilter(  522): interaction: PackageSetting{a5739cc de.piinteractives.eyetracker.test/10193} -> PackageSetting{5a9e678 com.google.android.contacts/10154} BLOCKED
+I/BPTEST  ( 5431): Abweichung in der Simulation: 0.10204928870779705 cm
+D/UiDevice( 5431): Taking screenshot (scale=1.000000, quality=90) and storing at /storage/emulated/0/Android/data/de.piinteractives.eyetracker/files/7_aufnahme.png.
+I/DisplayDeviceRepository(  522): Display device removed: DisplayDeviceInfo{"Blickpunkt": uniqueId="virtual:de.piinteractives.eyetracker,10192,Blickpunkt,0", 1080 x 2400, modeId 2, renderFrameRate 60.0, defaultModeId 2, supportedModes [{id=2, width=1080, heigh
+D/MediaProvider( 1650): Moving /storage/emulated/0/Movies/Blickpunkt/.pending-1798648646-Blick_2026-12-23_16-37-26.mp4 to /storage/emulated/0/Movies/Blickpunkt/Blick_2026-12-23_16-37-26.mp4
+D/CoreBackPreview(  522): Window{5be87ba u0 de.piinteractives.eyetracker}: Setting back callback null
+W/InputManager-JNI(  522): Input channel object '5be87ba de.piinteractives.eyetracker (client)' was disposed without first being removed with the input manager!
+D/CoreBackPreview(  522): Window{c373e47 u0 de.piinteractives.eyetracker}: Setting back callback null
+W/InputManager-JNI(  522): Input channel object 'c373e47 de.piinteractives.eyetracker (client)' was disposed without first being removed with the input manager!
+I/TestRunner( 5431): finished: b_flow(de.piinteractives.eyetracker.AppTest)
+I/MonitoringInstr( 5431): Finishing activity: de.piinteractives.eyetracker.MainActivity@4922ee0
+D/LifecycleMonitor( 5431): Lifecycle status change: de.piinteractives.eyetracker.MainActivity@4922ee0 in: DESTROYED
+D/CoreBackPreview(  522): Window{95b10e u0 de.piinteractives.eyetracker/de.piinteractives.eyetracker.MainActivity}: Setting back callback null
+W/InputManager-JNI(  522): Input channel object '95b10e de.piinteractives.eyetracker/de.piinteractives.eyetracker.MainActivity (client)' was disposed without first being removed with the input manager!
+W/UsageStatsService(  522): Unexpected activity event reported! (de.piinteractives.eyetracker/de.piinteractives.eyetracker.MainActivity event : 23 instanceId : 135511585)
+I/ActivityManager(  522): Force stopping de.piinteractives.eyetracker appid=10192 user=0: finished inst
+I/ActivityManager(  522): Killing 5431:de.piinteractives.eyetracker/u0a192 (adj 0): stop de.piinteractives.eyetracker due to finished inst
+I/Camera2ClientBase(  460): ~Camera2ClientBase: Client object's dtor for Camera Id 1 completed. Client was: de.piinteractives.eyetracker (PID 5431, UID 10192)
+V/ActivityManager(  522): Got obituary of 5431:de.piinteractives.eyetracker
