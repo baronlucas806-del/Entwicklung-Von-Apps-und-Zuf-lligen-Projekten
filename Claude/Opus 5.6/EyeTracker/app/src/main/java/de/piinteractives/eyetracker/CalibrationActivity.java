@@ -268,7 +268,7 @@ public final class CalibrationActivity extends Activity implements GazeHub.Liste
         if (m == null || Double.isNaN(err)) { resultTitle.setText("Das hat nicht geklappt"); resultText.setText("Bitte kalibriere noch mal."); show(RESULT); return; }
         new Prefs(this).model(rot, m);
         if (GazeHub.service != null) GazeHub.service.reloadModel();
-        resultTitle.setText(String.format(Locale.GERMANY, "Genau auf etwa %.1f cm", err));
+        resultTitle.setText(String.format(Locale.GERMANY, "Genau auf etwa %.2f cm", err));
         resultText.setText((err < 1.3 ? "Das ist für eine Handykamera sehr gut." : err < 2.3 ? "Das ist für eine Handykamera normal."
                 : "Das ist eher ungenau. Mehr Licht von vorn, Brille ab und eine ruhige Hand helfen meistens.")
                 + " Der Punkt zeigt jetzt schon live, wo du hinschaust. Probier es aus.");
