@@ -63,6 +63,14 @@ public final class MainActivity extends Activity {
             startActivity(new Intent(this, CalibrationActivity.class));
         });
 
+        View go = Ui.button(this, running ? "Beenden" : "Starten", true, () -> {
+            if (running) { GazeHub.service.shutdown(); page.postDelayed(this::build, 200); }
+            else if (ready) { GazeService.start(this, GazeService.SHOW); page.postDelayed(this::build, 400); }
+            else Toast.makeText(this, "Mach zuerst die drei Schritte oben.", Toast.LENGTH_SHORT).show();
+        });
+        ((LinearLayout.LayoutParams) go.getLayoutParams()).topMargin = Ui.dp(this, 16);
+        go.setAlpha(ready || running ? 1 : .4f); page.addView(go);
+
         label("Nebenbei lernen");
         choice(new String[]{"Aus", "5 Sek.", "15 Sek.", "1 Min."}, new int[]{0, 5, 15, 60}, prefs.learnEvery(), v -> prefs.learnEvery(v));
         note("Während die App läuft, taucht ab und zu ein blauer Punkt auf. Schau kurz hin, bis er grün wird. So passt sich die App an Ort und Licht an.");
@@ -78,13 +86,6 @@ public final class MainActivity extends Activity {
         label("Sichtbar bleiben");
         choice(new String[]{"3 Sek.", "10 Sek.", "Immer"}, new int[]{3, 10, 0}, prefs.keep(), v -> prefs.keep(v));
 
-        View go = Ui.button(this, running ? "Beenden" : "Starten", true, () -> {
-            if (running) { GazeHub.service.shutdown(); page.postDelayed(this::build, 200); }
-            else if (ready) { GazeService.start(this, GazeService.SHOW); page.postDelayed(this::build, 400); }
-            else Toast.makeText(this, "Mach zuerst die drei Schritte oben.", Toast.LENGTH_SHORT).show();
-        });
-        ((LinearLayout.LayoutParams) go.getLayoutParams()).topMargin = Ui.dp(this, 26);
-        go.setAlpha(ready || running ? 1 : .4f); page.addView(go);
         page.addView(Ui.button(this, "Aufnahmen ansehen", false, () -> {
             try { startActivity(new Intent(Intent.ACTION_VIEW).setType("vnd.android.cursor.dir/video").setData(MediaStore.Video.Media.EXTERNAL_CONTENT_URI)); }
             catch (RuntimeException e) { Toast.makeText(this, "Öffne die Galerie, Ordner Blickpunkt.", Toast.LENGTH_LONG).show(); }
