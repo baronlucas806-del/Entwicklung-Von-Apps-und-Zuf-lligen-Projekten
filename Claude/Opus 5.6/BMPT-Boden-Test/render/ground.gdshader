@@ -40,8 +40,8 @@ void fragment() {
 	ivec2 b0 = ivec2(floor(fc)); vec2 ff = fract(fc);
 	vec3 sm = mix(mix(mc(b0, tt), mc(b0 + ivec2(1, 0), tt), ff.x), mix(mc(b0 + ivec2(0, 1), tt), mc(b0 + ivec2(1, 1), tt), ff.x), ff.y);
 	vec2 f = (fract(g) - 0.5) * 2.0;
-	float fine = 1.0 - smoothstep(0.15, 0.6, fwidth(g.x) + fwidth(g.y));
-	float shade = mix(0.93, mix(0.78, 1.0, smoothstep(1.15, 0.2, length(f))), fine);
+	float fine = 1.0 - smoothstep(0.4, 1.4, fwidth(g.x) + fwidth(g.y));
+	float shade = mix(0.90, mix(0.62, 1.04, smoothstep(1.2, 0.25, length(f))), fine);
 	ALBEDO = mix(col * shade, sm * 0.90, near) * mix(0.42, 1.0, m.a);
 	NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);
 	ROUGHNESS = 0.85;

@@ -62,8 +62,11 @@ jobs:
           export GODOT_ANDROID_KEYSTORE_RELEASE_PATH="$PWD/debug.keystore" GODOT_ANDROID_KEYSTORE_RELEASE_USER=androiddebugkey GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=android
           cp export_presets.cfg /tmp/presets.bak
           sed -i 's#architectures/arm64-v8a=true#architectures/arm64-v8a=false#; s#architectures/x86_64=false#architectures/x86_64=true#' export_presets.cfg
+          # Der Emulator hat keine Grafikkarte: nur hier eine kleine Karte
+          cp main.gd /tmp/main.bak
+          sed -i '/^const HANDY/ s/"n": 512, "maxp": 1 << 17/"n": 128, "maxp": 4096/' main.gd; grep '^const HANDY' main.gd
           /tmp/g/godot --headless --path . --export-release Android build/emu.apk 2>&1 | tail -5
-          cp /tmp/presets.bak export_presets.cfg; ls -l build
+          cp /tmp/presets.bak export_presets.cfg; cp /tmp/main.bak main.gd; ls -l build
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - name: Test im Emulator

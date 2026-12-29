@@ -2,7 +2,7 @@ extends Node3D
 ## BMPT-Spiel, Schritt 1: Boden-Test
 
 const PC := {"d": 0.125, "n": 1024, "maxp": 1 << 20, "gxz": 256, "gy": 64, "iterations": 3, "levels": 3, "sphere_dist": 95.0, "shadow": 4096}
-const HANDY := {"d": 0.25, "n": 512, "maxp": 1 << 17, "gxz": 128, "gy": 32, "iterations": 2, "levels": 2, "sphere_dist": 55.0, "shadow": 2048}
+const HANDY := {"d": 0.25, "n": 512, "maxp": 1 << 17, "gxz": 128, "gy": 32, "iterations": 2, "levels": 2, "sphere_dist": 85.0, "shadow": 2048}
 const PATCH := 64
 
 # Name, Radius in m, Auswurf-Tempo in m/s
@@ -30,6 +30,7 @@ var touch := false
 var move_id := -1
 var look_id := -1
 var fire_id := -1
+var fire_tap := false      # auch ganz kurzes Tippen zaehlt
 var move_from := Vector2.ZERO
 var move_vec := Vector2.ZERO
 var stick: Control
@@ -39,7 +40,9 @@ var ui_info: Label
 var ui_help: Label
 var ui_msg: Label
 var ui_buttons: Array[Button] = []
-var fps_avg := 60.0
+var fps_avg := 0.0
+var fps_time := 0.0
+var fps_n := 0
 
 # Messung
 var bench := false
@@ -289,13 +292,12 @@ func _build_touch(root: Control) -> void:
 	ui_info.position = Vector2(44, 14)
 	stick = _circle(root, 150, Color(1, 1, 1, 0.22), "")
 	stick.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
-	stick.position += Vector2(60, -200)
+	stick.position += Vector2(60, -45)
 	fire_btn = _circle(root, 130, Color(0.9, 0.35, 0.1, 0.75), "FEUER")
 	fire_btn.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
-	fire_btn.position += Vector2(-190, -190)
+	fire_btn.position += Vector2(-60, -50)
 	var dot := _circle(root, 10, Color(1, 1, 1, 0.9), "")
 	dot.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	dot.position -= Vector2(5, 5)
 
 func _circle(root: Control, size: float, col: Color, text: String) -> Control:
 	var p := Panel.new()
@@ -360,7 +362,9 @@ func _input(e: InputEvent) -> void:
 	if not touch: return
 	if e is InputEventScreenTouch:
 		if e.pressed:
-			if fire_btn.get_global_rect().grow(15).has_point(e.position): fire_id = e.index
+			if fire_btn.get_global_rect().grow(15).has_point(e.position):
+				fire_id = e.index
+				fire_tap = true
 			elif e.position.y < 70: pass
 			elif e.position.x < get_viewport().get_visible_rect().size.x * 0.42:
 				move_id = e.index
@@ -421,17 +425,24 @@ func fire(at: Vector3, w: int) -> void:
 
 func _process(dt: float) -> void:
 	_move_camera(minf(dt, 0.1))
-	fps_avg = lerpf(fps_avg, 1.0 / maxf(dt, 0.0001), 0.05)
+	fps_time += dt
+	fps_n += 1
+	if fps_time >= 0.5:
+		fps_avg = fps_n / fps_time
+		fps_time = 0.0
+		fps_n = 0
 	cooldown -= dt
 	var hit := sim.pick.w > 0.5
 	var at := Vector3(sim.pick.x, sim.pick.y, sim.pick.z)
 	marker.visible = hit and not looking and not bench and not args.has("test")
 	marker.position = at + Vector3(0, 0.1, 0)
 	marker.scale = Vector3.ONE * WEAPONS[weapon][1]
-	var pressed := fire_id >= 0 if touch else Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and get_viewport().gui_get_hovered_control() == null
+	var pressed := (fire_id >= 0 or fire_tap) if touch else Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and get_viewport().gui_get_hovered_control() == null
 	if pressed and hit and cooldown <= 0.0 and not bench and not args.has("test"):
 		fire(at, weapon)
 		cooldown = [0.1, 0.45, 1.2][weapon]
+		fire_tap = false
+	if bench or not hit: fire_tap = false
 	var steps := 1
 	if bench:
 		_bench_tick(dt)
