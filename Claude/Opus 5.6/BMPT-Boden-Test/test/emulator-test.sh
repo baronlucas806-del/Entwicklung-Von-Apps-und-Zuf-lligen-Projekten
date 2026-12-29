@@ -5,6 +5,11 @@ P=de.piinteractives.bmptbodentest
 mkdir -p /tmp/shots
 adb install -r build/emu.apk
 adb shell settings put secure immersive_mode_confirmations confirmed
+# kleiner Bildschirm (schneller) und keine Meldungen anderer Apps darueber
+adb shell settings put global hide_error_dialogs 1
+adb shell wm size 480x1066
+adb shell wm density 210
+sleep 5
 run() {   # name
 	adb shell am force-stop $P; adb logcat -c
 	adb shell am start -n $P/com.godot.game.GodotAppLauncher
@@ -12,10 +17,10 @@ run() {   # name
 	SIZE=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1); A=${SIZE%x*}; B=${SIZE#*x}
 	W=$(( A > B ? A : B )); H=$(( A > B ? B : A ))
 	echo "Bildschirm $W x $H" > /tmp/shots/$1_info.txt
-	adb shell input tap $((W-250)) $((H-230)); echo "tap $?" >> /tmp/shots/$1_info.txt
+	adb shell input tap $((W-125)) $((H-115)); echo "tap $?" >> /tmp/shots/$1_info.txt
 	sleep 5; adb exec-out screencap -p > /tmp/shots/$1_feuer1.png
 	sleep 10; adb exec-out screencap -p > /tmp/shots/$1_feuer2.png
-	adb shell input swipe $((W-250)) $((H-230)) $((W-245)) $((H-230)) 4000; echo "swipe $?" >> /tmp/shots/$1_info.txt
+	adb shell input swipe $((W-125)) $((H-115)) $((W-122)) $((H-115)) 4000; echo "swipe $?" >> /tmp/shots/$1_info.txt
 	sleep 5; adb exec-out screencap -p > /tmp/shots/$1_feuer3.png
 	sleep 15; adb exec-out screencap -p > /tmp/shots/$1_feuer4.png
 	adb shell pidof $P > /tmp/shots/$1_pid.txt || echo "App laeuft nicht" > /tmp/shots/$1_pid.txt
