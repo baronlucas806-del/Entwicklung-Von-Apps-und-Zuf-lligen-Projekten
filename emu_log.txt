@@ -1,0 +1,88 @@
+12-29 19:49:23.686  4330  4371 V WindowManagerShell: Transition requested: android.os.BinderProxy@8117564 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=12 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=de.piinteractives.bmptbodentest/com.godot.game.GodotAppLauncher } baseActivity=ComponentInfo{de.piinteractives.bmptbodentest/com.godot.game.GodotApp} topActivity=ComponentInfo{de.piinteractives.bmptbodentest/com.godot.game.GodotApp} origActivity=ComponentInfo{de.piinteractives.bmptbodentest/com.godot.game.GodotAppLauncher} realActivity=ComponentInfo{de.piinteractives.bmptbodentest/com.godot.game.GodotApp} numActivities=1 lastActiveTime=55042 supportsMultiWindow=true resizeMode=2 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@8ba3cd} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 60 - 0, 0) topActivityInfo=ActivityInfo{4eb6482 com.godot.game.GodotAppLauncher} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-29 19:49:23.686   542  2441 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=de.piinteractives.bmptbodentest/com.godot.game.GodotAppLauncher} with LAUNCH_SINGLE_INSTANCE_PER_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-29 19:49:23.695   542   572 I ActivityManager: Start proc 4988:de.piinteractives.bmptbodentest/u0a192 for next-top-activity {de.piinteractives.bmptbodentest/com.godot.game.GodotAppLauncher}
+12-29 19:49:23.752  4988  4988 I s.bmptbodentest: Late-enabling -Xcheck:jni
+12-29 19:49:23.778  4988  4988 I s.bmptbodentest: Using CollectorTypeCC GC.
+12-29 19:49:23.779  4988  4988 W s.bmptbodentest: Unexpected CPU variant for x86: x86_64.
+12-29 19:49:23.779  4988  4988 W s.bmptbodentest: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-29 19:49:24.004   542   561 V WindowManager: Sent Transition #13 createdAt=12-29 19:49:23.681 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=12 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=de.piinteractives.bmptbodentest/com.godot.game.GodotAppLauncher } baseActivity=ComponentInfo{de.piinteractives.bmptbodentest/com.godot.game.GodotApp} topActivity=ComponentInfo{de.piinteractives.bmptbodentest/com.godot.game.GodotApp} origActivity=ComponentInfo{de.piinteractives.bmptbodentest/com.godot.game.GodotAppLauncher} realActivity=ComponentInfo{de.piinteractives.bmptbodentest/com.godot.game.GodotApp} numActivities=1 lastActiveTime=55042 supportsMultiWindow=true resizeMode=2 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{92ed9a1 Task{2076ede #12 type=standard A=10192:de.piinteractives.bmptbodentest}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 60 - 0, 0) topActivityInfo=ActivityInfo{2c7e7c6 com.godot.game.GodotAppLauncher} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-29 19:49:24.135  4988  4988 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10192; state: ENABLED
+12-29 19:49:24.137  4988  4988 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10192; state: ENABLED
+12-29 19:49:24.180  4988  4988 W ziparchive: Unable to open '/data/app/~~2DeOKyqTXf4utZ98FDvK2Q==/de.piinteractives.bmptbodentest-4Yqmnx8IOCln8lYkI1N5GQ==/base.dm': No such file or directory
+12-29 19:49:24.180  4988  4988 W ziparchive: Unable to open '/data/app/~~2DeOKyqTXf4utZ98FDvK2Q==/de.piinteractives.bmptbodentest-4Yqmnx8IOCln8lYkI1N5GQ==/base.dm': No such file or directory
+12-29 19:49:24.374  4988  4988 V GraphicsEnvironment: Currently set values for:
+12-29 19:49:24.374  4988  4988 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-29 19:49:24.375  4988  4988 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-29 19:49:24.380  4988  4988 V GraphicsEnvironment: ANGLE GameManagerService for de.piinteractives.bmptbodentest: false
+12-29 19:49:24.380  4988  4988 V GraphicsEnvironment: de.piinteractives.bmptbodentest is not listed in per-application setting
+12-29 19:49:24.380  4988  4988 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-29 19:49:24.438  4988  5014 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-29 19:49:24.442  4988  5014 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-29 19:49:24.444  4988  5014 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-29 19:49:24.633  4988  4988 D GodotActivity: Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-29 19:49:24.634  4988  4988 D GodotActivity: Launch intent Intent { flg=0x10000000 cmp=de.piinteractives.bmptbodentest/com.godot.game.GodotAppLauncher } with parameters []
+12-29 19:49:24.660  4988  4988 V GodotActivity: Creating new Godot fragment instance.
+12-29 19:49:24.728  4988  4988 V Godot   : Initializing Godot plugin registry
+12-29 19:49:24.754  4988  4988 I GodotPluginRegistry: Registering runtime plugin AndroidRuntime
+12-29 19:49:24.754  4988  4988 V Godot   : InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-29 19:49:24.835  4988  4988 V Godot   : Godot native layer initialization completed: true
+12-29 19:49:24.835  4988  4988 V Godot   : Setting up native layer with params: [--xr-mode, off, --fullscreen]
+12-29 19:49:25.123  4988  4988 V Godot   : Godot native layer setup completed
+12-29 19:49:25.123  4988  4988 V Godot   : OnInitRenderView: GodotFragment{bcdc1ee} (5eef9fe7-52ab-4286-8bf8-61f2339b1175 id=0x7f07002c)
+12-29 19:49:25.142  4988  4988 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10192; state: ENABLED
+12-29 19:49:25.154  4988  4988 D Godot   : Render view should be transparent: false
+12-29 19:49:25.199  4988  4988 E platform: Failed to open rendernode: No such file or directory
+12-29 19:49:25.210  4988  4988 D vulkan  : searching for layers in '/data/app/~~2DeOKyqTXf4utZ98FDvK2Q==/de.piinteractives.bmptbodentest-4Yqmnx8IOCln8lYkI1N5GQ==/lib/x86_64'
+12-29 19:49:25.210  4988  4988 D vulkan  : searching for layers in '/data/app/~~2DeOKyqTXf4utZ98FDvK2Q==/de.piinteractives.bmptbodentest-4Yqmnx8IOCln8lYkI1N5GQ==/base.apk!/lib/x86_64'
+12-29 19:49:25.249  4988  4988 D Godot   : renderingDevice: vulkan (ProjectSettings)
+12-29 19:49:25.249  4988  4988 D Godot   : 			renderer: mobile (ProjectSettings)
+12-29 19:49:25.296  4988  4988 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-29 19:49:25.296  4988  4988 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-29 19:49:25.315  4988  4988 V Godot   : OnStart: GodotFragment{bcdc1ee} (5eef9fe7-52ab-4286-8bf8-61f2339b1175 id=0x7f07002c)
+12-29 19:49:25.329  4988  4988 V Godot   : OnResume: GodotFragment{bcdc1ee} (5eef9fe7-52ab-4286-8bf8-61f2339b1175 id=0x7f07002c)
+12-29 19:49:25.332  4988  5031 V VkRenderer: Renderer resumed
+12-29 19:49:25.344  4988  4988 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10192; state: DISABLED
+12-29 19:49:25.345  4988  4988 W OpenGLRenderer: Unknown dataspace 0
+12-29 19:49:25.375   542  1951 D CoreBackPreview: Window{5954a70 u0 de.piinteractives.bmptbodentest/com.godot.game.GodotAppLauncher}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@4ec090f, mPriority=0, mIsAnimationCallback=false}
+12-29 19:49:25.426  4988  4988 V VkSurfaceView: On surface created
+12-29 19:49:25.426  4988  4988 V VkSurfaceView: On surface changed [4]: 1066 x 480
+12-29 19:49:25.426  4988  5031 V VkRenderer: Initializing renderer...
+12-29 19:49:25.426  4988  5031 I godot   : Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+12-29 19:49:25.429  4988  5013 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-29 19:49:25.495  4988  5013 I Gralloc4: mapper 4.x is not supported
+12-29 19:49:25.712   542   561 I ActivityTaskManager: Displayed de.piinteractives.bmptbodentest/com.godot.game.GodotAppLauncher for user 0: +2s32ms
+12-29 19:49:25.896  4988  5031 I godot   : Vulkan 1.3.0 - Forward Mobile - Using Device #0: Unknown - SwiftShader Device (Subzero)
+12-29 19:49:30.883  4988  5031 D s.bmptbodentest: PlayerBase::PlayerBase()
+12-29 19:49:30.883  4988  5031 D s.bmptbodentest: TrackPlayerBase::TrackPlayerBase()
+12-29 19:49:30.883  4988  5031 I libOpenSLES: Emulating old channel mask behavior (ignoring positional mask 0x3, using default mask 0x3 based on channel count of 2)
+12-29 19:49:30.889  4988  5031 I godot   : 
+12-29 19:49:31.361  4988  5031 I SwappyDisplayManager: Using internal com/google/androidgamesdk/SwappyDisplayManager class from dex bytes.
+12-29 19:49:31.362  4988  5239 I SwappyDisplayManager: Starting looper thread
+12-29 19:49:31.417  4988  5031 D goldfish_vulkan: ensureSyncDeviceFd: created sync device for current Vulkan process: 128
+12-29 19:49:31.938  4988  5031 V Godot   : OnGodotSetupCompleted
+12-29 19:49:32.593  4988  5031 V Godot   : OnGodotMainLoopStarted
+12-29 19:49:32.594   542   561 I ActivityTaskManager: Fully drawn de.piinteractives.bmptbodentest/com.godot.game.GodotAppLauncher: +8s922ms
+12-29 19:49:37.694  4988  4998 I s.bmptbodentest: Background concurrent copying GC freed 96424(7366KB) AllocSpace objects, 9(692KB) LOS objects, 49% free, 2663KB/5325KB, paused 100us,10us total 101.082ms
+12-29 19:49:51.329  4988  5031 I godot   : FPS 7.5 bewegt 0 Bild 3
+12-29 19:49:56.448  4988  5031 I godot   : FPS 7.3 bewegt 0 Bild 7
+12-29 19:50:03.181  4988  5031 I godot   : FPS 7.5 bewegt 0 Bild 11
+12-29 19:50:08.063  4988  5031 I godot   : FPS 7.7 bewegt 0 Bild 15
+12-29 19:50:15.443  4988  5031 I godot   : FPS 7.4 bewegt 0 Bild 19
+12-29 19:50:22.619  4988  5031 I godot   : FPS 7.6 bewegt 0 Bild 23
+12-29 19:50:30.415  4988  5031 I godot   : FPS 7.3 bewegt 0 Bild 27
+12-29 19:50:36.785  4988  5031 I godot   : FPS 7.5 bewegt 0 Bild 31
+12-29 19:50:41.291  4988  4988 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+12-29 19:50:42.298  4988  5031 I godot   : TOUCH 0 true (941.0, 365.0) Knopf [P: (876.0, 300.0), S: (130.0, 130.0)] Ziel (0.0, 10.53379, -4.971717, 1.0)
+12-29 19:50:42.298  4988  5031 I godot   : TOUCH 0 false (941.0, 365.0) Knopf [P: (876.0, 300.0), S: (130.0, 130.0)] Ziel (0.0, 10.53379, -4.971717, 1.0)
+12-29 19:50:42.301  4988  5031 I godot   : SCHUSS (0.0, 10.53379, -4.971717) Rakete bewegt 0
+12-29 19:50:46.848  4988  5031 I godot   : FPS 7.5 bewegt 0 Bild 35
+12-29 19:50:53.844  4988  5031 I godot   : FPS 7.7 bewegt 1175 Bild 39
+12-29 19:50:58.447  4988  5031 I godot   : TOUCH 0 true (941.0, 365.0) Knopf [P: (876.0, 300.0), S: (130.0, 130.0)] Ziel (0.0, 9.945745, -7.016692, 1.0)
+12-29 19:50:58.448  4988  5031 I godot   : SCHUSS (0.0, 9.945745, -7.016692) Rakete bewegt 1189
+12-29 19:51:01.287  4988  5031 I godot   : TOUCH 0 true (941.0, 365.0) Knopf [P: (876.0, 300.0), S: (130.0, 130.0)] Ziel (0.0, 9.945745, -7.016692, 1.0)
+12-29 19:51:01.287  4988  5031 I godot   : FPS 7.3 bewegt 1189 Bild 43
+12-29 19:51:03.347  4988  5031 I godot   : TOUCH 0 false (943.9961, 365.0) Knopf [P: (876.0, 300.0), S: (130.0, 130.0)] Ziel (0.0, 9.358198, -9.059953, 1.0)
+12-29 19:51:06.468  4988  5031 I godot   : SCHUSS (0.264815, 9.351824, -9.080335) Rakete bewegt 3105
+12-29 19:51:08.612  4988  5031 I godot   : FPS 7.6 bewegt 3105 Bild 47
+12-29 19:51:14.738  4988  5031 I godot   : FPS 7.4 bewegt 4096 Bild 51
+12-29 19:51:22.347  4988  5031 I godot   : FPS 7.7 bewegt 4096 Bild 55

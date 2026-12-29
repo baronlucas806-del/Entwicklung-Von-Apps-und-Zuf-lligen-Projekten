@@ -1,0 +1,15 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+warn: resource com.godot.game:mipmap/themed_icon for config 'anydpi-v26' is a file reference to 'res/mipmap-anydpi-v26/themed_icon.xml' but no such path exists.
+package: name='de.piinteractives.bmptbodentest' versionCode='1' versionName='0.1' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+targetSdkVersion:'36'
+application-label:'BMPT Boden-Test'
+  uses-feature: name='android.hardware.vulkan.level'
+  uses-feature: name='android.hardware.vulkan.version'
+  uses-feature: name='android.hardware.faketouch'
+native-code: 'arm64-v8a'
+-rw-r--r-- 1 runner runner 26860891 Dec 29 19:47 build/BMPT-Boden-Test.apk

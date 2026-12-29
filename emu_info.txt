@@ -1,0 +1,3 @@
+Bildschirm 1066 x 480
+tap 0
+swipe 0
