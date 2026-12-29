@@ -43,6 +43,7 @@ var ui_buttons: Array[Button] = []
 var fps_avg := 0.0
 var fps_time := 0.0
 var fps_n := 0
+var last_log := 0
 
 # Messung
 var bench := false
@@ -361,6 +362,7 @@ func _reset() -> void:
 func _input(e: InputEvent) -> void:
 	if not touch: return
 	if e is InputEventScreenTouch:
+		if OS.is_debug_build(): print("TOUCH ", e.index, " ", e.pressed, " ", e.position, " Knopf ", fire_btn.get_global_rect(), " Ziel ", sim.pick)
 		if e.pressed:
 			if fire_btn.get_global_rect().grow(15).has_point(e.position):
 				fire_id = e.index
@@ -420,6 +422,7 @@ func _move_camera(dt: float) -> void:
 	if cam.position.y < sim.cam_ground + 0.7: cam.position.y = sim.cam_ground + 0.7
 
 func fire(at: Vector3, w: int) -> void:
+	if OS.is_debug_build(): print("SCHUSS ", at, " ", WEAPONS[w][0], " bewegt ", sim.moving)
 	blasts.append([at, WEAPONS[w][1], WEAPONS[w][2]])
 	_boom(at, WEAPONS[w][1])
 
@@ -431,6 +434,9 @@ func _process(dt: float) -> void:
 		fps_avg = fps_n / fps_time
 		fps_time = 0.0
 		fps_n = 0
+		if OS.is_debug_build() and Time.get_ticks_msec() - last_log > 4000:
+			last_log = Time.get_ticks_msec()
+			print("FPS ", snappedf(fps_avg, 0.1), " bewegt ", sim.moving, " Bild ", Engine.get_frames_drawn())
 	cooldown -= dt
 	var hit := sim.pick.w > 0.5
 	var at := Vector3(sim.pick.x, sim.pick.y, sim.pick.z)

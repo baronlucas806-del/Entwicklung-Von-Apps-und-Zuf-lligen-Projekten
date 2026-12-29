@@ -50,6 +50,19 @@ func run(m: Node3D) -> void:
 			print("Dauerfeuer +%d  " % (k * 150), d, "  Abweichung %.3f" % (d.summe - a.summe))
 			get_viewport().disable_3d = false; await _frames(2); await _shot(out + "/stress%d.png" % k); get_viewport().disable_3d = true
 			await _frames(150)
+	elif mode == "touch":
+		m.get_window().content_scale_factor = 2.0
+		m.args.erase("test")
+		await _frames(20)
+		var vs := Vector2(DisplayServer.window_get_size())
+		print("Fenster ", vs, " Sicht ", get_viewport().get_visible_rect(), " Knopf ", m.fire_btn.get_global_rect(), " hit ", m.sim.pick)
+		for druck in [true, false]:
+			var e := InputEventScreenTouch.new()
+			e.index = 0; e.pressed = druck; e.position = vs - Vector2(250, 250)
+			Input.parse_input_event(e)
+			await _frames(1 if druck else 12)
+			print("druck ", druck, " fire_id ", m.fire_id, " tap ", m.fire_tap, " bewegt ", m.sim.moving, " cooldown ", m.cooldown)
+		await _shot(out + "/touch.png")
 	elif mode == "bench":
 		m.bench_step = int(m.args.get("step", "5000"))
 		m._toggle_bench()
