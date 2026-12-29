@@ -1,0 +1,109 @@
+// Gemeinsame Daten aller Rechenschritte.
+// Ruhiger Boden = Hoehenkarte (H), bewegte Kugeln = Liste (POS, VEL).
+#define FIX 1024.0
+
+layout(set = 0, binding = 0, std430) restrict buffer HBuf { int H[]; };        // Hoehe pro Zelle, 1/1024 m
+layout(set = 0, binding = 1, std430) restrict buffer LBuf { int LOOSE[]; };    // wie dick die lockere Schicht ist
+layout(set = 0, binding = 2, std430) restrict buffer MBuf { uint MAT[]; };     // Material + Versatz der obersten Kugel
+layout(set = 0, binding = 3, std430) restrict buffer H0Buf { int H0[]; };      // urspruengliche Hoehe
+layout(set = 0, binding = 4, std430) restrict buffer HSBuf { float HS[]; };    // geglaettete Hoehe fuer Kollision
+layout(set = 0, binding = 5, std430) restrict buffer PosBuf { vec4 POS[]; };   // xyz, w = Material+Zufall, -1 = frei
+layout(set = 0, binding = 6, std430) restrict buffer PABuf { vec4 PA[]; };
+layout(set = 0, binding = 7, std430) restrict buffer PBBuf { vec4 PB[]; };
+layout(set = 0, binding = 8, std430) restrict buffer VelBuf { vec4 VEL[]; };   // xyz, w = Ruhezaehler
+layout(set = 0, binding = 9, std430) restrict buffer FreeBuf { int free_top; int fpad0; int fpad1; int fpad2; uint free_idx[]; };
+layout(set = 0, binding = 10, std430) restrict buffer GCBuf { uint GCOUNT[]; };
+layout(set = 0, binding = 11, std430) restrict buffer GIBuf { uint GITEM[]; };
+layout(set = 0, binding = 12, std430) restrict buffer StatBuf { vec4 pick; vec4 camground; } ;
+layout(set = 0, binding = 13, std140) uniform Params {
+	float D;        // Abstand der Kugeln in m
+	float LAYER;    // Hoehe einer Kugelschicht in m
+	float R;        // Radius
+	float DT;
+	int N;          // Zellen pro Seite
+	int MAXP;       // Platz fuer bewegte Kugeln
+	int GXZ;        // Suchgitter (Zweierpotenz)
+	int GY;
+	float GRAV;
+	float MU_GROUND;
+	float MU_GRAIN;
+	float SLOPE_LOOSE;
+	float SLOPE_FIRM;
+	float HILL;     // Hoehe des Huegels
+	float BASE;     // Grundhoehe
+	float COHESION; // wie stark Kugeln aneinander kleben
+	float SLOPE_REST; // so flach zerfliesst lockerer Boden am Ende
+	float CREEP;      // wie schnell er zerfliesst
+	float VISCO;      // wie zaeh Klumpen zusammenbleiben
+	float pad1;
+};
+#define REACH 1.3    // Klebe-Reichweite in Kugelgroessen
+layout(set = 0, binding = 14, r32f) uniform restrict image2D T_H;
+layout(set = 0, binding = 15, rgba8) uniform restrict image2D T_M;
+layout(set = 0, binding = 16, rgba32f) uniform restrict image2D T_P;
+
+layout(push_constant, std430) uniform Push {
+	vec4 p0;
+	vec4 p1;
+	ivec4 i0;
+};
+
+#define FRAME i0.w
+#define LFIX int(round(LAYER * FIX))
+
+uint hash1(uint x) {
+	x ^= x >> 16; x *= 0x7feb352du; x ^= x >> 15; x *= 0x846ca68bu; x ^= x >> 16;
+	return x;
+}
+uint hash3(uint a, uint b, uint c) { return hash1(a ^ hash1(b ^ hash1(c + 0x9e3779b9u))); }
+float rnd(uint h) { return float(h & 0xffffffu) / 16777216.0; }
+
+int cidx(ivec2 c) { return c.x + c.y * N; }
+bool inside(ivec2 c) { return all(greaterThanEqual(c, ivec2(0))) && all(lessThan(c, ivec2(N))); }
+float worldsize() { return float(N) * D; }
+// Welt: x und z von -Groesse/2 bis +Groesse/2
+vec2 cell_center(ivec2 c) { return (vec2(c) + 0.5) * D - 0.5 * worldsize(); }
+ivec2 cell_of(vec2 xz) { return ivec2(floor((xz + 0.5 * worldsize()) / D)); }
+
+uint pack_mat(uint mat, uint ox, uint oz, uint seed) { return (mat & 255u) | ((ox & 255u) << 8) | ((oz & 255u) << 16) | ((seed & 255u) << 24); }
+// Ruhelage einer Kugel in ihrer Zelle: versetzte Reihen plus Zufall, damit kein Raster zu sehen ist
+uint pack_rest(uint mat, ivec2 c, uint h) {
+	return pack_mat(mat, 14u + uint(rnd(h) * 227.0), 14u + uint(rnd(hash1(h)) * 227.0), h >> 24);
+}
+// Material in einer Tiefe unter der urspruenglichen Oberflaeche: 0 Gras 1 Erde 2 Sand 3 Stein 4 dunkle Erde
+uint mat_at(ivec2 c, float depth, uint top) {
+	uint h = hash3(uint(c.x), uint(c.y), uint(int(depth / LAYER) + 77));
+	float r = rnd(h);
+	if (depth < LAYER * 0.8) return top;
+	float soil = 0.35 + 0.25 * rnd(hash3(uint(c.x) >> 3, uint(c.y) >> 3, 5u));
+	if (depth < soil) return r < 0.12 ? 4u : 1u;
+	if (r < 0.10) return 3u;
+	if (r < 0.17) return 4u;
+	return 2u;
+}
+uint hkey(ivec3 g) { return uint(g.x & (GXZ - 1)) + uint(GXZ) * (uint(g.z & (GXZ - 1)) + uint(GXZ) * uint(g.y & (GY - 1))); }
+#define BUCKET 6u
+
+// Neue Kugel anlegen. false = kein Platz mehr.
+bool emit_grain(vec3 p, vec3 v, uint mat, uint seed) {
+	int t = atomicAdd(free_top, -1);
+	if (t <= 0) { atomicAdd(free_top, 1); return false; }
+	uint id = free_idx[t - 1];
+	POS[id] = vec4(p, float(mat) + 8.0 * float(seed & 255u));
+	VEL[id] = vec4(v, 0.0);
+	return true;
+}
+// Glatte Bodenhoehe und Steigung
+vec3 ground(vec2 xz) {
+	vec2 f = (xz + 0.5 * worldsize()) / D - 0.5;
+	ivec2 b = ivec2(floor(f));
+	vec2 t = f - vec2(b);
+	ivec2 b0 = clamp(b, ivec2(0), ivec2(N - 1));
+	ivec2 b1 = clamp(b + 1, ivec2(0), ivec2(N - 1));
+	float a = HS[b0.x + b0.y * N], c = HS[b1.x + b0.y * N], d = HS[b0.x + b1.y * N], e = HS[b1.x + b1.y * N];
+	float h = mix(mix(a, c, t.x), mix(d, e, t.x), t.y);
+	float gx = mix(c - a, e - d, t.y) / D;
+	float gz = mix(d - a, e - c, t.x) / D;
+	return vec3(h, gx, gz);
+}
+bool over_ground(vec2 xz) { float s = 0.5 * worldsize(); return abs(xz.x) < s && abs(xz.y) < s; }
