@@ -9,13 +9,19 @@ adb shell settings put secure immersive_mode_confirmations confirmed
 adb shell settings put global hide_error_dialogs 1
 adb shell wm size 480x1066
 adb shell wm density 210
-sleep 5
+adb shell pm disable-user --user 0 com.google.android.apps.nexuslauncher   # haengt im Emulator sonst
+sleep 15
 run() {   # name
 	adb shell am force-stop $P; adb logcat -c
 	adb shell am start -n $P/com.godot.game.GodotAppLauncher
 	for i in 1 2 3; do sleep 25; adb exec-out screencap -p > /tmp/shots/$1_$i.png; done
 	SIZE=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1); A=${SIZE%x*}; B=${SIZE#*x}
 	W=$(( A > B ? A : B )); H=$(( A > B ? B : A ))
+	# Meldung einer anderen App wegtippen, falls doch eine da ist
+	for i in 1 2 3; do
+		adb shell dumpsys window windows | grep -q "Not Responding" || break
+		adb shell input tap $((W*54/100)) $((H*55/100)); sleep 6
+	done
 	echo "Bildschirm $W x $H" > /tmp/shots/$1_info.txt
 	adb shell input tap $((W-125)) $((H-115)); echo "tap $?" >> /tmp/shots/$1_info.txt
 	sleep 5; adb exec-out screencap -p > /tmp/shots/$1_feuer1.png
